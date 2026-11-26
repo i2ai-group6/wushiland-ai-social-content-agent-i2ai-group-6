@@ -104,19 +104,32 @@ class ApifyTests(unittest.TestCase):
                     raise error
             folder = self.folder / str(status)
             with self.assertRaises(apify.ApifyError):
-                apify.collect(folder, platforms=["tiktok"], client=Broken([]))
+                apify.collect(folder, tags=["boba"], platforms=["tiktok"], client=Broken([]))
             spend = json.loads((folder / "apify" / "spend.json").read_text())
             self.assertEqual(sum(spend.values()), expected)
 
     def test_unfinished_run_is_resumed_not_restarted(self):
         slow = FakeApify([], status="RUNNING")
         with self.assertRaises(apify.ApifyError):
-            apify.collect(self.folder, platforms=["tiktok"], client=slow)
+            apify.collect(self.folder, tags=["boba"], platforms=["tiktok"], client=slow)
         done = FakeApify([tiktok(1)])
-        apify.collect(self.folder, platforms=["tiktok"], client=done)
+        apify.collect(self.folder, tags=["boba"], platforms=["tiktok"], client=done)
         self.assertNotIn("POST", [call[0] for call in done.calls])
         spend = json.loads((self.folder / "apify" / "spend.json").read_text())
         self.assertLess(sum(spend.values()), 0.02)
+
+    def test_each_tiktok_term_gets_its_own_run(self):
+        client = FakeApify([tiktok(1)])
+        apify.collect(self.folder, platforms=["tiktok"], client=client)
+        searches = [call[3]["searchQueries"] for call in client.calls if call[0] == "POST"]
+        self.assertEqual(searches, [["boba"], ["bubbletea"], ["milktea"]])
+
+    def test_a_later_collection_keeps_earlier_videos(self):
+        apify.collect(self.folder, platforms=["tiktok"], client=FakeApify([tiktok(1)]))
+        first = next(self.folder.glob("capture-apify-*"))
+        first.rename(self.folder / "capture-apify-20000101T000000Z")
+        _, bundle, _ = apify.collect(self.folder, platforms=["instagram"], client=FakeApify([reel(2)]))
+        self.assertEqual({v["platform"] for v in bundle["evidence"]}, {"tiktok", "instagram"})
 
     def test_one_platform_failing_keeps_the_other(self):
         class Half(FakeApify):

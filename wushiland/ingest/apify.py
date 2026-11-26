@@ -105,10 +105,10 @@ class Client:
             raise ApifyError("Apify connection failed. Check the Apify console before trying again.") from None
 
 
-def collect_rows(client, platform, tags, per_tag, state_folder):
+def collect_rows(client, platform, tags, per_tag, state_folder, name=None):
     """Start one run, or resume the one already started, and return its rows."""
     settings = PLATFORMS[platform]
-    pending_path = state_folder / f"pending-{platform}.json"
+    pending_path = state_folder / f"pending-{name or platform}.json"
     pending = read_json(pending_path, None)
     if pending is None:
         ledger_path = state_folder / "spend.json"
@@ -274,39 +274,60 @@ def build_candidates(evidence, searched):
     return candidates
 
 
+def earlier_videos(runtime, now):
+    """Recent videos from the last Apify snapshot, with their original observation dates."""
+    snapshots = sorted(Path(runtime).glob("capture-apify-*/trends.json"))
+    if not snapshots:
+        return {}
+    kept = {}
+    for video in read_json(snapshots[-1], {}).get("evidence", []):
+        published = date(video.get("published_at"))
+        if published and now - timedelta(days=WINDOW_DAYS[video["platform"]]) <= published:
+            kept[video["source_url"]] = video
+    return kept
+
+
 def collect(runtime, tags=DEFAULT_TAGS, per_tag=DEFAULT_PER_TAG, platforms=tuple(PLATFORMS), client=None):
     """Collect, save a snapshot and return (folder, bundle, problems)."""
     runtime = Path(runtime)
     client = client or Client(os.getenv("APIFY_TOKEN"))
     state = runtime / "apify"
     observed = datetime.now(timezone.utc)
-    evidence = {}
+    # A new collection adds to recent results, so one search never hides another.
+    evidence = earlier_videos(runtime, observed)
+    new_videos = 0
     problems = []
-    for platform in platforms:
+    # The TikTok tool returned results for only one term when given several,
+    # so each TikTok term gets its own run. Instagram takes them together.
+    batches = [(platform, [term], f"{platform}-{term}") for platform in platforms if platform == "tiktok"
+               for term in tags]
+    batches += [(platform, list(tags), platform) for platform in platforms if platform != "tiktok"]
+    for platform, terms, name in batches:
         try:
-            rows = collect_rows(client, platform, tags, per_tag, state)
+            rows = collect_rows(client, platform, terms, per_tag, state, name)
         except ApifyError as error:
-            # One platform failing must not lose the other.
-            problems.append(f"{platform}: {error}")
+            # One run failing must not lose the others.
+            problems.append(f"{name}: {error}")
             continue
-        save(state / f"raw-{platform}.json", rows)
+        save(state / f"raw-{name}.json", rows)
         usable = 0
         for row in rows:
             video = normalize_row(platform, row, observed)
             if video:
                 evidence[video["source_url"]] = video
                 usable += 1
+        new_videos += usable
         if not usable:
-            problems.append(f"{platform}: {len(rows)} rows returned, none usable.")
-    if not evidence:
+            problems.append(f"{name}: {len(rows)} rows returned, none usable.")
+    if not new_videos:
         raise ApifyError("No usable videos were collected. " + " ".join(problems))
     videos = list(evidence.values())
     bundle = {"mode": "live", "generated_at": observed.isoformat(), "source_kind": "apify",
               "discovery_method": "Apify search of a few tea-related terms on TikTok and Instagram",
               "sampling_limitations": ["A small search sample, not a trending chart.",
-                                       "Searched terms: " + ", ".join(tags) + ".",
+                                       "Includes recent videos from earlier searches.",
                                        "No location filter. Local audience fit is unverified."],
-              "evidence": videos, "candidates": build_candidates(videos, set(tags)),
+              "evidence": videos, "candidates": build_candidates(videos, set(tags) | set(DEFAULT_TAGS)),
               "collection_problems": problems}
     folder = runtime / ("capture-apify-" + observed.strftime("%Y%m%dT%H%M%SZ"))
     save(folder / "trends.json", bundle)
@@ -329,8 +350,10 @@ def main(argv=None):
         parser.error("Use 1 to 5 single-word terms and 1 to 50 results per term.")
     for platform in platforms:
         items = len(tags) * args.per_tag
-        print(f"{platform}: up to {items} items, estimated ${estimate(platform, items):.2f}, "
-              f"run limit ${PLATFORMS[platform]['cap']:.2f}")
+        runs = len(tags) if platform == "tiktok" else 1
+        total = estimate(platform, items) + PLATFORMS[platform]["start"] * (runs - 1)
+        print(f"{platform}: up to {items} items in {runs} run(s), estimated ${total:.2f}, "
+              f"limit ${PLATFORMS[platform]['cap']:.2f} per run")
     if not args.confirm:
         print("Nothing was started. Add --confirm to collect.")
         return 0
