@@ -12,3 +12,6 @@ runtime/
 .venv/
 .DS_Store
 .streamlit/secrets.toml
+
+# Local handover notes for the AI assistant
+CLAUDE.md
