@@ -16,6 +16,7 @@ class WeeklyTests(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
         env = patch.dict(os.environ, {"ANTHROPIC_API_KEY": "", "WUSHILAND_WEBHOOK_URL": "",
+                                      "TELEGRAM_BOT_TOKEN": "", "TELEGRAM_CHAT_ID": "",
                                       "WUSHILAND_LEDGER": str(self.folder / "spend.json")})
         env.start()
         self.addCleanup(env.stop)
@@ -50,6 +51,21 @@ class WeeklyTests(unittest.TestCase):
             with patch("wushiland.weekly.run") as run:
                 self.assertEqual(weekly.main(["--runtime", str(self.folder)]), 0)
                 run.assert_not_called()
+
+    def test_telegram_sends_in_parts_without_leaking_the_token(self):
+        env = {"TELEGRAM_BOT_TOKEN": "123:SECRET", "TELEGRAM_CHAT_ID": "-100200"}
+        with patch.dict(os.environ, env):
+            with patch("wushiland.weekly.urlopen") as send:
+                self.assertTrue(weekly.notify("line\n" * 2000))
+            self.assertGreater(send.call_count, 1)
+            self.assertLessEqual(len(json.loads(send.call_args.args[0].data)["text"]), 3900)
+            with patch("wushiland.weekly.urlopen", side_effect=TimeoutError):
+                with self.assertRaises(ValueError) as error:
+                    weekly.notify("hello")
+            self.assertNotIn("SECRET", str(error.exception))
+        with patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "123:SECRET", "TELEGRAM_CHAT_ID": ""}):
+            with self.assertRaises(ValueError):
+                weekly.notify("hello")
 
     def test_webhook_splits_long_reports_and_rejects_other_hosts(self):
         os.environ["WUSHILAND_WEBHOOK_URL"] = "https://example.com/hook"

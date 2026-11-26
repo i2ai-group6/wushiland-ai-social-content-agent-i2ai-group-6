@@ -91,6 +91,35 @@ class AgentLoopTests(OfflineCase):
             self.assertFalse(tool["input_schema"]["additionalProperties"])
 
 
+class CriticAndMemoryTests(OfflineCase):
+    def test_weak_brand_score_goes_back_once_and_scores_are_shown(self):
+        def critic(briefs):
+            return {b["format"]: ((1, "Generic.") if b["hook"] == "Weak" else (4, "Fits.")) for b in briefs}
+        first = [brief("pour", hook="Weak")] + [brief(name) for name in FORMATS if name != "pour"]
+        claude = ScriptedClaude(reply([tool_call("a", "submit_briefs", briefs=first)], "tool_use"),
+                                reply([tool_call("b", "submit_briefs", briefs=[brief("pour")])], "tool_use"))
+        result, _ = self.run_agent(claude, critic=critic)
+        self.assertEqual([b["brand_score"] for b in result["briefs"]], [4] * 5)
+        self.assertIn("brand fit 1/5", claude.requests[1]["messages"][-1]["content"][0]["content"])
+
+    def test_scoring_failure_keeps_drafts_unscored_and_switch_skips_it(self):
+        def broken(briefs):
+            raise ValueError("down")
+        for enabled in (True, False):
+            claude = ScriptedClaude(reply([tool_call("a", "submit_briefs",
+                                                     briefs=[brief(n) for n in FORMATS])], "tool_use"))
+            result, _ = self.run_agent(claude, critic=broken, guardrails_enabled=enabled)
+            self.assertEqual(len(result["briefs"]), 5)
+            self.assertFalse(any("brand_score" in b for b in result["briefs"]))
+            self.assertEqual(any("scoring unavailable" in t for t in result["trace"]), enabled)
+
+    def test_recent_ideas_reach_the_agent(self):
+        claude = ScriptedClaude(reply([], "refusal"))
+        self.run_agent(claude, AgentPlanner(recent_ideas=["The pearls settle"]))
+        task = json.loads(claude.requests[0]["messages"][0]["content"])
+        self.assertEqual(task["recent_ideas_do_not_repeat"], ["The pearls settle"])
+
+
 class BudgetTests(OfflineCase):
     def test_cap_blocks_before_any_request(self):
         os.environ["WUSHILAND_MONTHLY_CAP_USD"] = "0.01"

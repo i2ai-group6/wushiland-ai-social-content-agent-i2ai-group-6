@@ -21,9 +21,10 @@ class AgentError(ValueError):
 class AgentPlanner:
     """Fits the planner seam of generate(). Create a new one for each run."""
 
-    def __init__(self, staff_request="", guardrails_enabled=True):
+    def __init__(self, staff_request="", guardrails_enabled=True, recent_ideas=()):
         self.staff_request = str(staff_request).strip()[:600]
         self.guardrails_enabled = guardrails_enabled
+        self.recent_ideas = list(recent_ideas)[-20:]
         self.messages = []
         self.waiting_submission = None
         self.log = []
@@ -44,6 +45,8 @@ class AgentPlanner:
                 "staff_request": self.staff_request or None,
                 "already_approved_formats": used_formats,
             }
+            if self.recent_ideas:
+                task["recent_ideas_do_not_repeat"] = self.recent_ideas
             self.messages.append({"role": "user", "content": json.dumps(task)})
         else:
             self.messages.append({"role": "user", "content": self.feedback_blocks(feedback, used_formats)})

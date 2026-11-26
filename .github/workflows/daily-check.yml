@@ -32,6 +32,8 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           WUSHILAND_WEBHOOK_URL: ${{ secrets.WUSHILAND_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           WUSHILAND_MONTHLY_CAP_USD: ${{ vars.WUSHILAND_MONTHLY_CAP_USD || '15' }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           WUSHILAND_APIFY_MONTHLY_CAP_USD: ${{ vars.WUSHILAND_APIFY_MONTHLY_CAP_USD || '5' }}

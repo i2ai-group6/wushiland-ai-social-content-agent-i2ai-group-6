@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 from wushiland import budget, guardrails  # noqa: E402
 from wushiland.agent import ET, blocked_dates, generate  # noqa: E402
 from wushiland.agent_loop import AgentPlanner  # noqa: E402
+from wushiland.critic import score_briefs  # noqa: E402
 from wushiland.llm import review_trends  # noqa: E402
 from wushiland.snapshot import saved_data  # noqa: E402
 from wushiland.weekly import week_start  # noqa: E402
@@ -52,11 +53,14 @@ def run_generate(args):
     out.mkdir(parents=True, exist_ok=True)
     rows, checks = [], []
     before = budget.spent_this_month()
+    planned = []
     for offset in range(args.weeks):
         start = week_start(today, offset + 1)
         with saved_data():
-            result = generate(start, as_of=today, planner=AgentPlanner() if has_key else None,
-                              reviewer=review_trends if has_key else None)
+            result = generate(start, as_of=today, planner=AgentPlanner(recent_ideas=planned) if has_key else None,
+                              reviewer=review_trends if has_key else None,
+                              critic=score_briefs if has_key else None)
+        planned += [f"{b['hook']} | {b['concept'][:120]}" for b in result["briefs"]]
         (out / f"week-{start}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         checks.append(check_week(result))
         for brief in result["briefs"]:

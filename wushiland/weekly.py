@@ -6,6 +6,7 @@ It never posts to social media. It starts a paid data collection only with --col
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -16,6 +17,8 @@ from urllib.request import Request, urlopen
 from . import budget
 from .agent import ET, generate
 from .agent_loop import AgentPlanner
+from .chat import recent_ideas
+from .critic import score_briefs
 from .ingest.apify import ApifyError, collect
 from .llm import review_trends
 from .snapshot import saved_data
@@ -113,15 +116,36 @@ def staff_message(report):
 
 
 def notify(text):
-    """Send text to Slack or Discord if a webhook is set. Return True if sent."""
+    """Send text to Telegram and to Slack or Discord, whichever is set. Return True if sent."""
+    sent = send_telegram(text)
     url = os.getenv("WUSHILAND_WEBHOOK_URL", "").strip()
     if not url:
-        return False
+        return sent
     parsed = urlsplit(url)
     if parsed.scheme != "https" or parsed.hostname not in WEBHOOK_HOSTS:
         raise ValueError("WUSHILAND_WEBHOOK_URL must be a Slack or Discord HTTPS webhook.")
     for part in split_message(text):
         post(url, parsed.hostname, part)
+    return True
+
+
+def send_telegram(text):
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    chat = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if not token and not chat:
+        return False
+    if not re.fullmatch(r"\d+:[A-Za-z0-9_-]+", token) or not re.fullmatch(r"-?\d+|@\w+", chat):
+        raise ValueError("Set both TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID correctly.")
+    for part in split_message(text, 3900):
+        body = {"chat_id": chat, "text": part, "disable_web_page_preview": True}
+        request = Request(f"https://api.telegram.org/bot{token}/sendMessage",
+                          data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"})
+        try:
+            with urlopen(request, timeout=30):
+                pass
+        except (HTTPError, URLError, TimeoutError):
+            # The address holds the secret token, so it is left out of the message.
+            raise ValueError("The Telegram message could not be delivered.") from None
     return True
 
 
@@ -145,8 +169,9 @@ def post(url, host, text):
 def run(start, reports, today, notes=()):
     """Generate one week and save the report files."""
     has_key = bool(os.getenv("ANTHROPIC_API_KEY", "").strip())
-    planner = AgentPlanner() if has_key else None
+    planner = AgentPlanner(recent_ideas=recent_ideas(start, reports.parent)) if has_key else None
     result = generate(start, as_of=today, planner=planner, reviewer=review_trends if has_key else None,
+                      critic=score_briefs if has_key else None,
                       live_weather=os.getenv("WUSHILAND_LIVE_WEATHER") == "1")
     if not has_key:
         result["trace"].append("ANTHROPIC_API_KEY is missing, so no model was used.")

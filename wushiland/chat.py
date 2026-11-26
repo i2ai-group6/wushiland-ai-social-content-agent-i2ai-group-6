@@ -98,6 +98,23 @@ def evidence_from(result):
             "trend_reviews": result.get("trend_reviews", []), "creative_signals": []}
 
 
+def recent_ideas(start, runtime=None, shared=None):
+    """Hooks and concepts already planned for the three weeks before this one."""
+    reports = {}
+    for folder in (Path(shared or ROOT / "shared"), Path(runtime or ROOT / "runtime")):
+        for path in (folder / "reports").glob("week-*.json"):
+            reports[path.name] = path
+    earlier = sorted(name for name in reports if name < f"week-{start}.json")[-3:]
+    ideas = []
+    for name in earlier:
+        try:
+            for brief in json.loads(reports[name].read_text(encoding="utf-8"))["briefs"]:
+                ideas.append(f"{brief['hook']} | {brief['concept'][:120]}")
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return ideas
+
+
 def latest_result(runtime=None, shared=None):
     """The saved report for the latest week, or None. A local copy wins over a shared one."""
     reports = {}
