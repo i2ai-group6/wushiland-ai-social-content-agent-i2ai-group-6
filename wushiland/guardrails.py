@@ -17,11 +17,16 @@ PUBLIC_RULES = [
     ("guarantee", r"\bguaranteed?\b"),
     ("filming without consent", r"film(ing)? strangers|without (their )?(consent|permission|knowing)|secretly (film|record)"),
     ("unlicensed audio", r"copyrighted (song|music|audio)|(use|play|add) the (song|track)\b|rip(ped)? (the )?audio"),
+    ("unconfirmed shop feature", r"window seat|(by|beside|near) (a|the) window|window light|wooden table|"
+                                 r"\bpatio\b|fireplace|cozy corner"),
     ("instruction text", r"ignore (all |the )?(previous|prior|above) instructions|system prompt"),
 ]
 # Staff-facing notes may discuss risks, so only pasted instructions are blocked there.
 NOTE_RULES = [PUBLIC_RULES[-1]]
 PUBLIC_FIELDS = ("hook", "concept", "script", "shots")
+# Used only in cold weeks, when iced directions do not fit.
+ICE_RULES = [("iced drink in a cold week", r"\bice\b|\biced\b|ice cubes?")]
+COLD_BELOW_F = 50
 
 
 def flatten(value):
@@ -34,10 +39,15 @@ def matches(text, rules):
     return [name for name, pattern in rules if re.search(pattern, text, re.IGNORECASE)]
 
 
-def check_copy(item):
+def is_cold(weather):
+    return weather["fahrenheit"] < COLD_BELOW_F
+
+
+def check_copy(item, cold=False):
     """Problems in public-facing copy."""
     text = " ".join(flatten(item.get(field)) for field in PUBLIC_FIELDS)
-    return [f"Review required for wording: {name}" for name in matches(text, PUBLIC_RULES)]
+    rules = PUBLIC_RULES + ICE_RULES if cold else PUBLIC_RULES
+    return [f"Review required for wording: {name}" for name in matches(text, rules)]
 
 
 def check_notes(lines):

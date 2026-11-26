@@ -42,7 +42,7 @@ def build_report(result, spent, cap):
         f"- Drafting mode: {result['mode']}",
         f"- Weather (SIMULATED): {weather['condition']}, {weather['fahrenheit']}F",
         f"- Trend data last updated: {snapshot}",
-        f"- Model spend this month (estimate): ${spent:.2f} of ${cap:.2f}",
+        f"- Model spend this month (estimate): ${spent:.4f} of ${cap:.2f}",
         "",
     ]
     if not result["briefs"]:

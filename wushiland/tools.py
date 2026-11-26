@@ -100,7 +100,7 @@ def run(name, arguments, evidence, posting_dates, guardrails_enabled=True):
     if name == "check_brand_and_safety":
         if not guardrails_enabled:
             return {"problems": [], "note": "Content guardrails are switched off for this run."}
-        problems = guardrails.check_copy(arguments)
+        problems = guardrails.check_copy(arguments, guardrails.is_cold(evidence["weather"]))
         if arguments["product"] not in {product["name"] for product in evidence["products"]}:
             problems.append("Product is missing from catalog")
         return {"problems": problems}

@@ -38,6 +38,17 @@ class GuardrailTests(unittest.TestCase):
     def test_harmless_note_is_allowed(self):
         self.assertEqual(guardrails.check_notes(["Popularity is not guaranteed. No discounts."]), [])
 
+    def test_cold_weeks_have_no_iced_directions(self):
+        shot = {"shots": ["Pour the tea over ice"]}
+        self.assertTrue(guardrails.check_copy(shot, cold=True))
+        self.assertEqual(guardrails.check_copy(shot, cold=False), [])
+        briefs = generate(date(2026, 12, 7), as_of=date(2026, 12, 7))["briefs"]
+        self.assertEqual(len(briefs), 5)
+        self.assertNotIn("over ice", " ".join(line for brief in briefs for line in brief["shots"]))
+
+    def test_assumed_shop_features_are_caught(self):
+        self.assertTrue(guardrails.check_copy({"script": ["Find a window seat"]}))
+
     def test_comparison_differs_with_and_without(self):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(compare_guardrails.main(), 0)

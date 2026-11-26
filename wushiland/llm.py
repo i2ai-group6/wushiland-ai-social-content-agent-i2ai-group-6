@@ -58,6 +58,8 @@ Do not frame watch or reject candidates as adopted or verified trends. A brief m
 trend_candidate_id only for an adapt decision and must keep the exact reviewed product;
 otherwise use null. When none are eligible, create evergreen concepts and do not claim
 a current trend. Never claim to have watched the source videos.
+Do not assume what the shop looks like: no window seats, decor or furniture. In cold weeks
+do not direct iced drinks, and do not claim a drink is served hot.
 Use only facts returned by tools. A holiday or observance is not evidence of a campus event.
 Weather is simulated planning context. Never present it as a forecast in public copy."""
 
