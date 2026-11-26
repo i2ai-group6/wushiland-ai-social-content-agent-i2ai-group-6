@@ -1,1 +1,2 @@
 tzdata
+streamlit>=1.40,<2
