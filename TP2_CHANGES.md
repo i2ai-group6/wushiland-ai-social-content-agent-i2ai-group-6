@@ -1,5 +1,7 @@
 # TP2 changes: data sources and evidence
 
+Historical note: this describes the November 14 version, which used Gemini and has since been merged. See README.md for the current app.
+
 Updated November 14, 2026. These changes are on a separate integration branch and have not been merged into the original MVP branch.
 
 ## Workflow

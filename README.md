@@ -1,51 +1,86 @@
-# Wushiland Weekly Briefs — TP2 Integration
+# Wushiland Weekly Briefs
 
-This branch integrates Jocelyn's weekly-brief MVP with video-evidence reviews, optional CSV/JSON uploads, and bounded TikTok discovery. It does not replace or merge the original `wushiland-weekly-brief-mvp` branch.
+A planning agent that drafts short video briefs for staff review. Nothing is posted automatically.
+
+## What it does
+
+1. Loads a calendar, simulated weather, the menu and saved video evidence.
+2. Asks Claude to review trend candidates.
+3. Runs an agent: Claude chooses which tools to call, drafts up to five briefs and submits them.
+4. Checks every draft in code. Rejected drafts go back once for revision.
+5. Fills any gap with clearly labelled templates.
 
 ## Quick start
 
-Use Python 3.10+.
+Use Python 3.10 or newer.
 
 ```sh
-git clone --branch griffin-tp2-integration --single-branch https://github.com/JocelynWang0414/wushiland-ai-social-content-agent-i2ai-group-6.git
-cd wushiland-ai-social-content-agent-i2ai-group-6
-python -m pip install tzdata
+python -m pip install -r requirements.txt
 python -m wushiland.app
 ```
 
-On Windows, you can double-click **START_APP.cmd** instead of running the last command. Open the localhost URL printed in the terminal and keep the server running.
+Open the localhost address printed in the terminal, open **API connections**, enter a Claude API key and generate. On Windows, `START_APP.cmd` also starts the app. Without a key, the app produces templates.
 
-1. Expand **API connections**, enter your Gemini key, and click **Connect for this session**. The default model is `gemini-3-flash-preview`; availability depends on your account.
-2. Choose **My uploaded video data** or **Online TikTok discovery**.
-3. For uploads, expand **Data sources**, download the CSV template, fill it with real video records, and upload it. UTF-8 CSV and JSON are supported. No Bright Data key is needed.
-4. For online TikTok discovery, connect Bright Data too. Recent saved data is reused for 24 hours; otherwise collection uses your provider quota.
-5. Select a planning week and click **Generate weekly recommendations**.
+## Weekly run
 
-Keys entered in the interface remain in server memory. Reconnect after restarting. Do not commit credentials or local runtime data.
+```sh
+export ANTHROPIC_API_KEY=...
+python -m wushiland.weekly                  # this week, starting Monday
+python -m wushiland.weekly --weeks-ahead 1  # next week
+```
 
-## What the output means
+The report is saved in `runtime/reports/`. A week that already has an agent report is not run again unless you add `--force`. Set `WUSHILAND_WEBHOOK_URL` to a Slack or Discord webhook to receive the briefs.
 
-- **Candidate topics and creative drafts:** source-linked assessments and provisional ideas for existing menu products.
-- **Evergreen alternatives:** separate ideas that do not depend on a verified trend.
-- **LLM-assisted / Mixed / Templates:** indicates whether weekly scripts came from Gemini, a mixture, or fallback templates. Candidate assessments have their own status.
+### Running it every Monday
 
-The model reads captions, dates and metrics; it does not watch videos. Keyword search results are not an official trending chart. Uploaded Instagram Reel records are supported, but automatic Instagram discovery is not implemented. Weather and break windows are simulated. Staff must verify factual claims, product availability, scheduling, consent and suitability before publication.
+`.github/workflows/weekly-report.yml` runs the report on Mondays. It stays off until all of these are true:
 
-## Guides and implementation
+1. The workflow is on the default branch.
+2. The repository is private.
+3. The repository variable `WEEKLY_RUN_ENABLED` is `true`.
+4. The secrets `ANTHROPIC_API_KEY` and `WUSHILAND_WEBHOOK_URL` are set.
 
-- [START_HERE.md](START_HERE.md): detailed startup and data-source instructions.
-- [TP2_CHANGES.md](TP2_CHANGES.md): upload fields, changes and limitations.
-- [REPAIR_NOTES.md](REPAIR_NOTES.md): response-format and presentation repairs.
-- [Project scope](PROJECT_SCOPE.md): original project context.
-- [app.py](wushiland/app.py): current interactive server and collection jobs.
-- [agent.py](wushiland/agent.py): existing planning logic with evidence integration.
-- [data_sources.py](wushiland/data_sources.py): CSV/JSON import.
-- [trend_review.py](wushiland/trend_review.py): evidence assessment.
-- [llm.py](wushiland/llm.py): Gemini structured responses.
+A hosted runner has only the files in the repository, so it uses the saved sample data and has no fresh trends. To include current trends, run the command on a machine that holds them, for example with cron: `0 9 * * 1 cd /path/to/repo && python3 -m wushiland.weekly`.
 
-## Colab
+## Models and spending
 
-The local workflow above is the verified startup path. For Colab, clone **this integration branch**, use `wushiland.app.Handler`, and assign `Application()` to `server.app` in your port-display wrapper. The original MVP Colab snippet uses a different server and must not be copied unchanged. The integration has not been end-to-end tested through Colab's proxy.
+| Setting | Default |
+|---|---|
+| `WUSHILAND_CLAUDE_MODEL` | `claude-sonnet-5-5` |
+| `WUSHILAND_MONTHLY_CAP_USD` | `50` |
+
+Each call is checked against the monthly cap before it is sent, and its estimated cost is recorded in `runtime/spend.json`. One agent run is also limited by model calls, tool calls, time and cost. If a limit is reached, the output falls back to templates and says so.
+
+The cap covers model calls made from this copy of the app only. It does not cover data collection. Also set a spend limit in the provider account.
+
+Requests use the provider's fallback option, so a declined request may be answered by an earlier Claude model.
+
+## Agent tools
+
+The tools are declared in `wushiland/tools.py`: calendar, weather, menu, trend evidence, creative references, event conflicts, posting window, brand and safety check, and brief submission. Each call and its stated reason appear under **Agent decisions**.
+
+The agent's guidance is loaded from `skills/wushiland-brief/`. The brand voice file is a draft.
+
+## Guardrails
+
+`wushiland/guardrails.py` checks briefs, templates and trend ideas with keyword rules. Compare behaviour with the rules on and off:
+
+```sh
+python scripts/compare_guardrails.py
+```
+
+The comparison uses hand written drafts and calls no model. Keyword rules miss things, so staff review is required.
+
+## Current limits
+
+- Not yet run against the live Claude API. All tests use scripted replies.
+- No chat interface.
+- No daily trend alerts.
+- Trend data comes from uploads or optional Bright Data collection. Nothing collects it on a schedule.
+- Weather is simulated. The calendar has few campus events and no sports or academic dates.
+- No hosted version.
+- No evaluation with human ratings.
+- The model reads captions, dates and metrics. It does not watch videos.
 
 ## Tests
 
@@ -53,4 +88,9 @@ The local workflow above is the verified startup path. For Colab, clone **this i
 python -m unittest discover -s tests -v
 ```
 
-46 offline/mock tests passed before publication. New tests use clearly labeled synthetic records under `tests/fixtures`; these are not live trend evidence. No new live collection data or credentials were added to this integration branch. A fresh live model run requires your own API connection.
+Tests run offline and need no keys.
+
+## More
+
+- [START_HERE.md](START_HERE.md): data sources and uploads
+- [PROJECT_SCOPE.md](PROJECT_SCOPE.md): project scope draft
