@@ -2,6 +2,10 @@
 
 - hook: one line a viewer reads first
 - concept: two or three sentences on what is filmed and why this week
-- script: exactly three short lines
-- shots: exactly three filmable instructions, doable with a phone and one or two staff
+- script: exactly three beats in order, the opening, the middle and the ending. Each beat is one line
+  written so a new staff member can follow it without asking:
+  `0-3s. On screen: "exact caption words". Voice: "exact spoken words" or none. Action: who does what.`
+- shots: exactly three, matching the three beats. Each is one line:
+  `Camera: angle, distance and whether the phone is still or moving. Show: what is in frame and what happens. Length: seconds.`
+- Whole video: about 12 to 20 seconds. Sound is natural shop sound or the speaker's own voice.
 - why: one staff-facing sentence that names the facts used

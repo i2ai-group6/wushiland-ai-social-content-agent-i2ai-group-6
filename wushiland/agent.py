@@ -139,8 +139,12 @@ def draft_brief(product, format_name, event, weather, window):
     return {
         "product": product["name"], "format": format_name, "hook": hook,
         "concept": f"{direction} Feature {product['name']} around {occasion}. {weather_direction}",
-        "script": [hook, f"Show the {product['name']} handoff.", "Save this for your next Oakland tea break."],
-        "shots": ["Open on the storefront or counter.", product["shot"], "Close on the drink and storefront name."],
+        "script": [f'0-3s. On screen: "{hook}". Voice: none. Action: show the storefront or counter.',
+                   f'3-10s. On screen: "{product["name"]}". Voice: none. Action: staff prepare and hand over the drink.',
+                   '10-15s. On screen: "Save this for your next Oakland tea break." Voice: none. Action: hold on the drink.'],
+        "shots": ["Camera: eye level, phone still. Show: the storefront or counter. Length: 3 seconds.",
+                  f"Camera: close up, phone still. Show: {product['shot']} Length: 7 seconds.",
+                  "Camera: close up, phone still. Show: the drink with the storefront name. Length: 5 seconds."],
         "posting_time": window.isoformat(), "audience": weather["audience"], "score": rank,
         "rationale": [f"Audience: {weather['audience']}.",
                       f"{weather.get('label', 'Simulated')} {weather['condition']} weather ({weather['fahrenheit']}°F). {weather_direction}",
@@ -317,7 +321,9 @@ def validate_candidate(candidate, evidence, start, end, as_of, attempt, approved
     if window is None:
         return None, "The event has no eligible posting window. Try another event or use null."
     brief = draft_brief(product, format_name, event, weather, window)
-    brief.update({field: candidate[field] for field in ("hook", "concept", *lists)})
+    brief.update({field: candidate[field] for field in ("hook", "concept")})
+    # Each beat stays on one line, so staff can edit them line by line.
+    brief.update({field: [" ".join(line.split()) for line in candidate[field]] for field in lists})
     brief["rationale"].append(candidate["why"])
     signal_id = candidate.get("creative_signal_id")
     if signal_id is not None:

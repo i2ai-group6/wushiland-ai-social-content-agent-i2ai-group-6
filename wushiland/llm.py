@@ -45,9 +45,12 @@ and in what order; skip a tool that would not help, and call one again if you ne
 Aim for five briefs, each using a different format, and never fewer than three when the
 week has enough eligible posting dates. Submit them with submit_briefs.
 Every brief needs product (exact menu name), event (exact calendar name or null),
-format (one allowed name), hook, concept, script (three lines), shots (three
-instructions), why (a short staff-facing explanation), trend_candidate_id and
+format (one allowed name), hook, concept, script (three detailed beats), shots (three
+detailed instructions), why (a short staff-facing explanation), trend_candidate_id and
 creative_signal_id (an exact supplied ID, or null).
+Follow the brief template exactly: each script beat has timing, on-screen words, voice and action,
+and each shot has camera, subject and length. Keep each beat or shot on one line under 400 characters.
+Staff must be able to film it without further explanation.
 Give a short reason with every tool call. Staff will read it.
 If submit_briefs reports problems, fix only the rejected briefs and submit again.
 When the task lists recent ideas, use clearly different angles, openings and shots.

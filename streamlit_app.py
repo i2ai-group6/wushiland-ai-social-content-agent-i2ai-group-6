@@ -141,8 +141,8 @@ with plan_tab:
                 with st.form(f"approve-{result['start']}-{dashboard.draft_id(brief)}"):
                     hook = st.text_input("Hook", brief["hook"])
                     concept = st.text_area("Concept", brief["concept"])
-                    script = st.text_area("Script, three lines", "\n".join(brief["script"]))
-                    shots = st.text_area("Shots, three lines", "\n".join(brief["shots"]))
+                    script = st.text_area("Script, three lines", "\n".join(brief["script"]), height=170)
+                    shots = st.text_area("Shots, three lines", "\n".join(brief["shots"]), height=170)
                     reviewer = st.text_input("Your name")
                     if st.form_submit_button("Approve for headquarters"):
                         edits = {"hook": hook, "concept": concept,
