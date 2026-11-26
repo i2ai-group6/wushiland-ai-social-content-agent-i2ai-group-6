@@ -1,4 +1,5 @@
 """Logic behind the staff web page, kept separate so it can be tested."""
+import hashlib
 import hmac
 import json
 import threading
@@ -9,6 +10,14 @@ from . import guardrails
 from .agent import ET
 
 LOCK = threading.Lock()
+# Planning takes minutes, so it has its own lock and never blocks approvals.
+PLAN_LOCK = threading.Lock()
+
+
+def draft_id(brief):
+    """Identifies one drafted brief, so an approval never carries over to a new draft."""
+    text = json.dumps([brief["hook"], brief["concept"], brief["script"], brief["shots"]])
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
 def password_matches(entered, expected):
@@ -65,7 +74,7 @@ def approve(runtime, result, brief, edits, reviewer):
         raise ValueError(" ".join(problems))
     record = {"week": result["start"], "format": brief["format"], "approved_by": reviewer.strip()[:80],
               "approved_at": datetime.now(timezone.utc).isoformat(), "drafted_by": result["mode"],
-              "brief": final}
+              "draft_id": draft_id(brief), "brief": final}
     path = Path(runtime) / "approvals.json"
     with LOCK:
         records = [item for item in read_json(path, [])
@@ -74,8 +83,11 @@ def approve(runtime, result, brief, edits, reviewer):
     return record
 
 
-def approvals_for(runtime, week):
-    return [item for item in read_json(Path(runtime) / "approvals.json", []) if item["week"] == week]
+def approvals_for(runtime, result):
+    """Approvals that belong to the briefs currently shown."""
+    current = {draft_id(brief) for brief in result["briefs"]}
+    return [item for item in read_json(Path(runtime) / "approvals.json", [])
+            if item["week"] == result["start"] and item.get("draft_id") in current]
 
 
 def submission_text(records):

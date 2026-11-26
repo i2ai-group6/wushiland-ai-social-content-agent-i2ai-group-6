@@ -4,6 +4,7 @@ Run with: streamlit run streamlit_app.py
 It needs APP_PASSWORD. It never collects data and never posts anything.
 """
 import os
+import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -12,7 +13,8 @@ import streamlit as st
 from wushiland import budget, dashboard
 from wushiland.agent import ET, generate
 from wushiland.agent_loop import AgentPlanner
-from wushiland.chat import ChatSession, latest_result
+from wushiland.chat import ChatSession, latest_result, recent_ideas
+from wushiland.critic import score_briefs
 from wushiland.llm import review_trends
 from wushiland.reviews import FORMATS, add_review, load_reviews
 from wushiland.snapshot import ROOT, saved_data
@@ -49,6 +51,8 @@ if not st.session_state.get("signed_in"):
                 st.rerun()
             else:
                 st.session_state.failures = st.session_state.get("failures", 0) + 1
+                # Slow down repeated guessing.
+                time.sleep(2)
                 st.error("Wrong password.")
     st.stop()
 
@@ -99,10 +103,11 @@ with plan_tab:
             st.error("Today's planning limit is reached.")
         else:
             try:
-                with st.spinner("The agent is working. This can take a minute or two."), dashboard.LOCK, saved_data(RUNTIME):
+                with st.spinner("The agent is working. This can take a minute or two."), dashboard.PLAN_LOCK, saved_data(RUNTIME):
                     has_key = bool(os.getenv("ANTHROPIC_API_KEY"))
-                    result = generate(start, planner=AgentPlanner(wish) if has_key else None,
+                    result = generate(start, planner=AgentPlanner(wish, recent_ideas=recent_ideas(start, RUNTIME)) if has_key else None,
                                       reviewer=review_trends if has_key else None,
+                                      critic=score_briefs if has_key else None,
                                       live_weather=setting("WUSHILAND_LIVE_WEATHER") == "1")
                 dashboard.write_json(RUNTIME / "reports" / f"week-{start}.json", result)
                 st.session_state.result = result
@@ -127,12 +132,13 @@ with plan_tab:
         st.text("Calendar: " + (", ".join(events) or "no listed events"))
         if not result["briefs"]:
             st.warning("No eligible posting date remains in this week.")
-        done = {item["format"] for item in dashboard.approvals_for(RUNTIME, result["start"])}
+        done = {item["draft_id"] for item in dashboard.approvals_for(RUNTIME, result)}
         for number, brief in enumerate(result["briefs"], 1):
             label = f"{number}. {brief['product']}, {brief['posting_time'][:10]}"
-            with st.expander(label + (" (approved)" if brief["format"] in done else ""), expanded=number == 1):
+            label += f", brand fit {brief['brand_score']}/5" if "brand_score" in brief else ", not brand scored"
+            with st.expander(label + (" (approved)" if dashboard.draft_id(brief) in done else ""), expanded=number == 1):
                 st.text(brief["hook"])
-                with st.form(f"approve-{result['start']}-{brief['format']}"):
+                with st.form(f"approve-{result['start']}-{dashboard.draft_id(brief)}"):
                     hook = st.text_input("Hook", brief["hook"])
                     concept = st.text_area("Concept", brief["concept"])
                     script = st.text_area("Script, three lines", "\n".join(brief["script"]))
@@ -152,7 +158,7 @@ with plan_tab:
                     if source.startswith("https://"):
                         st.link_button(source[:80], source)
                 st.caption(brief["staff_review"])
-        records = dashboard.approvals_for(RUNTIME, result["start"])
+        records = dashboard.approvals_for(RUNTIME, result)
         if records:
             st.download_button(f"Download {len(records)} approved brief(s)", dashboard.submission_text(records),
                                file_name=f"approved-{result['start']}.txt")

@@ -33,8 +33,10 @@ class DashboardTests(unittest.TestCase):
             dashboard.approve(self.folder, result, brief, {}, " ")
         dashboard.approve(self.folder, result, brief, {"hook": "A calm tea break"}, "Tester")
         dashboard.approve(self.folder, result, brief, {"hook": "A quiet tea break"}, "Tester")
-        records = dashboard.approvals_for(self.folder, result["start"])
+        records = dashboard.approvals_for(self.folder, result)
         self.assertEqual(len(records), 1)
+        redrafted = {**result, "briefs": [{**brief, "hook": "A different draft"}]}
+        self.assertEqual(dashboard.approvals_for(self.folder, redrafted), [])
         self.assertIn("A quiet tea break", dashboard.submission_text(records))
 
 

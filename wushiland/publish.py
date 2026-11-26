@@ -32,6 +32,10 @@ def restore(runtime, shared):
     for name in STATE:
         if (shared / name).exists() and not (runtime / name).exists():
             copy(shared / name, runtime / name)
+    # A restored report stops the same week from being paid for twice.
+    for report in (shared / "reports").glob("week-*"):
+        if not (runtime / "reports" / report.name).exists():
+            copy(report, runtime / "reports" / report.name)
     snapshot = shared / "capture" / "trends.json"
     if snapshot.exists() and not list(runtime.glob("capture-apify-*")):
         copy(snapshot, runtime / OLDEST / "trends.json")
@@ -49,8 +53,8 @@ def save(runtime, shared):
     captures = sorted(runtime.glob("capture-apify-*/trends.json"))
     if captures:
         copy(captures[-1], shared / "capture" / "trends.json")
-    reports = sorted((runtime / "reports").glob("week-*.json"))
-    for report in reports[-4:]:
+    reports = sorted((runtime / "reports").glob("week-*"))
+    for report in reports[-8:]:
         copy(report, shared / "reports" / report.name)
 
 

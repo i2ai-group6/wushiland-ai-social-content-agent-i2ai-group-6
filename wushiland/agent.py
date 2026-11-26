@@ -95,6 +95,10 @@ def posting_window(start, end, events, event, as_of, attempt):
     blocked = blocked_dates(events)
     candidates = [preferred + DAY * offset for offset in range((last - preferred).days + 1)
                   if preferred + DAY * offset not in blocked]
+    # Late in the day, today's posting times have already passed.
+    now = datetime.now(ET)
+    if now.hour >= 12:
+        candidates = [day for day in candidates if day != now.date()]
     if not candidates:
         return None
     index = min(attempt, len(candidates) - 1)
@@ -147,7 +151,7 @@ def draft_brief(product, format_name, event, weather, window):
     }
 
 
-def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabled=True, live_weather=False):
+def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabled=True, live_weather=False, critic=None):
     """Gather evidence and pursue up to five distinct briefs for staff review."""
     as_of = as_of or datetime.now(ET).date()
     end = start + DAY * 6
@@ -169,7 +173,8 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
     briefs = []
     if planner:
         briefs = model_briefs(planner, start, end, as_of, events, weather, catalog, signals, trace,
-                              trend_packet, trend_reviews, guardrails_enabled)
+                              trend_packet, trend_reviews, guardrails_enabled,
+                              critic if guardrails_enabled else None)
     model_count = len(briefs)
     event_options = [event for event in events if event["kind"] == "tie_in" and event["name"] not in HOLIDAYS]
     event_options += [event for event in events if event["name"] in HOLIDAYS]
@@ -211,12 +216,12 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
     mode = "LLM-assisted" if model_count == len(briefs) and model_count else "Mixed" if model_count else "Templates"
     return {"start": str(start), "end": str(end), "as_of": str(as_of), "mode": mode,
             "events": events, "weather": weather, "guardrails_enabled": guardrails_enabled,
-            "briefs": sorted(briefs, key=lambda brief: -brief["score"]), "trace": trace,
+            "briefs": sorted(briefs, key=lambda brief: -(brief["score"] + brief.get("brand_score", 0))), "trace": trace,
             "trend_evidence": trend_packet, "trend_reviews": trend_reviews}
 
 
 def model_briefs(planner, start, end, as_of, events, weather, catalog, signals, trace, trend_packet, trend_reviews,
-                 guardrails_enabled=True):
+                 guardrails_enabled=True, critic=None):
     evidence = {"week": [str(start), str(end)], "planning_date": str(as_of),
                 "events": events, "weather": weather, "products": catalog,
                 "formats": list(FORMATS), "trend_evidence": trend_packet, "trend_reviews": trend_reviews, "creative_signals": [
@@ -224,6 +229,7 @@ def model_briefs(planner, start, end, as_of, events, weather, catalog, signals, 
     approved = []
     feedback = []
     for attempt in range(2):
+        scored = len(approved)
         try:
             candidates = planner(evidence, feedback, [brief["format"] for brief in approved])
             trace.extend(planner_log(planner))
@@ -246,6 +252,8 @@ def model_briefs(planner, start, end, as_of, events, weather, catalog, signals, 
                 approved.append(brief)
             if len(approved) == MAX_BRIEFS:
                 break
+        if critic:
+            score_new_briefs(critic, approved, scored, feedback, trace)
         trace.append(f"Model round {attempt + 1}: {len(approved)} approved; {len(feedback)} rejected.")
         trace.extend(feedback)
         # Stop when the list is full, or when nothing needs fixing.
@@ -253,6 +261,30 @@ def model_briefs(planner, start, end, as_of, events, weather, catalog, signals, 
             return approved
     trace.append("Filled remaining slots with reviewed templates where possible.")
     return approved
+
+
+def score_new_briefs(critic, approved, start_index, feedback, trace):
+    """Score new drafts for brand fit. Weak ones go back once, then are dropped."""
+    fresh = approved[start_index:]
+    if not fresh:
+        return
+    try:
+        scores = critic(fresh)
+    except ValueError as error:
+        trace.append(f"Brand scoring unavailable, so these drafts are not scored. {error}")
+        return
+    for brief in fresh:
+        verdict = scores.get(brief["format"])
+        if not verdict:
+            trace.append(f"No brand score returned for {brief['format']}.")
+            continue
+        score, reason = verdict
+        if score <= 2:
+            approved.remove(brief)
+            feedback.append(f"{brief['format']}: brand fit {score}/5. {reason}")
+        else:
+            brief["brand_score"] = score
+            brief["rationale"].append(f"Brand fit (model score, draft rubric): {score}/5. {reason}")
 
 
 def planner_log(planner):
