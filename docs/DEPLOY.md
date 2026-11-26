@@ -29,13 +29,22 @@ Merge to the default branch, then set:
 
 | Kind | Name |
 |---|---|
-| Secret | `ANTHROPIC_API_KEY`, `APIFY_TOKEN`, `WUSHILAND_WEBHOOK_URL` (optional) |
+| Secret | `ANTHROPIC_API_KEY`, `APIFY_TOKEN`; optional `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, or `WUSHILAND_WEBHOOK_URL` |
 | Variable | `DAILY_CHECK_ENABLED=true`, `WEEKLY_RUN_ENABLED=true` |
 | Optional variable | `WUSHILAND_MONTHLY_CAP_USD` (default 15), `WUSHILAND_APIFY_MONTHLY_CAP_USD` (default 5) |
 
 Under Settings, Actions, General, allow workflows read and write permissions. Run each job once by hand from the Actions tab, daily first. These jobs have not yet been run on GitHub.
 
 A daily collection is estimated at about $0.25, so a $5 monthly cap covers about 20 days. `shared/` holds collected captions, creator names and counts. Never make a repository public after the jobs have run, because the history keeps that data.
+
+## Telegram delivery
+
+1. In Telegram, message `@BotFather`, send `/newbot` and follow the steps. Copy the token.
+2. Create a group for the reports, add the bot, and send a message in the group.
+3. Open `https://api.telegram.org/bot<token>/getUpdates` in your own browser and copy the group's chat id.
+4. Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Treat the token like a password.
+
+Delivery has been tested with scripted replies only.
 
 ## On your own computer
 

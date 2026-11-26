@@ -41,7 +41,24 @@ No model is involved. This shows what the checker catches among cases we wrote. 
 - With simulated data and scripted video reviews, the reviewer returned one adapt, one watch and one reject. The agent cited the adopted topic, had one draft rejected and revised it.
 - The daily screening call returned valid structured output for one invented topic.
 
-## 5. Human ratings (not yet done)
+## 5. Real video data
+
+First collections on November 26, 2026 through Apify, searching a few tea related terms:
+
+| Item | Result |
+|---|---|
+| Videos kept | 74 (70 TikTok, 4 Instagram) |
+| Topic groups meeting the multi-creator bar | 1 |
+| Trends marked adapt | 0, because no one has recorded watching the videos and other checks apply |
+| Plans | Drafted by the agent, without citing a trend |
+
+Observed collection limits: several TikTok terms in one run returned only one term, so each term now runs separately; one term returned nothing on one run; most Instagram hashtag results were older than the window.
+
+## 6. Brand fit scoring
+
+One live week after the scoring step was added: five briefs scored 3 or 4 out of 5, with reasons, including one note that a draft used descriptions that were not supplied. This is a single run, scored by a model against a draft rubric. It has not been compared with human ratings. The 20 brief set in section 2 was generated before this step existed.
+
+## 7. Human ratings (not yet done)
 
 Raters score each brief in `runtime/evaluation/ratings.csv` from 1 to 5 for usefulness and brand fit. Target: average of at least 3. Summarise with:
 

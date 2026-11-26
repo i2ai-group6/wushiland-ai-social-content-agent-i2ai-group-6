@@ -19,7 +19,10 @@ It does not measure sales or foot traffic, and we make no claim that it increase
 | TikTok and Instagram collection through Apify, with spending limits | `wushiland/ingest/apify.py` |
 | Staff confirmation of video formats before a trend can be adopted | `wushiland/reviews.py` |
 | Content guardrails with a with and without comparison | `wushiland/guardrails.py`, `scripts/compare_guardrails.py` |
-| Monday report and daily trend alerts, with Slack or Discord delivery | `wushiland/weekly.py`, `wushiland/daily.py` |
+| Second model call that scores brand fit from 1 to 5, with one revision for weak drafts | `wushiland/critic.py` |
+| Memory of the last three weeks so the agent avoids repeating ideas | `wushiland/chat.py`, `wushiland/agent_loop.py` |
+| Scheduled data saved for the hosted page (private repository only) | `wushiland/publish.py` |
+| Monday report and daily trend alerts, with Telegram, Slack or Discord delivery | `wushiland/weekly.py`, `wushiland/daily.py` |
 | Password protected staff page with approval and chat | `streamlit_app.py`, `wushiland/chat.py` |
 | Evaluation script and rating sheet | `scripts/evaluate.py` |
 
@@ -35,7 +38,9 @@ flowchart TD
     G[Skill folder] --> F
     F -->|submit| H[Code checks products, dates, sources and content rules]
     H -->|rejected, once| F
-    H --> I[Staff page and weekly report]
+    H --> M[Second model call scores brand fit]
+    M -->|2 or lower, once| F
+    M --> I[Staff page and weekly report]
     I --> J[Staff edit and approve]
     J --> K[Download for headquarters]
 ```
@@ -76,6 +81,8 @@ ANTHROPIC_API_KEY=
 APIFY_TOKEN=
 APP_PASSWORD=
 WUSHILAND_WEBHOOK_URL=
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
 ```
 
 Then:
@@ -138,14 +145,17 @@ Known limits:
 - Local street fairs, other sports and most off campus events are not in the calendar.
 - Drink serving temperature is not confirmed, so briefs avoid claiming it.
 - Brand voice guidance is a draft.
-- Ideas can repeat across weeks because plans do not remember earlier weeks.
+- The agent is asked to avoid recent ideas, but nothing in code prevents repetition.
+- Brand scores come from a model using a draft rubric, so they are not a human judgement. Template briefs are not scored.
+- A few search terms give a small trend sample.
 - Alerts need a week of history and fresh collection.
 - Hosted storage may be reset, which loses reports, reviews and approvals.
 
 ## What's next
 
 - Confirmed menu, brand guide and local event sources
-- A database so history survives restarts and plans avoid repeats
+- Web search for local events
+- A database so approvals and video reviews survive restarts
 - Official platform access where available
 - Staff and business ratings over several weeks
 - Email planning and posting cadence, if wanted
