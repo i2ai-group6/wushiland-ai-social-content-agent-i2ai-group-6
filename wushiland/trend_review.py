@@ -25,7 +25,7 @@ def load_trend_evidence(as_of, trace):
     exported, data = max(snapshots, key=lambda x: x[0])
     evidence = {}
     for row in data.get('evidence', []) if isinstance(data.get('evidence'),list) else []:
-        if not isinstance(row, dict) or row.get('is_fixture') is not False or row.get('provider') not in ('bright_data','user_upload') or not public_video(row.get('source_url')):
+        if not isinstance(row, dict) or row.get('is_fixture') is not False or row.get('provider') not in ('bright_data','user_upload','apify') or not public_video(row.get('source_url')):
             continue
         try:
             published = timestamp(row.get('published_at')).astimezone(ET).date()
@@ -139,12 +139,12 @@ def creative_draft(proposal, result):
             'verified_trend': False}, []
 
 
-def block_unsafe_ideas(result, trace):
+def block_unsafe_ideas(result, trace, cold=False):
     """Remove ideas that fail the content rules before anyone sees them."""
     draft = result.get('creative_draft')
-    problems = guardrails.check_copy({'concept': result.get('adaptation_concept')})
+    problems = guardrails.check_copy({'concept': result.get('adaptation_concept')}, cold)
     if draft:
-        problems += guardrails.check_copy(draft)
+        problems += guardrails.check_copy(draft, cold)
         problems += guardrails.check_notes([draft['source_basis']])
     problems += guardrails.check_notes([result.get('reason'), result.get('next_step')])
     if not problems:
@@ -158,7 +158,7 @@ def block_unsafe_ideas(result, trace):
     trace.append(f"Withheld unsafe idea for candidate {result['candidate_id']}: " + '; '.join(problems))
 
 
-def assess_trends(packet, catalog, reviewer, trace, guardrails_enabled=True):
+def assess_trends(packet, catalog, reviewer, trace, guardrails_enabled=True, cold=False):
     candidates = packet['candidates']
     if not candidates:
         return []
@@ -195,7 +195,7 @@ def assess_trends(packet, catalog, reviewer, trace, guardrails_enabled=True):
                 result['creative_draft'] = draft
                 result['validation_errors'].extend(draft_errors)
                 if guardrails_enabled:
-                    block_unsafe_ideas(result, trace)
+                    block_unsafe_ideas(result, trace, cold)
             else:
                 trace.append(f"Rejected trend review {c['id']}: " + '; '.join(errors))
         else:

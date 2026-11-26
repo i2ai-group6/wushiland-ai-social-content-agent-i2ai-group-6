@@ -1,0 +1,335 @@
+"""Collect recent TikTok videos and Instagram reels through Apify.
+
+Show the plan and its estimated cost:   python -m wushiland.ingest.apify
+Actually collect (spends Apify credit): python -m wushiland.ingest.apify --confirm
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+from .pipeline import number, save
+from .trends import GENERIC, date
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = "https://api.apify.com/v2"
+DEFAULT_TAGS = ("boba", "bubbletea", "milktea")
+DEFAULT_PER_TAG = 15
+DEFAULT_MONTHLY_CAP = 5.00
+WINDOW_DAYS = 7
+MAX_SECONDS = 180
+
+# Free plan list prices in US dollars, used for estimates only.
+# "cap" is the most Apify may charge for one run. TikTok requires at least 0.50.
+PLATFORMS = {
+    "tiktok": {"actor": "clockworks~tiktok-scraper", "per_item": 0.0037 + 0.0013, "start": 0.006, "cap": 0.50},
+    "instagram": {"actor": "apify~instagram-hashtag-scraper", "per_item": 0.0026, "start": 0.0, "cap": 0.20},
+}
+
+
+class ApifyError(ValueError):
+    """Collection failed. Saved data is left untouched."""
+
+
+def actor_input(platform, tags, per_tag):
+    if platform == "instagram":
+        return {"hashtags": list(tags), "resultsType": "reels", "resultsLimit": per_tag}
+    # Paid extras such as downloads, transcripts and comments stay off.
+    return {"searchQueries": list(tags), "searchSection": "/video", "videoSearchDateFilter": "PAST_WEEK",
+            "resultsPerPage": per_tag, "shouldDownloadVideos": False, "shouldDownloadCovers": False,
+            "shouldDownloadSlideshowImages": False, "shouldDownloadAvatars": False,
+            "shouldDownloadMusicCovers": False, "downloadSubtitlesOptions": "NEVER_DOWNLOAD_SUBTITLES",
+            "commentsPerPost": 0, "maxFollowersPerProfile": 0, "maxFollowingPerProfile": 0,
+            "aiVideoDescription": False, "aiVideoSummary": False, "proxyCountryCode": "None"}
+
+
+def estimate(platform, items):
+    settings = PLATFORMS[platform]
+    return settings["start"] + settings["per_item"] * items
+
+
+def monthly_cap():
+    try:
+        cap = float(os.getenv("WUSHILAND_APIFY_MONTHLY_CAP_USD", str(DEFAULT_MONTHLY_CAP)))
+    except ValueError:
+        raise ApifyError("WUSHILAND_APIFY_MONTHLY_CAP_USD must be a number.") from None
+    if not 0 <= cap < float("inf"):
+        raise ApifyError("WUSHILAND_APIFY_MONTHLY_CAP_USD must be zero or more.")
+    return cap
+
+
+def read_json(path, default):
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        # A damaged record must not reset the cap or start a second paid run.
+        raise ApifyError(f"{path.name} is unreadable. Check it before collecting again.") from None
+
+
+class Client:
+    def __init__(self, token):
+        if not token or not token.strip():
+            raise ApifyError("APIFY_TOKEN is missing.")
+        self.token = token.strip()
+
+    def request(self, method, path, params=None, body=None):
+        url = BASE + path + ("?" + urlencode(params) if params else "")
+        data = None if body is None else json.dumps(body).encode("utf-8")
+        # The token travels in a header so it never appears in an address.
+        request = Request(url, data=data, method=method,
+                          headers={"Authorization": "Bearer " + self.token, "Content-Type": "application/json"})
+        try:
+            with urlopen(request, timeout=90) as response:
+                return json.load(response)
+        except HTTPError as error:
+            try:
+                detail = str(json.load(error)["error"]["message"]).replace(self.token, "[redacted]")[:300]
+            except (ValueError, KeyError, TypeError, AttributeError):
+                detail = "No error detail returned."
+            failure = ApifyError(f"Apify HTTP {error.code}: {detail}")
+            failure.http_status = error.code
+            raise failure from None
+        except (URLError, TimeoutError, ValueError):
+            # A POST is never retried: the run may already have started.
+            raise ApifyError("Apify connection failed. Check the Apify console before trying again.") from None
+
+
+def collect_rows(client, platform, tags, per_tag, state_folder):
+    """Start one run, or resume the one already started, and return its rows."""
+    settings = PLATFORMS[platform]
+    pending_path = state_folder / f"pending-{platform}.json"
+    pending = read_json(pending_path, None)
+    if pending is None:
+        ledger_path = state_folder / "spend.json"
+        ledger = read_json(ledger_path, {})
+        month = datetime.now(timezone.utc).strftime("%Y-%m")
+        spent = ledger.get(month, 0.0)
+        # Reserve the full run limit, because that is the most it could cost.
+        if spent + settings["cap"] > monthly_cap():
+            raise ApifyError(f"Apify cap reached: ${spent:.2f} of ${monthly_cap():.2f} used. No run was started.")
+        params = {"maxTotalChargeUsd": settings["cap"], "timeout": 600}
+        # Count the cost before the request. If the outcome is unclear, it stays counted.
+        ledger[month] = spent + settings["cap"]
+        save(ledger_path, ledger)
+        try:
+            reply = client.request("POST", f"/actors/{settings['actor']}/runs", params,
+                                   actor_input(platform, tags, per_tag))
+        except ApifyError as error:
+            if 400 <= getattr(error, "http_status", 0) < 500:
+                # The request was refused, so nothing was started.
+                ledger[month] = spent
+                save(ledger_path, ledger)
+            raise
+        run = reply.get("data") or {}
+        if not re.fullmatch(r"[A-Za-z0-9]+", str(run.get("id", ""))):
+            raise ApifyError("Apify did not return a run ID. Check the Apify console.")
+        pending = {"run_id": run["id"], "month": month, "reserved": settings["cap"]}
+        save(pending_path, pending)
+
+    run = {}
+    # Each request waits up to 60 seconds for the run to finish.
+    for _ in range(12):
+        run = client.request("GET", f"/actor-runs/{pending['run_id']}", {"waitForFinish": 60}).get("data") or {}
+        if run.get("status") not in ("READY", "RUNNING", "TIMING-OUT", "ABORTING"):
+            break
+    status = run.get("status")
+    if status in ("READY", "RUNNING", "TIMING-OUT", "ABORTING"):
+        raise ApifyError("The Apify run is still working. Run this command again to resume it.")
+    if status != "SUCCEEDED":
+        pending_path.unlink()
+        raise ApifyError(f"The Apify run ended as {status}.")
+    dataset = str(run.get("defaultDatasetId", ""))
+    if not re.fullmatch(r"[A-Za-z0-9]+", dataset):
+        raise ApifyError("The Apify run has no dataset.")
+    limit = len(tags) * per_tag
+    rows = client.request("GET", f"/datasets/{dataset}/items", {"format": "json", "clean": 1, "limit": limit})
+    if not isinstance(rows, list):
+        raise ApifyError("Apify returned an unexpected dataset.")
+    # Replace the reserved amount with an estimate based on what came back.
+    ledger_path = state_folder / "spend.json"
+    ledger = read_json(ledger_path, {})
+    actual = min(estimate(platform, len(rows)), pending["reserved"])
+    ledger[pending["month"]] = max(0.0, ledger.get(pending["month"], 0.0) - pending["reserved"] + actual)
+    save(ledger_path, ledger)
+    pending_path.unlink()
+    return rows
+
+
+def field(row, dotted):
+    """Read a value from nested objects, or from a flat key with dots."""
+    if dotted in row:
+        return row[dotted]
+    value = row
+    for part in dotted.split("."):
+        if not isinstance(value, dict):
+            return None
+        value = value.get(part)
+    return value
+
+
+def count(value):
+    # Instagram uses -1 for a hidden count, which becomes unknown.
+    return number(value)
+
+
+def normalize_row(platform, row, observed):
+    """One evidence record, or None if the row is not a usable recent short video."""
+    if not isinstance(row, dict) or row.get("error") or row.get("errorCode"):
+        return None
+    if platform == "tiktok":
+        if row.get("isAd") or row.get("isSponsored") or row.get("isSlideshow"):
+            return None
+        match = re.fullmatch(r"https://(?:www\.)?tiktok\.com/(@[\w.\-]+)/video/(\d+)/?(?:\?.*)?",
+                             str(row.get("webVideoUrl", "")))
+        if not match:
+            return None
+        url = f"https://www.tiktok.com/{match.group(1)}/video/{match.group(2)}/"
+        published = date(row.get("createTimeISO"))
+        creator = field(row, "authorMeta.name")
+        duration = number(field(row, "videoMeta.duration"))
+        caption = str(row.get("text") or "")
+        metrics = {"plays": count(row.get("playCount")), "likes": count(row.get("diggCount")),
+                   "comments": count(row.get("commentCount")), "shares": count(row.get("shareCount")),
+                   "saves": count(row.get("collectCount"))}
+        music = field(row, "musicMeta.musicId")
+    else:
+        code = str(row.get("shortCode", ""))
+        if row.get("productType") != "clips" or not re.fullmatch(r"[\w\-]+", code):
+            return None
+        url = f"https://www.instagram.com/reel/{code}/"
+        published = date(row.get("timestamp"))
+        creator = row.get("ownerUsername")
+        duration = number(row.get("videoDuration"))
+        caption = str(row.get("caption") or "")
+        metrics = {"plays": count(row.get("videoPlayCount")), "likes": count(row.get("likesCount")),
+                   "comments": count(row.get("commentsCount")), "shares": count(row.get("sharesCount"))}
+        music = None
+    if not creator or published is None or duration is None or not 0 < duration <= MAX_SECONDS:
+        return None
+    if not observed - timedelta(days=WINDOW_DAYS) <= published <= observed:
+        return None
+    tags = {tag.lower() for tag in re.findall(r"#(\w+)", caption)}
+    return {"platform": platform, "provider": "apify", "is_fixture": False, "source_url": url,
+            "creator": str(creator), "title": caption[:100] or "Short video", "description": caption,
+            "published_at": published.isoformat(), "observed_at": observed.isoformat(),
+            "duration_seconds": duration, "metrics": metrics, "hashtags": sorted(tags),
+            "music_id": str(music) if music else None}
+
+
+def build_candidates(evidence, searched):
+    """Group videos by shared hashtag or sound, separately for each platform."""
+    groups = {}
+    for video in evidence:
+        for tag in video["hashtags"]:
+            if tag not in GENERIC and re.fullmatch(r"\w{2,80}", tag):
+                groups.setdefault((video["platform"], "hashtag", tag), []).append(video)
+        if video["music_id"]:
+            groups.setdefault((video["platform"], "audio_id", video["music_id"]), []).append(video)
+    candidates = []
+    for (platform, kind, label), videos in groups.items():
+        # The searched tags appear on nearly everything, so they say nothing about a trend.
+        if len(videos) < 2 or kind == "hashtag" and label in searched:
+            continue
+        creators = len({video["creator"].lower() for video in videos})
+        plays = [video["metrics"]["plays"] for video in videos if video["metrics"]["plays"] is not None]
+        supported = (len(videos) >= 3 and creators >= 3
+                     and sum(value >= 10000 for value in plays) >= 2 and sum(plays) >= 100000)
+        videos = sorted(videos, key=lambda video: video["metrics"]["plays"] or 0, reverse=True)
+        candidates.append({
+            "id": hashlib.sha256(f"{platform}|{kind}|{label}".encode()).hexdigest()[:16],
+            "platform": platform, "kind": kind, "label": label,
+            "evidence_status": "recent_multi_creator_candidate" if supported else "watchlist_insufficient_evidence",
+            "distinct_creators": creators, "total_sample_plays": sum(plays) if plays else None,
+            "evidence_urls": [video["source_url"] for video in videos],
+            "content_format": None, "content_format_requires_video_review": True,
+            "platform_wide_trend_verified": False, "growth_verified_in_sample": False,
+            "commercial_audio_rights": "not_verified"})
+    candidates.sort(key=lambda item: (item["evidence_status"] == "recent_multi_creator_candidate",
+                                      item["distinct_creators"], item["total_sample_plays"] or 0), reverse=True)
+    return candidates
+
+
+def collect(runtime, tags=DEFAULT_TAGS, per_tag=DEFAULT_PER_TAG, platforms=tuple(PLATFORMS), client=None):
+    """Collect, save a snapshot and return (folder, bundle, problems)."""
+    runtime = Path(runtime)
+    client = client or Client(os.getenv("APIFY_TOKEN"))
+    state = runtime / "apify"
+    observed = datetime.now(timezone.utc)
+    evidence = {}
+    problems = []
+    for platform in platforms:
+        try:
+            rows = collect_rows(client, platform, tags, per_tag, state)
+        except ApifyError as error:
+            # One platform failing must not lose the other.
+            problems.append(f"{platform}: {error}")
+            continue
+        save(state / f"raw-{platform}.json", rows)
+        usable = 0
+        for row in rows:
+            video = normalize_row(platform, row, observed)
+            if video:
+                evidence[video["source_url"]] = video
+                usable += 1
+        if not usable:
+            problems.append(f"{platform}: {len(rows)} rows returned, none usable.")
+    if not evidence:
+        raise ApifyError("No usable videos were collected. " + " ".join(problems))
+    videos = list(evidence.values())
+    bundle = {"mode": "live", "generated_at": observed.isoformat(), "source_kind": "apify",
+              "discovery_method": "Apify search of a few tea-related terms on TikTok and Instagram",
+              "sampling_limitations": ["A small search sample, not a trending chart.",
+                                       "Searched terms: " + ", ".join(tags) + ".",
+                                       "No location filter. Local audience fit is unverified."],
+              "evidence": videos, "candidates": build_candidates(videos, set(tags)),
+              "collection_problems": problems}
+    folder = runtime / ("capture-apify-" + observed.strftime("%Y%m%dT%H%M%SZ"))
+    save(folder / "trends.json", bundle)
+    # The local app reads this pointer to reuse the newest collection.
+    save(runtime / "latest.json", {"capture_dir": str(folder.resolve())})
+    return folder, bundle, problems
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--confirm", action="store_true", help="Start paid runs")
+    parser.add_argument("--per-tag", type=int, default=DEFAULT_PER_TAG)
+    parser.add_argument("--tag", action="append", help="Search term, up to 5")
+    parser.add_argument("--platform", choices=list(PLATFORMS), action="append")
+    parser.add_argument("--runtime", default=str(ROOT / "runtime"))
+    args = parser.parse_args(argv)
+    tags = args.tag or list(DEFAULT_TAGS)
+    platforms = args.platform or list(PLATFORMS)
+    if not 1 <= args.per_tag <= 50 or not 1 <= len(tags) <= 5 or not all(re.fullmatch(r"\w{2,40}", t) for t in tags):
+        parser.error("Use 1 to 5 single-word terms and 1 to 50 results per term.")
+    for platform in platforms:
+        items = len(tags) * args.per_tag
+        print(f"{platform}: up to {items} items, estimated ${estimate(platform, items):.2f}, "
+              f"run limit ${PLATFORMS[platform]['cap']:.2f}")
+    if not args.confirm:
+        print("Nothing was started. Add --confirm to collect.")
+        return 0
+    try:
+        folder, bundle, problems = collect(args.runtime, tags, args.per_tag, platforms)
+    except ApifyError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 1
+    supported = sum(c["evidence_status"] == "recent_multi_creator_candidate" for c in bundle["candidates"])
+    print(f"Saved {folder}: {len(bundle['evidence'])} videos, {len(bundle['candidates'])} groups, "
+          f"{supported} with multi-creator evidence.")
+    for problem in problems:
+        print("Warning:", problem)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

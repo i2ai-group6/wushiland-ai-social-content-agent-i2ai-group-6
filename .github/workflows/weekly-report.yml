@@ -25,16 +25,20 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install tzdata
-      # Keeps the spending record between runs. A cache can be lost,
+      # Keeps the spending records between runs. A cache can be lost,
       # so also set a spend limit in the model provider account.
       - uses: actions/cache@v4
         with:
-          path: runtime/spend.json
+          path: |
+            runtime/spend.json
+            runtime/apify
           key: spend-${{ github.run_id }}
           restore-keys: spend-
       # The report is sent to the webhook. It is not uploaded or printed.
-      - run: python -m wushiland.weekly
+      - run: python -m wushiland.weekly --collect
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           WUSHILAND_WEBHOOK_URL: ${{ secrets.WUSHILAND_WEBHOOK_URL }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          WUSHILAND_APIFY_MONTHLY_CAP_USD: ${{ vars.WUSHILAND_APIFY_MONTHLY_CAP_USD || '5' }}
           WUSHILAND_MONTHLY_CAP_USD: ${{ vars.WUSHILAND_MONTHLY_CAP_USD || '50' }}

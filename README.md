@@ -40,7 +40,17 @@ The report is saved in `runtime/reports/`. A week that already has an agent repo
 3. The repository variable `WEEKLY_RUN_ENABLED` is `true`.
 4. The secrets `ANTHROPIC_API_KEY` and `WUSHILAND_WEBHOOK_URL` are set.
 
-A hosted runner has only the files in the repository, so it uses the saved sample data and has no fresh trends. To include current trends, run the command on a machine that holds them, for example with cron: `0 9 * * 1 cd /path/to/repo && python3 -m wushiland.weekly`.
+The workflow collects new videos before the report when the `APIFY_TOKEN` secret is set. You can also schedule it on your own machine, for example with cron: `0 9 * * 1 cd /path/to/repo && python3 -m wushiland.weekly`.
+
+## Collecting videos
+
+```sh
+python -m wushiland.ingest.apify            # show the plan and estimated cost
+python -m wushiland.ingest.apify --confirm  # collect (spends Apify credit)
+python -m wushiland.weekly --collect        # collect, then write the report
+```
+
+This searches a few tea related terms on TikTok and Instagram through Apify and keeps videos from the last seven days. It needs `APIFY_TOKEN`. Each run has a charge limit, and a monthly limit (`WUSHILAND_APIFY_MONTHLY_CAP_USD`, default 5) is checked before a run starts. An unfinished run is resumed, not started again. Collected data stays in `runtime/`.
 
 ## Models and spending
 
@@ -76,7 +86,7 @@ The comparison uses hand written drafts and calls no model. Keyword rules miss t
 - Not yet run against the live Claude API. All tests use scripted replies.
 - No chat interface.
 - No daily trend alerts.
-- Trend data comes from uploads or optional Bright Data collection. Nothing collects it on a schedule.
+- The local app's online button still uses the older Bright Data collector. Apify collection runs from the command line or the weekly job.
 - Weather is simulated. The calendar has few campus events and no sports or academic dates.
 - No hosted version.
 - No evaluation with human ratings.

@@ -1,7 +1,7 @@
 """The automatic Monday report: plan the week, save it and notify staff.
 
 Run with: python -m wushiland.weekly
-It never posts to social media and never starts a paid data collection.
+It never posts to social media. It starts a paid data collection only with --collect.
 """
 import argparse
 import json
@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 from . import budget
 from .agent import ET, generate
 from .agent_loop import AgentPlanner
+from .ingest.apify import ApifyError, collect
 from .llm import review_trends
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,7 +28,7 @@ def week_start(today, weeks_ahead=0):
     return today - timedelta(days=today.weekday()) + timedelta(weeks=weeks_ahead)
 
 
-def build_report(result, spent, cap):
+def build_report(result, spent, cap, notes=()):
     """Turn a result into a plain text report for staff."""
     lines = [f"# Weekly video briefs: {result['start']} to {result['end']}", ""]
     if result["mode"] == "Templates":
@@ -35,6 +36,8 @@ def build_report(result, spent, cap):
     elif result["mode"] == "Mixed":
         lines += ["**Some briefs below are templates, not AI drafts.**", ""]
     weather = result["weather"]
+    for note in notes:
+        lines += [f"**Data warning:** {note}", ""]
     snapshot = result.get("trend_evidence", {}).get("snapshot_at") or "none"
     lines += [
         "Drafts for staff review. Nothing has been posted.",
@@ -121,7 +124,7 @@ def post(url, host, text):
         raise ValueError("The notification could not be delivered.") from None
 
 
-def run(start, reports, today):
+def run(start, reports, today, notes=()):
     """Generate one week and save the report files."""
     has_key = bool(os.getenv("ANTHROPIC_API_KEY", "").strip())
     planner = AgentPlanner() if has_key else None
@@ -129,7 +132,8 @@ def run(start, reports, today):
                       reviewer=review_trends if has_key else None)
     if not has_key:
         result["trace"].append("ANTHROPIC_API_KEY is missing, so no model was used.")
-    report = build_report(result, budget.spent_this_month(), budget.monthly_cap())
+    result["trace"].extend(notes)
+    report = build_report(result, budget.spent_this_month(), budget.monthly_cap(), notes)
     reports.mkdir(parents=True, exist_ok=True)
     path = reports / f"week-{start}.md"
     path.write_text(report, encoding="utf-8")
@@ -149,6 +153,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--weeks-ahead", type=int, default=0, choices=range(0, 5))
     parser.add_argument("--force", action="store_true", help="Run again even if this week has a report")
+    parser.add_argument("--collect", action="store_true", help="Collect new videos first (spends Apify credit)")
     parser.add_argument("--runtime", default=str(ROOT / "runtime"))
     args = parser.parse_args(argv)
     today = datetime.now(ET).date()
@@ -159,12 +164,19 @@ def main(argv=None):
     if already_done(path) and not args.force:
         print(f"A report for {start} already exists. Use --force to run again.")
         return 0
+    notes = []
+    if args.collect:
+        try:
+            notes = collect(runtime)[2]
+        except (ApifyError, OSError) as error:
+            # A failed collection must not stop the report.
+            notes = [f"New collection failed, so saved data is used. {error}"]
     # Use the newest saved upload or collection, if there is one.
     previous = os.environ.get("WUSHILAND_BRIGHTDATA_DIR")
     if previous is None and any(runtime.rglob("trends.json")):
         os.environ["WUSHILAND_BRIGHTDATA_DIR"] = str(runtime)
     try:
-        result, path = run(start, reports, today)
+        result, path = run(start, reports, today, notes)
         sent = notify(staff_message(path.read_text(encoding="utf-8")))
     except (ValueError, OSError) as error:
         print(f"Weekly run failed: {error}", file=sys.stderr)
