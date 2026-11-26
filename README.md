@@ -66,7 +66,7 @@ Python 3.10 or newer.
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-cp /dev/null .env     # only if you do not have one
+touch .env            # creates it if missing, never overwrites
 ```
 
 Put these in `.env`, which Git ignores:
