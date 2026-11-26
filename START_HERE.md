@@ -1,4 +1,6 @@
-# Start the interactive application
+# Data sources and the earlier local page
+
+The main interface is now the staff page (`streamlit run streamlit_app.py`). This guide covers the earlier local page, which keeps file upload and the older Bright Data option. See README.md.
 
 1. Clone or download the repository.
 2. On Windows, double-click `START_APP.cmd`. Python 3.10+ is required. If timezone data is missing, run `python -m pip install tzdata`.

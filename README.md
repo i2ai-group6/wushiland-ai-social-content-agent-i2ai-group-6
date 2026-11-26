@@ -1,96 +1,179 @@
 # Wushiland Weekly Briefs
 
-A planning agent that drafts short video briefs for staff review. Nothing is posted automatically.
+An AI planning agent that drafts short video ideas for a tea shop's staff. Staff review, approve, film and post. The app never posts anything.
+
+## The problem
+
+A small shop has little time to follow short video trends, campus dates, weather and local events, then turn them into something its staff can film. Slow periods make that planning matter most. This prototype gathers those signals and proposes a week of ideas with its reasons and sources.
+
+It does not measure sales or foot traffic, and we make no claim that it increases them.
 
 ## What it does
 
-1. Loads a calendar, simulated weather, the menu and saved video evidence.
-2. Asks Claude to review trend candidates.
-3. Runs an agent: Claude chooses which tools to call, drafts up to five briefs and submits them.
-4. Checks every draft in code. Rejected drafts go back once for revision.
-5. Fills any gap with clearly labelled templates.
+| Feature | Where |
+|---|---|
+| Weekly plan of up to five briefs: hook, concept, script, shots, posting time, reasons, sources | `wushiland/agent.py` |
+| Agent that chooses its own tools and revises rejected drafts | `wushiland/agent_loop.py`, `wushiland/tools.py` |
+| Calendar with university dates, game days and holidays | `wushiland/data/` |
+| Optional National Weather Service forecast, otherwise labelled simulated weather | `wushiland/weather.py` |
+| TikTok and Instagram collection through Apify, with spending limits | `wushiland/ingest/apify.py` |
+| Staff confirmation of video formats before a trend can be adopted | `wushiland/reviews.py` |
+| Content guardrails with a with and without comparison | `wushiland/guardrails.py`, `scripts/compare_guardrails.py` |
+| Monday report and daily trend alerts, with Slack or Discord delivery | `wushiland/weekly.py`, `wushiland/daily.py` |
+| Password protected staff page with approval and chat | `streamlit_app.py`, `wushiland/chat.py` |
+| Evaluation script and rating sheet | `scripts/evaluate.py` |
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Apify collection or CSV upload] --> B[Saved video evidence]
+    B --> C[Code filters evidence and adds blockers]
+    C --> D[Claude reviews topics: adapt, watch or reject]
+    E[Calendar, weather, menu] --> F
+    D --> F[Agent: Claude chooses tools and drafts briefs]
+    G[Skill folder] --> F
+    F -->|submit| H[Code checks products, dates, sources and content rules]
+    H -->|rejected, once| F
+    H --> I[Staff page and weekly report]
+    I --> J[Staff edit and approve]
+    J --> K[Download for headquarters]
+```
+
+The model decides what to look up and what to propose. Code decides what is allowed: it filters evidence, picks posting times, validates every draft, limits cost and blocks unsupported trend claims. If the model fails, the output uses templates and says so.
+
+### Agent tools
+
+| Tool | Purpose |
+|---|---|
+| `get_calendar_context` | Events and holidays in the week |
+| `get_weather_outlook` | Forecast or simulated weather, and likely audience |
+| `get_menu_products` | The only products that may be featured |
+| `get_trend_evidence` | Reviewed topics with blockers and sample metrics |
+| `get_creative_references` | Saved format ideas |
+| `check_event_conflicts` | Whether a date is blocked |
+| `get_posting_window` | Eligible posting dates |
+| `check_brand_and_safety` | Content rule check on a draft |
+| `submit_briefs` | Hand drafts to validation |
+
+Each tool has a description written for the model in `wushiland/tools.py`. The agent also reads `skills/wushiland-brief/` at run time.
 
 ## Quick start
 
-Use Python 3.10 or newer.
+Python 3.10 or newer.
 
 ```sh
+python -m venv .venv
+. .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m wushiland.app
+cp /dev/null .env     # only if you do not have one
 ```
 
-Open the localhost address printed in the terminal, open **API connections**, enter a Claude API key and generate. On Windows, `START_APP.cmd` also starts the app. Without a key, the app produces templates.
+Put these in `.env`, which Git ignores:
 
-## Weekly run
+```
+ANTHROPIC_API_KEY=
+APIFY_TOKEN=
+APP_PASSWORD=
+WUSHILAND_WEBHOOK_URL=
+```
+
+Then:
 
 ```sh
-export ANTHROPIC_API_KEY=...
-python -m wushiland.weekly                  # this week, starting Monday
-python -m wushiland.weekly --weeks-ahead 1  # next week
+set -a; . ./.env; set +a
+streamlit run streamlit_app.py              # staff page
+python -m wushiland.weekly                  # this week's report
+python -m wushiland.ingest.apify            # collection plan and cost
+python -m wushiland.ingest.apify --confirm  # collect (spends credit)
+python -m wushiland.daily                   # daily alert check
+python -m wushiland.chat                    # chat in the terminal
 ```
 
-The report is saved in `runtime/reports/`. A week that already has an agent report is not run again unless you add `--force`. Set `WUSHILAND_WEBHOOK_URL` to a Slack or Discord webhook to receive the briefs.
+Without a model key everything still runs and produces labelled templates. `python -m wushiland.app` starts the earlier local page, which keeps CSV and JSON upload.
 
-### Running it every Monday
+Deployment and scheduling steps are in [docs/DEPLOY.md](docs/DEPLOY.md).
 
-`.github/workflows/weekly-report.yml` runs the report on Mondays. It stays off until all of these are true:
+## Cost controls
 
-1. The workflow is on the default branch.
-2. The repository is private.
-3. The repository variable `WEEKLY_RUN_ENABLED` is `true`.
-4. The secrets `ANTHROPIC_API_KEY` and `WUSHILAND_WEBHOOK_URL` are set.
-
-The workflow collects new videos before the report when the `APIFY_TOKEN` secret is set. You can also schedule it on your own machine, for example with cron: `0 9 * * 1 cd /path/to/repo && python3 -m wushiland.weekly`.
-
-## Collecting videos
-
-```sh
-python -m wushiland.ingest.apify            # show the plan and estimated cost
-python -m wushiland.ingest.apify --confirm  # collect (spends Apify credit)
-python -m wushiland.weekly --collect        # collect, then write the report
-```
-
-This searches a few tea related terms on TikTok and Instagram through Apify and keeps videos from the last seven days. It needs `APIFY_TOKEN`. Each run has a charge limit, and a monthly limit (`WUSHILAND_APIFY_MONTHLY_CAP_USD`, default 5) is checked before a run starts. An unfinished run is resumed, not started again. Collected data stays in `runtime/`.
-
-## Models and spending
-
-| Setting | Default |
+| Control | Default |
 |---|---|
-| `WUSHILAND_CLAUDE_MODEL` | `claude-sonnet-5-5` |
-| `WUSHILAND_MONTHLY_CAP_USD` | `50` |
+| Monthly model cap, checked before every call (`WUSHILAND_MONTHLY_CAP_USD`) | $50 |
+| One agent run: model calls, tool calls, time and cost | 12, 30, 7 minutes, $2 |
+| Monthly collection cap (`WUSHILAND_APIFY_MONTHLY_CAP_USD`) | $5 |
+| Staff page daily plans and chat questions | 10 and 40 |
 
-Each call is checked against the monthly cap before it is sent, and its estimated cost is recorded in `runtime/spend.json`. One agent run is also limited by model calls, tool calls, time and cost. If a limit is reached, the output falls back to templates and says so.
+In our first live tests on Claude Sonnet 5.5 without trend videos, one weekly plan cost a few cents. Real trend data costs more. These caps cover only this copy of the app, so also set limits in the provider accounts.
 
-The cap covers model calls made from this copy of the app only. It does not cover data collection. Also set a spend limit in the provider account.
+## Evaluation
 
-Requests use the provider's fallback option, so a declined request may be answered by an earlier Claude model.
+See [docs/EVALUATION.md](docs/EVALUATION.md) for method, results and what has not been measured.
 
-## Agent tools
+## Responsible AI
 
-The tools are declared in `wushiland/tools.py`: calendar, weather, menu, trend evidence, creative references, event conflicts, posting window, brand and safety check, and brief submission. Each call and its stated reason appear under **Agent decisions**.
+- **Human control.** Nothing is posted or sent to headquarters automatically. Edited briefs are checked again before approval.
+- **No invented evidence.** Cited videos and topic IDs are checked against saved records. A topic cannot be adopted until staff watch its videos.
+- **Honest labels.** Template, fallback, simulated data and simulated weather are labelled.
+- **Untrusted text.** Captions and uploads are treated as information. The model's tools are read only apart from submitting drafts, so injected text cannot post, spend on collection or change files. Research shows agents remain vulnerable to prompt injection (Debenedetti et al., 2024), and we have not measured our resistance with live attacks.
+- **Limits of rules.** Guardrails are keyword rules. They miss paraphrases, other languages and many named songs or brands.
+- **The model has not watched videos.** It reads captions, dates and counts.
+- **Bias and coverage.** A few English search terms give a narrow sample with no location filter. It may favour large creators and miss the shop's local and multilingual audience.
+- **Data.** Public video captions are sent to the model provider. Do not enter sales figures or private information. Collected data stays out of Git.
+- **People in videos.** Rules and review ask for consent before filming anyone.
+- **Platform terms.** Collection uses a third party service. Check platform terms and get permission before regular use.
 
-The agent's guidance is loaded from `skills/wushiland-brief/`. The brand voice file is a draft.
+## Data and simulation
 
-## Guardrails
+No business sales data is used or stored here. `scripts/make_sample_data.py` writes invented videos for demonstrations. Quality checks: every record is flagged as a fixture, links use the reserved `example.com` domain, topic names are prefixed `SIMULATED`, one topic is deliberately too weak to qualify, the data is read only when `WUSHILAND_SAMPLE_DATA=1`, and a test confirms both the switch and the labels. It shows how the system behaves and says nothing about real trends.
 
-`wushiland/guardrails.py` checks briefs, templates and trend ideas with keyword rules. Compare behaviour with the rules on and off:
+## How we used agentic tools to build this
 
-```sh
-python scripts/compare_guardrails.py
-```
+An AI coding assistant (Claude Code) audited the first version against the written scope, then built features in small commits with offline tests, and ran live checks only within approved spending limits. People decide scope, review the changes and approve briefs.
 
-The comparison uses hand written drafts and calls no model. Keyword rules miss things, so staff review is required.
+## Scope and limits
 
-## Current limits
+In scope: ideas and scripts for short videos, planning support, staff review. Out of scope: finished videos, automatic posting, point of sale integration, sales or return measurement.
 
-- Not yet run against the live Claude API. All tests use scripted replies.
-- No chat interface.
-- No daily trend alerts.
-- The local app's online button still uses the older Bright Data collector. Apify collection runs from the command line or the weekly job.
-- Weather is simulated. The calendar has few campus events and no sports or academic dates.
-- No hosted version.
-- No evaluation with human ratings.
-- The model reads captions, dates and metrics. It does not watch videos.
+Known limits:
+- Local street fairs, other sports and most off campus events are not in the calendar.
+- Drink serving temperature is not confirmed, so briefs avoid claiming it.
+- Brand voice guidance is a draft.
+- Ideas can repeat across weeks because plans do not remember earlier weeks.
+- Alerts need a week of history and fresh collection.
+- Hosted storage may be reset, which loses reports, reviews and approvals.
+
+## What's next
+
+- Confirmed menu, brand guide and local event sources
+- A database so history survives restarts and plans avoid repeats
+- Official platform access where available
+- Staff and business ratings over several weeks
+- Email planning and posting cadence, if wanted
+- Live prompt injection testing
+
+## Team
+
+| Name | GitHub | Bio |
+|---|---|---|
+| Jocelyn Wang | [JocelynWang0414](https://github.com/JocelynWang0414) | _to be added_ |
+| Griffin Lin | [GriffinXL](https://github.com/GriffinXL) | _to be added_ |
+| Chavakorn Arunkunarax | [Chavakorn8448](https://github.com/Chavakorn8448) | _to be added_ |
+| _name to be added_ | [Zipu-Wang](https://github.com/Zipu-Wang) | _to be added_ |
+| _name to be added_ | [heatheer-hub](https://github.com/heatheer-hub) | _to be added_ |
+
+Carnegie Mellon University, 95-891 Introduction to AI, Fall 2026. Intellectual property terms are to be confirmed with the course instructor. Project board: [GitHub project](https://github.com/users/JocelynWang0414/projects/1/views/1).
+
+## References
+
+1. E. Debenedetti, J. Zhang, M. Balunović, L. Beurer-Kellner, M. Fischer, F. Tramèr. AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. 2024. https://arxiv.org/abs/2406.13352
+2. S. Yao, N. Shinn, P. Razavi, K. Narasimhan. τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. 2024. https://arxiv.org/abs/2406.12045
+3. Carnegie Mellon University academic calendar 2026-2027. https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf
+4. University of Pittsburgh academic calendar 2026-2027. https://www.registrar.pitt.edu/calendars
+5. Pittsburgh Steelers schedule. https://www.steelers.com/schedule/
+6. National Weather Service API. https://api.weather.gov
+7. Claude API documentation. https://platform.claude.com/docs
+8. Apify API documentation. https://docs.apify.com/api/v2
+9. Streamlit documentation. https://docs.streamlit.io
 
 ## Tests
 
@@ -98,9 +181,8 @@ The comparison uses hand written drafts and calls no model. Keyword rules miss t
 python -m unittest discover -s tests -v
 ```
 
-Tests run offline and need no keys.
+Tests run offline with scripted model replies and invented records.
 
 ## More
 
-- [START_HERE.md](START_HERE.md): data sources and uploads
-- [PROJECT_SCOPE.md](PROJECT_SCOPE.md): project scope draft
+[Project scope](PROJECT_SCOPE.md) · [Data sources and uploads](START_HERE.md) · [Presentation plan](docs/PRESENTATION.md)
