@@ -98,10 +98,13 @@ def evidence_from(result):
             "trend_reviews": result.get("trend_reviews", []), "creative_signals": []}
 
 
-def latest_result(runtime=None):
-    """The newest saved weekly report, or None."""
-    reports = sorted((Path(runtime or ROOT / "runtime") / "reports").glob("week-*.json"))
-    return json.loads(reports[-1].read_text(encoding="utf-8")) if reports else None
+def latest_result(runtime=None, shared=None):
+    """The saved report for the latest week, or None. A local copy wins over a shared one."""
+    reports = {}
+    for folder in (Path(shared or ROOT / "shared"), Path(runtime or ROOT / "runtime")):
+        for path in (folder / "reports").glob("week-*.json"):
+            reports[path.name] = path
+    return json.loads(reports[max(reports)].read_text(encoding="utf-8")) if reports else None
 
 
 def main():

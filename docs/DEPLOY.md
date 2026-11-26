@@ -17,21 +17,25 @@ WUSHILAND_LIVE_WEATHER = "1"
 
 4. Open the app, sign in and plan a week.
 
-The hosted page never collects data. It uses the data in the repository, so it has no fresh trends. Files it writes can be lost when the app restarts. Download approvals and reports.
+The hosted page never collects data itself. It reads the newest data that the scheduled jobs save in `shared/`. Files written by the page (approvals, video reviews) can be lost when it restarts, so download approvals.
 
 Never commit `.streamlit/secrets.toml` or `.env`.
 
-## Monday report and daily check on GitHub Actions
+## Automatic data on GitHub Actions
 
-Both workflows stay off unless the repository is private. Merge to the default branch, then set:
+Both jobs stay off unless the repository is private. The daily job collects videos, checks for new topics and saves the results to `shared/`. The Monday job plans the week from that data, saves the report to `shared/` and sends it to the webhook. The hosted page should update after each saved change.
+
+Merge to the default branch, then set:
 
 | Kind | Name |
 |---|---|
-| Secret | `ANTHROPIC_API_KEY`, `APIFY_TOKEN`, `WUSHILAND_WEBHOOK_URL` |
-| Variable | `WEEKLY_RUN_ENABLED=true`, `DAILY_CHECK_ENABLED=true` |
-| Optional variable | `WUSHILAND_MONTHLY_CAP_USD`, `WUSHILAND_APIFY_MONTHLY_CAP_USD` |
+| Secret | `ANTHROPIC_API_KEY`, `APIFY_TOKEN`, `WUSHILAND_WEBHOOK_URL` (optional) |
+| Variable | `DAILY_CHECK_ENABLED=true`, `WEEKLY_RUN_ENABLED=true` |
+| Optional variable | `WUSHILAND_MONTHLY_CAP_USD` (default 15), `WUSHILAND_APIFY_MONTHLY_CAP_USD` (default 5) |
 
-Run each once by hand from the Actions tab. A daily collection uses up to about $0.35, so a $5 monthly cap covers about two weeks. Raise the cap only with a paid plan and a limit in the Apify account.
+Under Settings, Actions, General, allow workflows read and write permissions. Run each job once by hand from the Actions tab, daily first. These jobs have not yet been run on GitHub.
+
+A daily collection is estimated at about $0.25, so a $5 monthly cap covers about 20 days. `shared/` holds collected captions, creator names and counts. Never make a repository public after the jobs have run, because the history keeps that data.
 
 ## On your own computer
 

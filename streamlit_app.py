@@ -188,7 +188,9 @@ with trend_tab:
                             st.error(str(error))
 
 with alert_tab:
-    state = dashboard.read_json(RUNTIME / "alerts.json", {})
+    # The scheduled check saves alerts to the shared folder on the hosted page.
+    local = RUNTIME / "alerts.json"
+    state = dashboard.read_json(local if local.exists() else ROOT / "shared" / "alerts.json", {})
     last = state.get("last_run")
     if not last:
         st.info("The daily check has not run here yet.")

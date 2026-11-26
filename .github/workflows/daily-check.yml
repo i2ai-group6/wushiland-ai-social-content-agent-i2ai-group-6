@@ -7,35 +7,46 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
+# Both scheduled jobs write the shared folder, so they never run at the same time.
 concurrency:
-  group: daily-check
+  group: shared-data
   cancel-in-progress: false
 
 jobs:
-  check:
+  run:
     if: github.event.repository.private == true && vars.DAILY_CHECK_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      WUSHILAND_LIVE_WEATHER: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: python -m pip install tzdata
-      # Keeps alert history and spending records between runs.
-      - uses: actions/cache@v4
-        with:
-          path: |
-            runtime/alerts.json
-            runtime/spend.json
-            runtime/apify
-          key: daily-${{ github.run_id }}
-          restore-keys: daily-
+      - run: python -m wushiland.publish restore
       - run: python -m wushiland.daily --collect
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           WUSHILAND_WEBHOOK_URL: ${{ secrets.WUSHILAND_WEBHOOK_URL }}
+          WUSHILAND_MONTHLY_CAP_USD: ${{ vars.WUSHILAND_MONTHLY_CAP_USD || '15' }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           WUSHILAND_APIFY_MONTHLY_CAP_USD: ${{ vars.WUSHILAND_APIFY_MONTHLY_CAP_USD || '5' }}
+      # Save data and spending records even if the step above failed.
+      - name: Save shared data
+        if: always()
+        env:
+          WUSHILAND_ALLOW_PUBLISH: "1"
+        run: |
+          python -m wushiland.publish save
+          git config user.name "scheduled-run"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p shared
+          git add shared
+          git diff --cached --quiet && exit 0
+          git commit -m "Update shared data"
+          git pull --rebase
+          git push
