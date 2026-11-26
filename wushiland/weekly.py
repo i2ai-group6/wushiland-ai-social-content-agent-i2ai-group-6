@@ -1,0 +1,185 @@
+"""The automatic Monday report: plan the week, save it and notify staff.
+
+Run with: python -m wushiland.weekly
+It never posts to social media and never starts a paid data collection.
+"""
+import argparse
+import json
+import os
+import sys
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
+
+from . import budget
+from .agent import ET, generate
+from .agent_loop import AgentPlanner
+from .llm import review_trends
+
+ROOT = Path(__file__).resolve().parent.parent
+WEBHOOK_HOSTS = {"hooks.slack.com", "discord.com"}
+
+
+def week_start(today, weeks_ahead=0):
+    """The Monday of this week, or of a later week."""
+    return today - timedelta(days=today.weekday()) + timedelta(weeks=weeks_ahead)
+
+
+def build_report(result, spent, cap):
+    """Turn a result into a plain text report for staff."""
+    lines = [f"# Weekly video briefs: {result['start']} to {result['end']}", ""]
+    if result["mode"] == "Templates":
+        lines += ["**TEMPLATE FALLBACK. The AI agent did not produce these briefs.**", ""]
+    elif result["mode"] == "Mixed":
+        lines += ["**Some briefs below are templates, not AI drafts.**", ""]
+    weather = result["weather"]
+    snapshot = result.get("trend_evidence", {}).get("snapshot_at") or "none"
+    lines += [
+        "Drafts for staff review. Nothing has been posted.",
+        "",
+        f"- Drafting mode: {result['mode']}",
+        f"- Weather (SIMULATED): {weather['condition']}, {weather['fahrenheit']}F",
+        f"- Trend data last updated: {snapshot}",
+        f"- Model spend this month (estimate): ${spent:.2f} of ${cap:.2f}",
+        "",
+    ]
+    if not result["briefs"]:
+        lines += ["No eligible posting date remains in this week.", ""]
+    for number, brief in enumerate(result["briefs"], 1):
+        posting = datetime.fromisoformat(brief["posting_time"]).strftime("%a %b %d, %I:%M %p ET")
+        lines += [f"## {number}. {brief['hook']}", "",
+                  f"Product: {brief['product']}. Suggested post: {posting}.", "",
+                  brief["concept"], "", "Script:"]
+        lines += [f"- {line}" for line in brief["script"]]
+        lines += ["", "Shots:"]
+        lines += [f"- {line}" for line in brief["shots"]]
+        lines += ["", "Why:"]
+        lines += [f"- {line}" for line in brief["rationale"]]
+        lines += ["", "Sources:"]
+        lines += [f"- {source}" for source in dict.fromkeys(brief["sources"])]
+        lines += ["", brief["staff_review"], ""]
+    lines += ["## How this was produced", ""]
+    lines += [f"- {step}" for step in result["trace"]]
+    return "\n".join(lines) + "\n"
+
+
+def split_message(text, size=1900):
+    """Cut a long report into chat-sized parts, keeping whole lines."""
+    parts = []
+    current = ""
+    for line in text.splitlines(keepends=True):
+        while len(line) > size:
+            if current:
+                parts.append(current)
+                current = ""
+            parts.append(line[:size])
+            line = line[size:]
+        if len(current) + len(line) > size:
+            parts.append(current)
+            current = ""
+        current += line
+    if current:
+        parts.append(current)
+    return parts
+
+
+def staff_message(report):
+    """The report without the technical trace. A temporary runner loses its files,
+    so the message itself must carry the briefs."""
+    return report.split("## How this was produced")[0].rstrip() + "\n"
+
+
+def notify(text):
+    """Send text to Slack or Discord if a webhook is set. Return True if sent."""
+    url = os.getenv("WUSHILAND_WEBHOOK_URL", "").strip()
+    if not url:
+        return False
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or parsed.hostname not in WEBHOOK_HOSTS:
+        raise ValueError("WUSHILAND_WEBHOOK_URL must be a Slack or Discord HTTPS webhook.")
+    for part in split_message(text):
+        post(url, parsed.hostname, part)
+    return True
+
+
+def post(url, host, text):
+    if host == "discord.com":
+        body = {"content": text, "allowed_mentions": {"parse": []}}
+    else:
+        # Escape characters Slack would read as links or mentions.
+        safe = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        body = {"text": safe}
+    request = Request(url, data=json.dumps(body).encode("utf-8"),
+                      headers={"Content-Type": "application/json", "User-Agent": "weekly-report"})
+    try:
+        with urlopen(request, timeout=30):
+            pass
+    except (HTTPError, URLError, TimeoutError):
+        # The address is a secret, so it is left out of the message.
+        raise ValueError("The notification could not be delivered.") from None
+
+
+def run(start, reports, today):
+    """Generate one week and save the report files."""
+    has_key = bool(os.getenv("ANTHROPIC_API_KEY", "").strip())
+    planner = AgentPlanner() if has_key else None
+    result = generate(start, as_of=today, planner=planner,
+                      reviewer=review_trends if has_key else None)
+    if not has_key:
+        result["trace"].append("ANTHROPIC_API_KEY is missing, so no model was used.")
+    report = build_report(result, budget.spent_this_month(), budget.monthly_cap())
+    reports.mkdir(parents=True, exist_ok=True)
+    path = reports / f"week-{start}.md"
+    path.write_text(report, encoding="utf-8")
+    path.with_suffix(".json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    return result, path
+
+
+def already_done(path):
+    """True when this week already has an agent report, so we do not pay twice."""
+    try:
+        return json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))["mode"] != "Templates"
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--weeks-ahead", type=int, default=0, choices=range(0, 5))
+    parser.add_argument("--force", action="store_true", help="Run again even if this week has a report")
+    parser.add_argument("--runtime", default=str(ROOT / "runtime"))
+    args = parser.parse_args(argv)
+    today = datetime.now(ET).date()
+    start = week_start(today, args.weeks_ahead)
+    runtime = Path(args.runtime)
+    reports = runtime / "reports"
+    path = reports / f"week-{start}.md"
+    if already_done(path) and not args.force:
+        print(f"A report for {start} already exists. Use --force to run again.")
+        return 0
+    # Use the newest saved upload or collection, if there is one.
+    previous = os.environ.get("WUSHILAND_BRIGHTDATA_DIR")
+    if previous is None and any(runtime.rglob("trends.json")):
+        os.environ["WUSHILAND_BRIGHTDATA_DIR"] = str(runtime)
+    try:
+        result, path = run(start, reports, today)
+        sent = notify(staff_message(path.read_text(encoding="utf-8")))
+    except (ValueError, OSError) as error:
+        print(f"Weekly run failed: {error}", file=sys.stderr)
+        try:
+            notify(f"The weekly brief run for {start} failed. Please check it.")
+        except ValueError:
+            pass
+        return 1
+    finally:
+        if previous is None:
+            os.environ.pop("WUSHILAND_BRIGHTDATA_DIR", None)
+    # Report contents stay out of logs.
+    print(f"Saved {path} ({result['mode']}, {len(result['briefs'])} briefs). Notified: {sent}.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
