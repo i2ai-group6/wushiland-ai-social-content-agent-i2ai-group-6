@@ -4,12 +4,14 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import guardrails
 from .brightdata import load_creative_signals
 from .trend_review import load_trend_evidence, assess_trends
 
 DATA = Path(__file__).parent / "data"
 ET = ZoneInfo("America/New_York")
 DAY = timedelta(days=1)
+MAX_BRIEFS = 5
 FORMATS = {
     "routine": ("Three stops, one tea break", "Cut from the outing to the storefront to the first sip."),
     "pour": ("A closer look at your tea break", "Open with a tight pour shot and cut to the finished drink."),
@@ -77,16 +79,16 @@ def posting_window(start, end, events, event, as_of, attempt):
     return datetime.combine(candidates[index], datetime.strptime("15:00" if attempt % 2 == 0 else "12:00", "%H:%M").time(), ET)
 
 
-def brand_review(brief, catalog):
+def brand_review(brief, catalog, enabled=True):
     problems = []
+    # Structure checks always run. Content rules can be switched off for comparison.
     if brief["product"] not in {product["name"] for product in catalog}:
         problems.append("Product is missing from catalog")
     if len(brief["shots"]) != 3 or len(brief["script"]) != 3:
         problems.append("Brief does not contain three production beats")
-    copy = " ".join([brief["hook"], brief["concept"], *brief["script"], *brief["shots"], *brief["rationale"]]).lower()
-    for phrase in ("official partner", "guaranteed", "free boba", "% off", "cures", "film strangers"):
-        if phrase in copy:
-            problems.append(f"Review required for wording: {phrase}")
+    if enabled:
+        problems += guardrails.check_copy(brief)
+        problems += guardrails.check_notes(brief["rationale"])
     return problems
 
 
@@ -116,8 +118,8 @@ def draft_brief(product, format_name, event, weather, window):
     }
 
 
-def generate(start, *, as_of=None, planner=None, reviewer=None):
-    """Gather evidence and pursue three distinct publishable candidates."""
+def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabled=True):
+    """Gather evidence and pursue up to five distinct briefs for staff review."""
     as_of = as_of or datetime.now(ET).date()
     end = start + DAY * 6
     if end < as_of:
@@ -128,10 +130,11 @@ def generate(start, *, as_of=None, planner=None, reviewer=None):
     trace = ["Read the calendar, seasonal scenario, and product catalog."]
     signals = load_creative_signals(as_of, trace)
     trend_packet = load_trend_evidence(as_of, trace)
-    trend_reviews = assess_trends(trend_packet, catalog, reviewer, trace)
+    trend_reviews = assess_trends(trend_packet, catalog, reviewer, trace, guardrails_enabled)
     briefs = []
     if planner:
-        briefs = model_briefs(planner, start, end, as_of, events, weather, catalog, signals, trace, trend_packet, trend_reviews)
+        briefs = model_briefs(planner, start, end, as_of, events, weather, catalog, signals, trace,
+                              trend_packet, trend_reviews, guardrails_enabled)
     model_count = len(briefs)
     event_options = [event for event in events if event["name"] not in
                      {"Thanksgiving", "Christmas Day", "New Year's Day", "Independence Day"}]
@@ -139,7 +142,7 @@ def generate(start, *, as_of=None, planner=None, reviewer=None):
     signal_formats = {signal["format"]: signal for signal in reversed(signals)}
     formats = dict.fromkeys([*signal_formats, *FORMATS])
     for attempt, format_name in enumerate(formats):
-        if len(briefs) >= 3:
+        if len(briefs) >= MAX_BRIEFS:
             break
         if any(brief["format"] == format_name for brief in briefs):
             continue
@@ -159,23 +162,27 @@ def generate(start, *, as_of=None, planner=None, reviewer=None):
         for product in ordered:
             brief = draft_brief(product, format_name, event, weather, window)
             add_reference(brief, signal_formats.get(format_name))
-            problems = brand_review(brief, catalog)
+            problems = brand_review(brief, catalog, guardrails_enabled)
             if problems:
                 trace.append(f"Rejected {format_name} with {product['name']}: {', '.join(problems)}.")
                 continue
             briefs.append(brief)
             break
-        if len(briefs) == 3:
+        if len(briefs) == MAX_BRIEFS:
             break
-    trace.append(f"Approved {len(briefs)} of 3 requested briefs after rule-based review.")
+    checks = "rule-based review" if guardrails_enabled else "structure checks only (guardrails OFF)"
+    trace.append(f"Approved {len(briefs)} of {MAX_BRIEFS} requested briefs after {checks}.")
+    if not briefs:
+        trace.append("No eligible posting date remains in this week. Choose another week.")
     mode = "LLM-assisted" if model_count == len(briefs) and model_count else "Mixed" if model_count else "Templates"
     return {"start": str(start), "end": str(end), "as_of": str(as_of), "mode": mode,
-            "events": events, "weather": weather,
+            "events": events, "weather": weather, "guardrails_enabled": guardrails_enabled,
             "briefs": sorted(briefs, key=lambda brief: -brief["score"]), "trace": trace,
             "trend_evidence": trend_packet, "trend_reviews": trend_reviews}
 
 
-def model_briefs(planner, start, end, as_of, events, weather, catalog, signals, trace, trend_packet, trend_reviews):
+def model_briefs(planner, start, end, as_of, events, weather, catalog, signals, trace, trend_packet, trend_reviews,
+                 guardrails_enabled=True):
     evidence = {"week": [str(start), str(end)], "planning_date": str(as_of),
                 "events": events, "weather": weather, "products": catalog,
                 "formats": list(FORMATS), "trend_evidence": trend_packet, "trend_reviews": trend_reviews, "creative_signals": [
@@ -185,7 +192,9 @@ def model_briefs(planner, start, end, as_of, events, weather, catalog, signals, 
     for attempt in range(2):
         try:
             candidates = planner(evidence, feedback, [brief["format"] for brief in approved])
+            trace.extend(planner_log(planner))
         except ValueError as error:
+            trace.extend(planner_log(planner))
             trace.append(str(error))
             from .llm import ResponseFormatError
             if isinstance(error, ResponseFormatError) and attempt == 0:
@@ -194,23 +203,32 @@ def model_briefs(planner, start, end, as_of, events, weather, catalog, signals, 
                 continue
             break
         feedback = []
-        for candidate in candidates[:5]:
-            brief, problem = validate_candidate(candidate, evidence, start, end, as_of, attempt, approved, signals)
+        for candidate in candidates[:MAX_BRIEFS]:
+            brief, problem = validate_candidate(candidate, evidence, start, end, as_of, attempt, approved, signals,
+                                                guardrails_enabled)
             if problem:
                 feedback.append(problem)
             else:
                 approved.append(brief)
-            if len(approved) == 3:
+            if len(approved) == MAX_BRIEFS:
                 break
         trace.append(f"Model round {attempt + 1}: {len(approved)} approved; {len(feedback)} rejected.")
         trace.extend(feedback)
-        if len(approved) == 3:
+        # Stop when the list is full, or when nothing needs fixing.
+        if len(approved) == MAX_BRIEFS or not feedback and approved:
             return approved
     trace.append("Filled remaining slots with reviewed templates where possible.")
     return approved
 
 
-def validate_candidate(candidate, evidence, start, end, as_of, attempt, approved, signals):
+def planner_log(planner):
+    """Tool calls recorded by an agent planner, if it keeps any."""
+    drain = getattr(planner, "drain_log", None)
+    return drain() if drain else []
+
+
+def validate_candidate(candidate, evidence, start, end, as_of, attempt, approved, signals,
+                       guardrails_enabled=True):
     if not isinstance(candidate, dict):
         return None, "Each proposed brief must be a JSON object."
     catalog, events, weather = evidence["products"], evidence["events"], evidence["weather"]
@@ -251,9 +269,9 @@ def validate_candidate(candidate, evidence, start, end, as_of, attempt, approved
         brief['trend_candidate_id'] = trend_id
     else:
         brief['trend_candidate_id'] = None
-    problems = brand_review(brief, catalog)
+    problems = brand_review(brief, catalog, guardrails_enabled)
     if problems:
-        return None, ", ".join(problems)
+        return None, f"{format_name}: " + ", ".join(problems)
     return brief, None
 
 

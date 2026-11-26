@@ -16,7 +16,7 @@ from wushiland.agent import generate
 class OnlineAppTests(unittest.TestCase):
     def test_auto_reuses_recent_snapshot_and_refreshes_expired(self):
         from datetime import datetime, timezone, timedelta
-        with TemporaryDirectory() as d,patch.dict(os.environ,{'BRIGHTDATA_API_KEY':'test','GEMINI_API_KEY':'test'}),patch('wushiland.app.threading.Thread'):
+        with TemporaryDirectory() as d,patch.dict(os.environ,{'BRIGHTDATA_API_KEY':'test','ANTHROPIC_API_KEY':'test'}),patch('wushiland.app.threading.Thread'):
             app=Application(d); folder=Path(d)/'capture'; folder.mkdir()
             (Path(d)/'latest.json').write_text(json.dumps({'capture_dir':str(folder)}))
             for hours,expected in [(1,False),(25,True),(-1,True)]:
@@ -26,7 +26,7 @@ class OnlineAppTests(unittest.TestCase):
                 self.assertEqual(app.jobs[key]['refresh'],expected)
 
     def test_auto_missing_snapshot_and_duplicate_click(self):
-        with TemporaryDirectory() as d,patch.dict(os.environ,{'BRIGHTDATA_API_KEY':'test','GEMINI_API_KEY':'test'}),patch('wushiland.app.threading.Thread') as worker:
+        with TemporaryDirectory() as d,patch.dict(os.environ,{'BRIGHTDATA_API_KEY':'test','ANTHROPIC_API_KEY':'test'}),patch('wushiland.app.threading.Thread') as worker:
             app=Application(d)
             key=app.create('2099-01-01')
             self.assertTrue(app.jobs[key]['refresh'])
@@ -34,7 +34,7 @@ class OnlineAppTests(unittest.TestCase):
             self.assertEqual(worker.call_count,1)
 
     def test_auto_resumes_waiting_collection(self):
-        with TemporaryDirectory() as d,patch.dict(os.environ,{'BRIGHTDATA_API_KEY':'test','GEMINI_API_KEY':'test'}),patch('wushiland.app.threading.Thread'):
+        with TemporaryDirectory() as d,patch.dict(os.environ,{'BRIGHTDATA_API_KEY':'test','ANTHROPIC_API_KEY':'test'}),patch('wushiland.app.threading.Thread'):
             app=Application(d); folder=Path(d)/'capture'; (folder/'discovery').mkdir(parents=True)
             (folder/'discovery'/'job.json').write_text('{}')
             app.jobs['a'*20]={'status':'waiting','capture_dir':str(folder),'start':'2099-01-01'}
@@ -56,12 +56,12 @@ class OnlineAppTests(unittest.TestCase):
             self.assertEqual(restored.jobs['a'*20]['status'],'waiting')
 
     def test_resume_reuses_capture_folder_and_model(self):
-        with TemporaryDirectory() as d,patch.dict(os.environ,{'BRIGHTDATA_API_KEY':'test','GEMINI_API_KEY':'test'}):
+        with TemporaryDirectory() as d,patch.dict(os.environ,{'BRIGHTDATA_API_KEY':'test','ANTHROPIC_API_KEY':'test'}):
             app=Application(d);folder=Path(d,'capture');(folder/'discovery').mkdir(parents=True)
             (folder/'discovery'/'job.json').write_text('{}')
             app.jobs['a'*20]={'status':'waiting','start':'2099-01-01','capture_dir':str(folder)}
             with patch('wushiland.app.threading.Thread') as thread:
-                key=app.create('2099-01-01',True,'gemini-3-flash-preview','a'*20)
+                key=app.create('2099-01-01',True,'claude-sonnet-5-5','a'*20)
                 thread.return_value.start.assert_called_once()
             self.assertEqual(key,'a'*20)
             self.assertEqual(app.jobs[key]['capture_dir'],str(folder.resolve()))
@@ -69,11 +69,11 @@ class OnlineAppTests(unittest.TestCase):
     def test_november_11_week_can_be_generated_on_13(self):
         r=generate(date(2026,11,11),as_of=date(2026,11,13))
         self.assertEqual(r['end'],'2026-11-17')
-        self.assertEqual(len(r['briefs']),3)
+        self.assertEqual(len(r['briefs']),5)
         self.assertTrue(all(b['posting_time'][:10]>='2026-11-13' for b in r['briefs']))
 
     def test_refresh_uses_new_output_then_model(self):
-        with TemporaryDirectory() as d,patch.dict(os.environ,{'BRIGHTDATA_API_KEY':'test','GEMINI_API_KEY':'test'}):
+        with TemporaryDirectory() as d,patch.dict(os.environ,{'BRIGHTDATA_API_KEY':'test','ANTHROPIC_API_KEY':'test'}):
             app=Application(d);app.jobs['test']={'status':'running'}
             def collect(command,**kwargs):
                 folder=Path(command[command.index('--out')+1]);folder.mkdir()
@@ -100,14 +100,14 @@ class OnlineAppTests(unittest.TestCase):
             self.assertEqual(app.jobs['test']['status'],'failed')
 
     def test_missing_keys_and_duplicate_jobs_blocked(self):
-        with TemporaryDirectory() as d,patch.dict(os.environ,{'GEMINI_API_KEY':'','BRIGHTDATA_API_KEY':''}):
+        with TemporaryDirectory() as d,patch.dict(os.environ,{'ANTHROPIC_API_KEY':'','BRIGHTDATA_API_KEY':''}):
             app=Application(d)
             with self.assertRaises(ValueError):app.create('2099-01-01',True)
             app.jobs['existing']={'status':'running'}
             with self.assertRaises(ValueError):app.create('2099-01-01',False)
 
     def test_http_form_routes_back_home_and_keys_not_echoed(self):
-        with TemporaryDirectory() as d,patch.dict(os.environ,{'GEMINI_API_KEY':'','BRIGHTDATA_API_KEY':''}):
+        with TemporaryDirectory() as d,patch.dict(os.environ,{'ANTHROPIC_API_KEY':'','BRIGHTDATA_API_KEY':''}):
             with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
                 server.app=Application(d)
                 thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
@@ -118,11 +118,11 @@ class OnlineAppTests(unittest.TestCase):
                     self.assertNotIn('Refresh online + generate',page)
                     self.assertNotIn('Generate from saved data',page)
                     self.assertIn('<form method="post" action="/">',page)
-                    body=urlencode({'csrf':server.app.csrf,'gemini':'LOCAL_TEST_NOT_A_REAL_KEY'}).encode()
+                    body=urlencode({'csrf':server.app.csrf,'claude':'LOCAL_TEST_NOT_A_REAL_KEY'}).encode()
                     response=urlopen(Request(base+'/keys',data=body)).read().decode()
                     self.assertNotIn('LOCAL_TEST_NOT_A_REAL_KEY',response)
                     with self.assertRaises(HTTPError) as caught:
-                        urlopen(Request(base+'/keys',data=b'gemini=unauthorized'))
+                        urlopen(Request(base+'/keys',data=b'claude=unauthorized'))
                     self.assertEqual(caught.exception.code,403)
                 finally:server.shutdown();thread.join()
 

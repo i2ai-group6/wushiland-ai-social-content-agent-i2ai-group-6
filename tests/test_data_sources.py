@@ -84,7 +84,7 @@ class SourceTests(unittest.TestCase):
         self.assertTrue(data['generated_at'].startswith('2020'))
 
     def test_upload_job_never_calls_collector(self):
-        with TemporaryDirectory() as d,patch.dict(os.environ,{'GEMINI_API_KEY':'TEST_ONLY','BRIGHTDATA_API_KEY':''}),patch('wushiland.app.threading.Thread'):
+        with TemporaryDirectory() as d,patch.dict(os.environ,{'ANTHROPIC_API_KEY':'TEST_ONLY','BRIGHTDATA_API_KEY':''}),patch('wushiland.app.threading.Thread'):
             app=Application(d)
             with patch('wushiland.app.import_evidence',side_effect=lambda content,name: import_evidence(content,name,NOW)):
                 app.save_upload(json.dumps([row()]).encode(),'videos.json')

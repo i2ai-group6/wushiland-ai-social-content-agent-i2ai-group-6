@@ -12,7 +12,8 @@ import sys
 import threading
 from urllib.parse import parse_qs, urlsplit
 from .agent import ET, generate
-from .llm import plan, review_trends, MODEL
+from .agent_loop import AgentPlanner
+from .llm import review_trends, MODEL
 from .web import Handler as BaseHandler, render
 from .data_sources import import_evidence, FIELDS
 
@@ -68,10 +69,10 @@ class Application:
             (self.runtime/'uploaded.json').write_text(json.dumps({'capture_dir':str(folder.resolve()),'records':len(data['evidence']),'snapshot_at':data['generated_at']}),encoding='utf-8')
         return data
 
-    def create(self, start, refresh=None, model=None, resume_key=None, source=None):
-        model = (model or os.getenv('WUSHILAND_GEMINI_MODEL',MODEL)).strip().removeprefix('models/')
-        if not re.fullmatch(r'[a-zA-Z0-9_.-]{1,100}',model):
-            raise ValueError('Enter a valid Gemini model ID.')
+    def create(self, start, refresh=None, model=None, resume_key=None, source=None, request=''):
+        model = (model or os.getenv('WUSHILAND_CLAUDE_MODEL',MODEL)).strip()
+        if not re.fullmatch(r'claude-[a-z0-9-]{1,90}',model):
+            raise ValueError('Enter a valid Claude model ID.')
         week = date.fromisoformat(start)
         from datetime import timedelta
         if week + timedelta(days=6) < datetime.now(ET).date():
@@ -87,8 +88,8 @@ class Application:
                         raise ValueError('Uploaded data is missing. Upload the file again.')
                 except (OSError,KeyError,ValueError):
                     raise ValueError('Upload a CSV or JSON video file under Data sources first.') from None
-                if not os.getenv('GEMINI_API_KEY'):
-                    raise ValueError('Connect Gemini to analyze the uploaded data. Bright Data is not required.')
+                if not os.getenv('ANTHROPIC_API_KEY'):
+                    raise ValueError('Connect Claude to analyze the uploaded data. Bright Data is not required.')
                 for existing_key, existing in self.jobs.items():
                     if existing['status']=='running': return existing_key
                 refresh=False
@@ -105,9 +106,9 @@ class Application:
             if any(j['status']=='running' for j in self.jobs.values()):
                 raise ValueError('A job is already running. Open its progress page instead of starting another collection.')
             if refresh and not resume_key and any(j['status']=='waiting' for j in self.jobs.values()):
-                raise ValueError('A saved collection is still waiting. Use Continue saved collection below to avoid another paid submission.')
-            if refresh and (not os.getenv('BRIGHTDATA_API_KEY') or not os.getenv('GEMINI_API_KEY')):
-                raise ValueError('Online discovery needs Bright Data and Gemini. Alternatively upload your own video data; Bright Data is optional for uploads.')
+                raise ValueError('A saved collection is still waiting. Generate without forcing a refresh to continue it and avoid another paid submission.')
+            if refresh and (not os.getenv('BRIGHTDATA_API_KEY') or not os.getenv('ANTHROPIC_API_KEY')):
+                raise ValueError('Online discovery needs Bright Data and Claude. Alternatively upload your own video data; Bright Data is optional for uploads.')
             if resume_key:
                 saved=self.jobs.get(resume_key)
                 if not saved or saved.get('status') not in ('waiting','failed') or not saved.get('capture_dir'):
@@ -118,8 +119,8 @@ class Application:
                 key=resume_key
             else:
                 key=secrets.token_hex(10)
-            os.environ['WUSHILAND_GEMINI_MODEL']=model
-            self.jobs[key]={'status':'running','start':start,'refresh':refresh,'model':model,'message':'Preparing the selected week.',
+            os.environ['WUSHILAND_CLAUDE_MODEL']=model
+            self.jobs[key]={'status':'running','start':start,'refresh':refresh,'model':model,'request':str(request)[:600],'message':'Preparing the selected week.',
                             'started_at':datetime.now(timezone.utc).isoformat()}
             if resume_key:self.jobs[key]['capture_dir']=str(folder)
             if imported_folder:self.jobs[key]['input_dir']=str(imported_folder.resolve())
@@ -153,7 +154,7 @@ class Application:
                 if not (folder/'trends.json').exists():
                     raise ValueError('Collection produced no trend report.')
                 os.environ['WUSHILAND_BRIGHTDATA_DIR']=str(folder)
-                job['message']='New data saved. Gemini is reviewing evidence and drafting recommendations.'
+                job['message']='New data saved. Claude is reviewing evidence and drafting recommendations.'
             else:
                 latest=self.runtime/'latest.json'
                 if job.get('input_dir'):
@@ -162,10 +163,11 @@ class Application:
                     folder=Path(json.loads(latest.read_text())['capture_dir'])
                     os.environ['WUSHILAND_BRIGHTDATA_DIR']=str(folder)
                 job['message']='Reading saved evidence and generating recommendations for the selected week.'
-            has_key=bool(os.getenv('GEMINI_API_KEY'))
-            result=generate(week,planner=plan if has_key else None,reviewer=review_trends if has_key else None)
+            has_key=bool(os.getenv('ANTHROPIC_API_KEY'))
+            planner=AgentPlanner(job.get('request','')) if has_key else None
+            result=generate(week,planner=planner,reviewer=review_trends if has_key else None)
             result['refresh_requested']=refresh
-            result['requested_model']=job.get('model',os.getenv('WUSHILAND_GEMINI_MODEL',MODEL))
+            result['requested_model']=job.get('model',os.getenv('WUSHILAND_CLAUDE_MODEL',MODEL))
             result['data_note']='Collected now, for planning this selected week; not a reconstruction of what was known on the week start.' if refresh else 'Uses the latest saved eligible snapshot; no new collection was requested.'
             if job.get('input_dir'):
                 result['data_note']='Analyzed your uploaded video records. No Bright Data call. Dates and metrics are user-supplied, not independently verified.'
@@ -198,15 +200,17 @@ class Handler(BaseHandler):
 <label for="source">Data source</label><select id="source" name="source">
 <option value="uploaded" {'selected' if uploaded else ''}>My uploaded video data (TikTok / Instagram)</option>
 <option value="online" {'' if uploaded else 'selected'}>Online TikTok discovery (Bright Data)</option></select>
-<details><summary>Model settings</summary><label for="model">Gemini model</label><input id="model" name="model" value="{escape(os.getenv('WUSHILAND_GEMINI_MODEL',MODEL),quote=True)}" pattern="[a-zA-Z0-9_.-]+" required>
-<small>Enter the exact Gemini model ID used in your other project. Availability and quota depend on your API account. Changing this affects analysis and drafting, not collection speed.</small>
+<label for="request">Request for the agent (optional)</label><textarea id="request" name="request" maxlength="600"></textarea>
+<small>Sent to Claude. Do not enter sales figures or private business information.</small>
+<details><summary>Model settings</summary><label for="model">Claude model</label><input id="model" name="model" value="{escape(os.getenv('WUSHILAND_CLAUDE_MODEL',MODEL),quote=True)}" pattern="claude-[a-z0-9-]+" required>
+<small>Changing this affects analysis and drafting, not collection speed. Spending is capped each month.</small>
 </details><div class="actions"><button type="submit" name="action" value="auto">Generate weekly recommendations</button></div>
-<p>Uploads use your file only. Online discovery reuses data from the last 24 hours or collects when needed. Analysis uses Gemini; only online collection needs Bright Data.</p>
+<p>Uploads use your file only. Online discovery reuses data from the last 24 hours or collects when needed. Analysis uses Claude; only online collection needs Bright Data.</p>
 <small>The date selects your planning week. Data is observed today, not backdated. A week starting November 11 covers November 11–17.</small>'''
         page=page.replace('<div class="actions"><button type="submit">Generate briefs</button></div>\n<small>Try April 12, 2027 for a Spring Carnival example.</small>',controls)
-        keys=f'''<details><summary>API connections</summary><p>Bright Data: {connected('BRIGHTDATA_API_KEY')}<br>Gemini: {connected('GEMINI_API_KEY')}</p>
+        keys=f'''<details><summary>API connections</summary><p>Bright Data: {connected('BRIGHTDATA_API_KEY')}<br>Claude: {connected('ANTHROPIC_API_KEY')}</p>
 <form method="post" action="/keys"><input type="hidden" name="csrf" value="{self.server.app.csrf}">
-<label>Gemini API key (leave blank to keep current)</label><input type="password" name="gemini" autocomplete="off">
+<label>Claude API key (leave blank to keep current)</label><input type="password" name="claude" autocomplete="off">
 <label>Bright Data API key (leave blank to keep current)</label><input type="password" name="brightdata" autocomplete="off">
 <button type="submit">Connect for this session</button><p>Keys stay in server memory. They are not written into result files or sent to the browser again.</p></form></details>'''
         page=page.replace('<h1>Wushiland Weekly Briefs</h1>','<h1>Wushiland Weekly Briefs</h1>'+keys)
@@ -222,7 +226,7 @@ class Handler(BaseHandler):
 <form method="post" action="/upload" enctype="multipart/form-data">
 <input type="hidden" name="csrf" value="{self.server.app.csrf}">
 <input type="file" name="file" accept=".csv,.json" required><button>Use this file</button></form>
-<p>Required: platform, source_url, creator, topic, published_at, observed_at, duration_seconds. Dates need a timezone, e.g. 2026-11-14T00:00:00-05:00. Unknown metrics can be blank. Captions and topics are sent to Gemini when you generate.</p></details>'''
+<p>Required: platform, source_url, creator, topic, published_at, observed_at, duration_seconds. Dates need a timezone, e.g. 2026-11-14T00:00:00-05:00. Unknown metrics can be blank. Captions and topics are sent to Claude when you generate.</p></details>'''
         page=page.replace('<p>Choose a seven-day window',upload_form+'<p>Choose a seven-day window')
         if result:
             page=page.replace('<h2>Briefs for',f"<p>{escape(result.get('data_note',''))}</p><p>Requested model: {escape(result.get('requested_model',MODEL))}</p><h2>Briefs for")
@@ -295,7 +299,7 @@ class Handler(BaseHandler):
             with self.server.app.lock:
                 if any(j['status']=='running' for j in self.server.app.jobs.values()):
                     self.reply(self.page(error='Wait for the current job before changing connections.'),409);return
-                for field,name in [('gemini','GEMINI_API_KEY'),('brightdata','BRIGHTDATA_API_KEY')]:
+                for field,name in [('claude','ANTHROPIC_API_KEY'),('brightdata','BRIGHTDATA_API_KEY')]:
                     value=form.get(field,[''])[0].strip()
                     if value:os.environ[name]=value
             self.send_response(303);self.send_header('Location','/');self.end_headers();return
@@ -303,7 +307,7 @@ class Handler(BaseHandler):
         try:
             action=form.get('action',['auto'])[0]
             if action not in ('auto','saved','refresh','resume'):raise ValueError('Unknown action.')
-            key=self.server.app.create(start,None if action=='auto' else action in ('refresh','resume'),form.get('model',[None])[0],form.get('resume_key',[None])[0] if action=='resume' else None,source=form.get('source',[None])[0])
+            key=self.server.app.create(start,None if action=='auto' else action in ('refresh','resume'),form.get('model',[None])[0],form.get('resume_key',[None])[0] if action=='resume' else None,source=form.get('source',[None])[0],request=form.get('request',[''])[0])
         except ValueError as exc:
             self.reply(self.page(start,error=str(exc)),400);return
         self.send_response(303);self.send_header('Location','/jobs/'+key);self.end_headers()

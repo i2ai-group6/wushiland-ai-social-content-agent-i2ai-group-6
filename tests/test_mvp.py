@@ -1,4 +1,3 @@
-import io
 import json
 import unittest
 from pathlib import Path
@@ -8,7 +7,6 @@ from unittest.mock import patch
 
 from wushiland.agent import calendar, generate, load
 from wushiland.web import render
-from wushiland.llm import plan
 from wushiland.brightdata import load_creative_signals
 
 
@@ -16,8 +14,8 @@ class WeeklyBriefTests(unittest.TestCase):
     def test_carnival(self):
         start = date(2027, 4, 12)
         result = generate(start, as_of=start)
-        self.assertEqual(len(result["briefs"]), 3)
-        self.assertEqual(len({brief["format"] for brief in result["briefs"]}), 3)
+        self.assertEqual(len(result["briefs"]), 5)
+        self.assertEqual(len({brief["format"] for brief in result["briefs"]}), 5)
         self.assertTrue(all("Spring Carnival" in brief["concept"] for brief in result["briefs"]))
         self.assertTrue(all("indoors" in brief["concept"] for brief in result["briefs"]))
         self.assertIn("Templates", render(str(start), result=result))
@@ -53,11 +51,11 @@ class WeeklyBriefTests(unittest.TestCase):
                  "script": ["Between Booth visits?", "Take a tea break", "Save for Carnival"],
                  "shots": ["Counter", "Pearl closeup", "Handoff"],
                  "why": "An indoor shoot fits the simulated rainy Carnival week."}
-                for format_name in ("routine", "pour", "choice")
+                for format_name in ("routine", "pour", "choice", "pov", "checklist")
             ]
         result = generate(start, as_of=start, planner=planner)
         self.assertEqual(result["mode"], "LLM-assisted")
-        self.assertEqual(len(result["briefs"]), 3)
+        self.assertEqual(len(result["briefs"]), 5)
         self.assertIn("indoor shoot", result["briefs"][0]["rationale"][-1])
 
     def test_model_failure_falls_back(self):
@@ -66,7 +64,7 @@ class WeeklyBriefTests(unittest.TestCase):
             raise ValueError("Model request failed.")
         result = generate(start, as_of=start, planner=planner)
         self.assertEqual(result["mode"], "Templates")
-        self.assertEqual(len(result["briefs"]), 3)
+        self.assertEqual(len(result["briefs"]), 5)
         self.assertEqual(result["briefs"][0]["product"], "Jasmine Green Tea")
         self.assertIn("Model request failed.", result["trace"])
 
@@ -76,7 +74,7 @@ class WeeklyBriefTests(unittest.TestCase):
         with patch("wushiland.agent.load", side_effect=lambda name: products if name == "products" else load(name)):
             start = date(2027, 1, 4)
             result = generate(start, as_of=start)
-        self.assertEqual(len(result["briefs"]), 3)
+        self.assertEqual(len(result["briefs"]), 5)
         self.assertFalse(any(brief["product"] == "Boba Milk Tea" for brief in result["briefs"]))
         self.assertTrue(any("Rejected" in step for step in result["trace"]))
 
@@ -85,22 +83,6 @@ class WeeklyBriefTests(unittest.TestCase):
         self.assertIn('name="start"', page)
         self.assertNotIn("Trend reports", page)
         self.assertNotIn('name="demo"', page)
-
-
-class GeminiAdapterTests(unittest.TestCase):
-    @patch.dict("os.environ", {"GEMINI_API_KEY": "test-key"}, clear=True)
-    @patch("wushiland.llm.urlopen")
-    def test_default_model_and_native_json_request(self, urlopen):
-        response = {"candidates": [{"content": {"parts": [
-            {"thought": True, "text": "hidden"},
-            {"text": json.dumps({"briefs": [{"product": "Boba Milk Tea"}]})},
-        ]}}]}
-        urlopen.return_value.__enter__.return_value = io.BytesIO(json.dumps(response).encode())
-        self.assertEqual(plan({}, [], []), [{"product": "Boba Milk Tea"}])
-        request = urlopen.call_args.args[0]
-        self.assertTrue(request.full_url.endswith("/models/gemini-3-flash-preview:generateContent"))
-        self.assertEqual(request.get_header("X-goog-api-key"), "test-key")
-        self.assertEqual(json.loads(request.data)["generationConfig"]["responseMimeType"], "application/json")
 
 
 class SavedCreativeTests(unittest.TestCase):

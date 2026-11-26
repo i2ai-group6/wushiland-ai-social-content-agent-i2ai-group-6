@@ -42,8 +42,8 @@ class IntegrationTests(unittest.TestCase):
             return []
         result=generate(DAY,as_of=DAY,reviewer=reviewer,planner=planner)
         self.assertTrue(seen)
-        self.assertEqual(len(result['briefs']),3)
-        self.assertTrue(all(r['review_mode']=='Gemini recommendation' for r in result['trend_reviews']))
+        self.assertEqual(len(result['briefs']),5)
+        self.assertTrue(all(r['review_mode']=='Model recommendation' for r in result['trend_reviews']))
 
     def test_unsupported_adoption_downgraded(self):
         p=self.packet()
@@ -72,7 +72,7 @@ class IntegrationTests(unittest.TestCase):
         p=self.packet(); r=proposal(p['candidates'][0])
         r['creative_draft']={'source_basis':'caption','hook':'Tea','script':['one'],'shots':[]}
         item=assess_trends(p,load('products'),lambda _: [r],[])[0]
-        self.assertEqual(item['review_mode'],'Gemini recommendation')
+        self.assertEqual(item['review_mode'],'Model recommendation')
         self.assertIsNone(item['creative_draft'])
         self.assertTrue(any('script' in e for e in item['validation_errors']))
 

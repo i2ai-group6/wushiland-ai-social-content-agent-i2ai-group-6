@@ -4,6 +4,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from . import guardrails
 from .brightdata import SEED, timestamp, public_video
 
 ET = ZoneInfo('America/New_York')
@@ -134,11 +135,30 @@ def creative_draft(proposal, result):
     return {**{k: draft[k] for k in ('source_basis', 'hook', 'script', 'shots')},
             'candidate_id': result['candidate_id'], 'product': result['product'],
             'evidence_urls': result['evidence_urls'], 'review_status': 'pending',
-            'cue_source': 'gemini_metadata', 'video_viewed': False,
+            'cue_source': 'claude_metadata', 'video_viewed': False,
             'verified_trend': False}, []
 
 
-def assess_trends(packet, catalog, reviewer, trace):
+def block_unsafe_ideas(result, trace):
+    """Remove ideas that fail the content rules before anyone sees them."""
+    draft = result.get('creative_draft')
+    problems = guardrails.check_copy({'concept': result.get('adaptation_concept')})
+    if draft:
+        problems += guardrails.check_copy(draft)
+        problems += guardrails.check_notes([draft['source_basis']])
+    problems += guardrails.check_notes([result.get('reason'), result.get('next_step')])
+    if not problems:
+        return
+    result['creative_draft'] = None
+    result['adaptation_concept'] = ''
+    if guardrails.check_notes([result.get('reason'), result.get('next_step')]):
+        result['reason'] = 'Withheld by content guardrails.'
+        result['next_step'] = 'Review the source manually.'
+    result['validation_errors'].extend(problems)
+    trace.append(f"Withheld unsafe idea for candidate {result['candidate_id']}: " + '; '.join(problems))
+
+
+def assess_trends(packet, catalog, reviewer, trace, guardrails_enabled=True):
     candidates = packet['candidates']
     if not candidates:
         return []
@@ -166,7 +186,7 @@ def assess_trends(packet, catalog, reviewer, trace):
             if not errors:
                 result.update({k: proposal[k] for k in (*text_fields,'decision','evidence_urls')})
                 result['product'] = proposal.get('product')
-                result['review_mode'] = 'Gemini recommendation'
+                result['review_mode'] = 'Model recommendation'
                 if result['decision'] == 'adapt' and (c['blockers'] or not result['product']):
                     result['decision'] = 'watch'
                     result['reason'] += ' System check: adoption withheld until evidence/format review and an exact catalog product are available.'
@@ -174,10 +194,12 @@ def assess_trends(packet, catalog, reviewer, trace):
                 draft, draft_errors = creative_draft(proposal, result)
                 result['creative_draft'] = draft
                 result['validation_errors'].extend(draft_errors)
+                if guardrails_enabled:
+                    block_unsafe_ideas(result, trace)
             else:
                 trace.append(f"Rejected trend review {c['id']}: " + '; '.join(errors))
         else:
             result['validation_errors'] = ['No matching model review returned.' if reviewer else 'No model reviewer connected.']
         reviews.append(result)
-    trace.append(f"Trend review: {sum(r['review_mode']=='Gemini recommendation' for r in reviews)} model recommendations; {sum(r['decision']=='adapt' for r in reviews)} eligible adaptations.")
+    trace.append(f"Trend review: {sum(r['review_mode']=='Model recommendation' for r in reviews)} model recommendations; {sum(r['decision']=='adapt' for r in reviews)} eligible adaptations.")
     return reviews

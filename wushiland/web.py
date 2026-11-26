@@ -6,7 +6,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 
 from .agent import ET, generate
-from .llm import plan, review_trends
+from .agent_loop import AgentPlanner
+from .llm import review_trends
 
 
 def render_trend_reviews(result):
@@ -46,7 +47,7 @@ def render_trend_reviews(result):
         draft = r.get('creative_draft')
         if draft:
             header += ('<section><h4>Trend-inspired draft — pending staff review</h4>'
-                       '<p>Source: Gemini metadata analysis. The model has not watched the video. '
+                       '<p>Source: Claude metadata analysis. The model has not watched the video. '
                        'This proposed shoot is not evidence of a verified trend.</p>'
                        f"<p><strong>Connection to source:</strong> {escape(draft['source_basis'])}</p>"
                        f"<p><strong>Hook:</strong> {escape(draft['hook'])}</p>"
@@ -156,8 +157,9 @@ class Handler(BaseHTTPRequestHandler):
         start = form.get("start", [""])[0]
         try:
             week = date.fromisoformat(start)
-            has_key = bool(os.getenv("GEMINI_API_KEY", "").strip())
-            result = generate(week, planner=plan if has_key else None, reviewer=review_trends if has_key else None)
+            has_key = bool(os.getenv("ANTHROPIC_API_KEY", "").strip())
+            planner = AgentPlanner() if has_key else None
+            result = generate(week, planner=planner, reviewer=review_trends if has_key else None)
         except (ValueError, OverflowError) as error:
             self.reply(render(start, error=str(error)), 400)
             return
