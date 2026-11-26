@@ -9,9 +9,9 @@ from . import guardrails
 
 REASON = {"type": "string", "description": "One short sentence on why you are calling this tool."}
 TEXT = {"type": "string"}
+HOLIDAYS = {"Thanksgiving", "Christmas Day", "New Year's Day", "Independence Day"}
 NULLABLE = {"anyOf": [{"type": "string"}, {"type": "null"}]}
 LINES = {"type": "array", "items": {"type": "string"}}
-HOLIDAYS = {"Thanksgiving", "Christmas Day", "New Year's Day", "Independence Day"}
 
 
 def declare(name, description, properties=None):
@@ -35,11 +35,11 @@ BRIEF_FIELDS = {
 DECLARATIONS = [
     declare("get_calendar_context",
             "List the events and holidays in the planning week. Use it before tying a brief to a date "
-            "or event. Returns names, start and end dates and source links. The list is incomplete: "
+            "or event. Kind tie_in may be featured, break changes the audience, avoid blocks posting. Returns names, start and end dates and source links. The list is incomplete: "
             "an empty result does not mean nothing is happening."),
     declare("get_weather_outlook",
-            "Get the planning season, assumed weather and likely audience for the week. Use it to choose "
-            "drinks and indoor or outdoor shoots. The weather is SIMULATED, not a forecast."),
+            "Get the planning season, weather and likely audience for the week. Use it to choose drinks and "
+            "indoor or outdoor shoots. Check the source field: it is either a forecast or SIMULATED."),
     declare("get_menu_products",
             "List the only products you may feature, with a taste profile and a suggested shot. "
             "Use the exact product name in briefs."),
@@ -93,8 +93,9 @@ def run(name, arguments, evidence, posting_dates, guardrails_enabled=True):
         day = date.fromisoformat(arguments["date"]).isoformat()
         found = [event for event in evidence["events"] if event["start"] <= day <= event["end"]]
         return {"date": day, "events": found,
-                "holiday_blocked": any(event["name"] in HOLIDAYS for event in found),
-                "note": "Sports games, street fairs and academic dates are not in this calendar yet."}
+                "posting_blocked": any(event["name"] in HOLIDAYS or event.get("kind") == "avoid" for event in found),
+                "note": "The calendar covers university dates, Steelers home games and holidays only. "
+                        "Street fairs and other events are not listed."}
     if name == "get_posting_window":
         return {"eligible_dates": posting_dates(arguments.get("event"))}
     if name == "check_brand_and_safety":

@@ -82,7 +82,7 @@ def render(start="", result=None, error=""):
         events = ", ".join(event["name"] for event in result["events"]) or "None in the catalog for this week"
         cards = (
             f"<h2>Briefs for {result['start']} to {result['end']}</h2>"
-            f"<p><strong>Simulated weather</strong> · {weather['condition']} · {weather['fahrenheit']}°F"
+            f"<p><strong>{weather.get('label', 'Simulated')} weather</strong> · {weather['condition']} · {weather['fahrenheit']}°F"
             f" · {weather['audience']}</p><p><strong>Calendar</strong> · {escape(events)}</p>"
             f"<p><strong>Drafting mode</strong> · {result['mode']}</p>"
         )

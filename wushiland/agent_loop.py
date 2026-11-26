@@ -4,6 +4,7 @@ import time
 from datetime import date, timedelta
 
 from . import llm, tools
+from .agent import blocked_dates
 from .skill import load_skill
 
 # These limits always apply, including when content guardrails are off.
@@ -145,13 +146,15 @@ class AgentPlanner:
 def posting_dates(evidence, event_name):
     start, end = (date.fromisoformat(day) for day in evidence["week"])
     today = date.fromisoformat(evidence["planning_date"])
-    blocked = {item["start"] for item in evidence["events"] if item["name"] in tools.HOLIDAYS}
+    blocked = {str(day) for day in blocked_dates(evidence["events"])}
     first = max(start, today)
     last = end
     if event_name is not None:
         event = next((item for item in evidence["events"] if item["name"] == event_name), None)
         if event is None:
             raise ValueError("Unknown event name.")
+        if event.get("kind") == "avoid":
+            return []
         first = max(first, date.fromisoformat(event["start"]) - timedelta(days=1))
         last = min(end, date.fromisoformat(event["end"]))
     days = [first + timedelta(days=offset) for offset in range((last - first).days + 1)]

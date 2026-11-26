@@ -23,7 +23,9 @@ BASE = "https://api.apify.com/v2"
 DEFAULT_TAGS = ("boba", "bubbletea", "milktea")
 DEFAULT_PER_TAG = 15
 DEFAULT_MONTHLY_CAP = 5.00
-WINDOW_DAYS = 7
+# Instagram hashtag results are not sorted by date, so older reels are kept as inspiration.
+# The trend loader still blocks anything older than seven days from counting as current.
+WINDOW_DAYS = {"tiktok": 7, "instagram": 30}
 MAX_SECONDS = 180
 
 # Free plan list prices in US dollars, used for estimates only.
@@ -145,8 +147,12 @@ def collect_rows(client, platform, tags, per_tag, state_folder):
     if status in ("READY", "RUNNING", "TIMING-OUT", "ABORTING"):
         raise ApifyError("The Apify run is still working. Run this command again to resume it.")
     if status != "SUCCEEDED":
+        charged = number(run.get("usageTotalUsd"))
+        if charged is not None:
+            settle(state_folder, pending, min(charged, pending["reserved"]))
         pending_path.unlink()
-        raise ApifyError(f"The Apify run ended as {status}.")
+        message = str(run.get("statusMessage") or "no message")[:300]
+        raise ApifyError(f"The Apify run {pending['run_id']} ended as {status}: {message}")
     dataset = str(run.get("defaultDatasetId", ""))
     if not re.fullmatch(r"[A-Za-z0-9]+", dataset):
         raise ApifyError("The Apify run has no dataset.")
@@ -155,13 +161,18 @@ def collect_rows(client, platform, tags, per_tag, state_folder):
     if not isinstance(rows, list):
         raise ApifyError("Apify returned an unexpected dataset.")
     # Replace the reserved amount with an estimate based on what came back.
-    ledger_path = state_folder / "spend.json"
-    ledger = read_json(ledger_path, {})
-    actual = min(estimate(platform, len(rows)), pending["reserved"])
-    ledger[pending["month"]] = max(0.0, ledger.get(pending["month"], 0.0) - pending["reserved"] + actual)
-    save(ledger_path, ledger)
+    settle(state_folder, pending, min(estimate(platform, len(rows)), pending["reserved"]))
     pending_path.unlink()
     return rows
+
+
+def settle(state_folder, pending, actual):
+    """Swap a run's reserved amount for what it cost."""
+    ledger_path = state_folder / "spend.json"
+    ledger = read_json(ledger_path, {})
+    month = pending["month"]
+    ledger[month] = max(0.0, ledger.get(month, 0.0) - pending["reserved"] + actual)
+    save(ledger_path, ledger)
 
 
 def field(row, dotted):
@@ -213,9 +224,14 @@ def normalize_row(platform, row, observed):
         metrics = {"plays": count(row.get("videoPlayCount")), "likes": count(row.get("likesCount")),
                    "comments": count(row.get("commentsCount")), "shares": count(row.get("sharesCount"))}
         music = None
-    if not creator or published is None or duration is None or not 0 < duration <= MAX_SECONDS:
+    if not creator or published is None:
         return None
-    if not observed - timedelta(days=WINDOW_DAYS) <= published <= observed:
+    # Instagram often omits the length of a reel. It stays unknown.
+    if duration is None and platform == "tiktok":
+        return None
+    if duration is not None and not 0 < duration <= MAX_SECONDS:
+        return None
+    if not observed - timedelta(days=WINDOW_DAYS[platform]) <= published <= observed:
         return None
     tags = {tag.lower() for tag in re.findall(r"#(\w+)", caption)}
     return {"platform": platform, "provider": "apify", "is_fixture": False, "source_url": url,

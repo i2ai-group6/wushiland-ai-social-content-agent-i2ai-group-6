@@ -43,7 +43,7 @@ def build_report(result, spent, cap, notes=()):
         "Drafts for staff review. Nothing has been posted.",
         "",
         f"- Drafting mode: {result['mode']}",
-        f"- Weather (SIMULATED): {weather['condition']}, {weather['fahrenheit']}F",
+        f"- Weather ({weather.get('label', 'SIMULATED')}): {weather['condition']}, {weather['fahrenheit']}F",
         f"- Trend data last updated: {snapshot}",
         f"- Model spend this month (estimate): ${spent:.4f} of ${cap:.2f}",
         "",
@@ -128,8 +128,8 @@ def run(start, reports, today, notes=()):
     """Generate one week and save the report files."""
     has_key = bool(os.getenv("ANTHROPIC_API_KEY", "").strip())
     planner = AgentPlanner() if has_key else None
-    result = generate(start, as_of=today, planner=planner,
-                      reviewer=review_trends if has_key else None)
+    result = generate(start, as_of=today, planner=planner, reviewer=review_trends if has_key else None,
+                      live_weather=os.getenv("WUSHILAND_LIVE_WEATHER") == "1")
     if not has_key:
         result["trace"].append("ANTHROPIC_API_KEY is missing, so no model was used.")
     result["trace"].extend(notes)

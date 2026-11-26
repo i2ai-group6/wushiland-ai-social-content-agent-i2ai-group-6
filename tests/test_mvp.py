@@ -23,7 +23,8 @@ class WeeklyBriefTests(unittest.TestCase):
     def test_winter_break_cross_year_and_holiday_conflicts(self):
         start = date(2026, 12, 25)
         events = calendar(start, date(2027, 1, 1))
-        self.assertEqual([event["name"] for event in events], ["Christmas Day", "New Year's Day"])
+        self.assertEqual([event["name"] for event in events if event["kind"] != "break"],
+                         ["Christmas Day", "New Year's Day"])
         result = generate(start, as_of=start)
         self.assertTrue(result["weather"]["break_proxy"])
         self.assertEqual(result["briefs"][0]["product"], "Boba Milk Tea")

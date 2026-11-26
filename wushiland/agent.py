@@ -6,12 +6,14 @@ from zoneinfo import ZoneInfo
 
 from . import guardrails
 from .brightdata import load_creative_signals
+from .weather import apply_forecast
 from .trend_review import load_trend_evidence, assess_trends
 
 DATA = Path(__file__).parent / "data"
 ET = ZoneInfo("America/New_York")
 DAY = timedelta(days=1)
 MAX_BRIEFS = 5
+HOLIDAYS = {"Thanksgiving", "Christmas Day", "New Year's Day", "Independence Day"}
 FORMATS = {
     "routine": ("Three stops, one tea break", "Cut from the outing to the storefront to the first sip."),
     "pour": ("A closer look at your tea break", "Open with a tight pour shot and cut to the finished drink."),
@@ -26,7 +28,9 @@ def load(name):
 
 
 def calendar(start, end):
-    events = load("events")
+    # kind: tie_in (may be featured), break (changes the audience), avoid (never post that day).
+    events = [{**event, "kind": event.get("kind", "tie_in")}
+              for event in load("events") + load("campus_calendar")]
     for year in range(start.year, end.year + 1):
         november = date(year, 11, 1)
         thanksgiving = november + DAY * ((3 - november.weekday()) % 7 + 21)
@@ -41,11 +45,17 @@ def calendar(start, end):
             source = ("https://www.govinfo.gov/app/details/BILLS-105sres155rs"
                       if name == "National Tartan Day"
                       else "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/")
-            events.append({"name": name, "start": str(day), "end": str(day), "source": source})
+            events.append({"name": name, "start": str(day), "end": str(day), "source": source, "kind": "tie_in"})
     return sorted(
         (event for event in events if event["start"] <= str(end) and event["end"] >= str(start)),
         key=lambda event: event["start"],
     )
+
+
+def overlap_days(event, start, end):
+    first = max(start, date.fromisoformat(event["start"]))
+    last = min(end, date.fromisoformat(event["end"]))
+    return (last - first).days + 1
 
 
 def seasonal_weather(start):
@@ -63,14 +73,26 @@ def seasonal_weather(start):
             "audience": audience, "break_proxy": break_proxy, "source": "Simulated Pittsburgh weather and approximate break windows"}
 
 
+def blocked_dates(events):
+    """Days with no posting: major holidays and every day of an event to avoid."""
+    blocked = set()
+    for item in events:
+        if item["name"] in HOLIDAYS or item.get("kind") == "avoid":
+            first = date.fromisoformat(item["start"])
+            length = (date.fromisoformat(item["end"]) - first).days
+            blocked.update(first + DAY * offset for offset in range(length + 1))
+    return blocked
+
+
 def posting_window(start, end, events, event, as_of, attempt):
     earliest = max(start, as_of)
     if event and date.fromisoformat(event["end"]) < earliest:
         return None
     last = min(end, date.fromisoformat(event["end"])) if event else end
     preferred = max(earliest, date.fromisoformat(event["start"]) - DAY) if event else earliest
-    blocked = {date.fromisoformat(item["start"]) for item in events
-               if item["name"] in {"Thanksgiving", "Christmas Day", "New Year's Day", "Independence Day"}}
+    if event and event.get("kind") == "avoid":
+        return None
+    blocked = blocked_dates(events)
     candidates = [preferred + DAY * offset for offset in range((last - preferred).days + 1)
                   if preferred + DAY * offset not in blocked]
     if not candidates:
@@ -117,7 +139,7 @@ def draft_brief(product, format_name, event, weather, window):
         "shots": ["Open on the storefront or counter.", product["shot"], "Close on the drink and storefront name."],
         "posting_time": window.isoformat(), "audience": weather["audience"], "score": rank,
         "rationale": [f"Audience: {weather['audience']}.",
-                      f"Simulated {weather['condition']} weather ({weather['fahrenheit']}°F). {weather_direction}",
+                      f"{weather.get('label', 'Simulated')} {weather['condition']} weather ({weather['fahrenheit']}°F). {weather_direction}",
                       "Drink profile matches the seasonal preference." if seasonal_fit else "Adds variety to the drink lineup.",
                       ("Event tie-in: " + occasion + ".") if event else "An Oakland concept that works without an event."],
         "sources": [product["source"]] + ([event["source"]] if event else []),
@@ -125,7 +147,7 @@ def draft_brief(product, format_name, event, weather, window):
     }
 
 
-def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabled=True):
+def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabled=True, live_weather=False):
     """Gather evidence and pursue up to five distinct briefs for staff review."""
     as_of = as_of or datetime.now(ET).date()
     end = start + DAY * 6
@@ -133,6 +155,11 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
         raise ValueError("Choose a week that includes today or a future date.")
     events = calendar(start, end)
     weather = seasonal_weather(start)
+    # A campus break that covers most of the week changes who the videos are for.
+    if any(event["kind"] == "break" and overlap_days(event, start, end) >= 4 for event in events):
+        weather.update(break_proxy=True, audience="Oakland neighbors and local workers")
+    if live_weather:
+        weather = apply_forecast(weather, start, end)
     catalog = seasonal_catalog(load("products"), weather)
     trace = ["Read the calendar, seasonal scenario, and product catalog."]
     signals = load_creative_signals(as_of, trace)
@@ -144,9 +171,8 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
         briefs = model_briefs(planner, start, end, as_of, events, weather, catalog, signals, trace,
                               trend_packet, trend_reviews, guardrails_enabled)
     model_count = len(briefs)
-    event_options = [event for event in events if event["name"] not in
-                     {"Thanksgiving", "Christmas Day", "New Year's Day", "Independence Day"}]
-    event_options += [event for event in events if event not in event_options]
+    event_options = [event for event in events if event["kind"] == "tie_in" and event["name"] not in HOLIDAYS]
+    event_options += [event for event in events if event["name"] in HOLIDAYS]
     signal_formats = {signal["format"]: signal for signal in reversed(signals)}
     formats = dict.fromkeys([*signal_formats, *FORMATS])
     for attempt, format_name in enumerate(formats):

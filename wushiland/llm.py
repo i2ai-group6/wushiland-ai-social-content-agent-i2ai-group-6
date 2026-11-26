@@ -61,7 +61,7 @@ a current trend. Never claim to have watched the source videos.
 Do not assume what the shop looks like: no window seats, decor or furniture. In cold weeks
 do not direct iced drinks, and do not claim a drink is served hot.
 Use only facts returned by tools. A holiday or observance is not evidence of a campus event.
-Weather is simulated planning context. Never present it as a forecast in public copy."""
+Never state the weather as fact in public copy. Never tie a brief to an event of kind avoid."""
 
 
 REVIEW_INSTRUCTIONS = """Review supplied short-video topic candidates for a fixed-product Wushiland marketing project.
