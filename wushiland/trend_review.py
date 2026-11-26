@@ -10,6 +10,10 @@ from .brightdata import SEED, timestamp, public_video
 
 ET = ZoneInfo('America/New_York')
 
+def simulated_allowed():
+    return os.getenv('WUSHILAND_SAMPLE_DATA') == '1'
+
+
 def load_trend_evidence(as_of, trace):
     root = Path(os.getenv('WUSHILAND_BRIGHTDATA_DIR', str(SEED)))
     snapshots = []
@@ -17,7 +21,9 @@ def load_trend_evidence(as_of, trace):
         try:
             data = json.loads(path.read_text(encoding='utf-8'))
             exported = timestamp(data.get('generated_at'))
-            if data.get('mode') in ('live','imported') and exported.astimezone(ET).date() <= as_of and isinstance(data.get('candidates'), list):
+            # Sample data is read only when it is switched on, and stays labelled.
+            modes = ('live','imported','simulated') if simulated_allowed() else ('live','imported')
+            if data.get('mode') in modes and exported.astimezone(ET).date() <= as_of and isinstance(data.get('candidates'), list):
                 snapshots.append((exported, data))
         except (OSError, ValueError, AttributeError):
             trace.append('Skipped invalid trend snapshot.')
@@ -26,7 +32,13 @@ def load_trend_evidence(as_of, trace):
     exported, data = max(snapshots, key=lambda x: x[0])
     evidence = {}
     for row in data.get('evidence', []) if isinstance(data.get('evidence'),list) else []:
-        if not isinstance(row, dict) or row.get('is_fixture') is not False or row.get('provider') not in ('bright_data','user_upload','apify') or not public_video(row.get('source_url')):
+        if not isinstance(row, dict):
+            continue
+        real = (row.get('is_fixture') is False and row.get('provider') in ('bright_data','user_upload','apify')
+                and public_video(row.get('source_url')))
+        sample = (data.get('mode') == 'simulated' and row.get('is_fixture') is True
+                  and str(row.get('source_url', '')).startswith('https://example.com/simulated/'))
+        if not (sample if data.get('mode') == 'simulated' else real):
             continue
         try:
             published = timestamp(row.get('published_at')).astimezone(ET).date()
@@ -67,7 +79,10 @@ def load_trend_evidence(as_of, trace):
         observed_format = reviewed_format(watched, [s['source_url'] for s in clips[:4]])
         if row.get('content_format_requires_video_review') is not False and not observed_format:
             blockers.append('Actual visual format has not been reviewed; metadata cannot prove the filming format.')
-        candidates.append({'id': row['id'], 'kind': row.get('kind'), 'label': row.get('label'),
+        label = row.get('label')
+        if data.get('mode') == 'simulated':
+            label = f'SIMULATED: {label}'
+        candidates.append({'id': row['id'], 'kind': row.get('kind'), 'label': label,
             'evidence_status': row.get('evidence_status'), 'content_format': observed_format or row.get('content_format'),
             'staff_reviewed_format': observed_format,
             'evidence_level': 'multi_creator_sample' if len(creators)>=3 and len(clips)>=3 and sum(v>=10000 for v in plays)>=2 and sum(plays)>=100000 and not any(s['days_old']>7 or s['observation_age_days']>7 for s in clips) else 'candidate_inspiration',

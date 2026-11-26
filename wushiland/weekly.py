@@ -64,9 +64,26 @@ def build_report(result, spent, cap, notes=()):
         lines += ["", "Sources:"]
         lines += [f"- {source}" for source in dict.fromkeys(brief["sources"])]
         lines += ["", brief["staff_review"], ""]
+    lines += trend_section(result)
     lines += ["## How this was produced", ""]
     lines += [f"- {step}" for step in result["trace"]]
     return "\n".join(lines) + "\n"
+
+
+def trend_section(result):
+    """Topics staff may want to check. None of them is a verified trend."""
+    reviews = result.get("trend_reviews", [])
+    lines = ["## Topics to check", "",
+             "A small search sample, not a trending chart. Watch the video before using an idea.", ""]
+    if not reviews:
+        return lines + ["No topics had enough saved video evidence this week.", ""]
+    for review in [r for r in reviews if r["decision"] != "reject"][:5]:
+        lines += [f"### {review['label']} ({review['decision']})", "", review["reason"], ""]
+        if review.get("creative_draft"):
+            lines += [f"Unverified idea: {review['creative_draft']['hook']}", ""]
+        lines += [f"- {url}" for url in review["evidence_urls"][:3]]
+        lines += [""]
+    return lines
 
 
 def split_message(text, size=1900):
