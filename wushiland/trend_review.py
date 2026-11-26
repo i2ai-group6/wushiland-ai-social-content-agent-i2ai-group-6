@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from . import guardrails
+from .reviews import load_reviews, reviewed_format
 from .brightdata import SEED, timestamp, public_video
 
 ET = ZoneInfo('America/New_York')
@@ -44,6 +45,7 @@ def load_trend_evidence(as_of, trace):
             'observation_age_days': (as_of-observed).days}
     candidates = []
     seen = set()
+    watched = load_reviews()
     for row in data['candidates']:
         if not isinstance(row, dict) or not isinstance(row.get('id'),str) or row['id'] in seen:
             continue
@@ -61,10 +63,13 @@ def load_trend_evidence(as_of, trace):
             blockers.append('Linked video evidence does not independently satisfy the multi-creator popularity checks.')
         if (as_of-exported.astimezone(ET).date()).days > 7 or any(s['days_old'] > 7 or s['observation_age_days'] > 7 for s in clips):
             blockers.append('Snapshot or video evidence is older than the seven-day current-trend window.')
-        if row.get('content_format_requires_video_review') is not False:
+        # Staff who watched the videos can confirm the format. Other checks still apply.
+        observed_format = reviewed_format(watched, [s['source_url'] for s in clips[:4]])
+        if row.get('content_format_requires_video_review') is not False and not observed_format:
             blockers.append('Actual visual format has not been reviewed; metadata cannot prove the filming format.')
         candidates.append({'id': row['id'], 'kind': row.get('kind'), 'label': row.get('label'),
-            'evidence_status': row.get('evidence_status'), 'content_format': row.get('content_format'),
+            'evidence_status': row.get('evidence_status'), 'content_format': observed_format or row.get('content_format'),
+            'staff_reviewed_format': observed_format,
             'evidence_level': 'multi_creator_sample' if len(creators)>=3 and len(clips)>=3 and sum(v>=10000 for v in plays)>=2 and sum(plays)>=100000 and not any(s['days_old']>7 or s['observation_age_days']>7 for s in clips) else 'candidate_inspiration',
             'distinct_creators': row.get('distinct_creators'), 'total_sample_plays': row.get('total_sample_plays'),
             'platform_wide_trend_verified': False, 'growth_verified_in_sample': row.get('growth_verified_in_sample') is True,

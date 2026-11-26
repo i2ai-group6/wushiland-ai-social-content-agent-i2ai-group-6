@@ -18,6 +18,7 @@ from .agent import ET, generate
 from .agent_loop import AgentPlanner
 from .ingest.apify import ApifyError, collect
 from .llm import review_trends
+from .snapshot import saved_data
 
 ROOT = Path(__file__).resolve().parent.parent
 WEBHOOK_HOSTS = {"hooks.slack.com", "discord.com"}
@@ -171,12 +172,10 @@ def main(argv=None):
         except (ApifyError, OSError) as error:
             # A failed collection must not stop the report.
             notes = [f"New collection failed, so saved data is used. {error}"]
-    # Use the newest saved upload or collection, if there is one.
-    previous = os.environ.get("WUSHILAND_BRIGHTDATA_DIR")
-    if previous is None and any(runtime.rglob("trends.json")):
-        os.environ["WUSHILAND_BRIGHTDATA_DIR"] = str(runtime)
     try:
-        result, path = run(start, reports, today, notes)
+        # Use the newest saved upload or collection, if there is one.
+        with saved_data(runtime):
+            result, path = run(start, reports, today, notes)
         sent = notify(staff_message(path.read_text(encoding="utf-8")))
     except (ValueError, OSError) as error:
         print(f"Weekly run failed: {error}", file=sys.stderr)
@@ -185,9 +184,6 @@ def main(argv=None):
         except ValueError:
             pass
         return 1
-    finally:
-        if previous is None:
-            os.environ.pop("WUSHILAND_BRIGHTDATA_DIR", None)
     # Report contents stay out of logs.
     print(f"Saved {path} ({result['mode']}, {len(result['briefs'])} briefs). Notified: {sent}.")
     return 0
