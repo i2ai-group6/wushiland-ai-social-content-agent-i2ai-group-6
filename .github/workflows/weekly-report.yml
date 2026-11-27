@@ -1,10 +1,15 @@
-# Weekly report. Runs only in a private repository with WEEKLY_RUN_ENABLED set to true.
+# Monday: collect videos, plan the week, then check for new topics. Runs only in a private repository with WEEKLY_RUN_ENABLED set to true.
 name: Weekly report
 
 on:
   schedule:
     - cron: "0 13 * * 1"
   workflow_dispatch:
+    inputs:
+      force:
+        description: Plan again even if this week already has a report
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -28,7 +33,22 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install tzdata
       - run: python -m wushiland.publish restore
-      - run: python -m wushiland.weekly
+      # The scheduled run always plans from the videos it just collected.
+      - run: python -m wushiland.weekly --collect ${{ (github.event_name == 'schedule' || inputs.force) && '--force' || '' }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WUSHILAND_WEBHOOK_URL: ${{ secrets.WUSHILAND_WEBHOOK_URL }}
+          WUSHILAND_EMAIL_FROM: ${{ secrets.WUSHILAND_EMAIL_FROM }}
+          WUSHILAND_EMAIL_PASSWORD: ${{ secrets.WUSHILAND_EMAIL_PASSWORD }}
+          WUSHILAND_EMAIL_TO: ${{ secrets.WUSHILAND_EMAIL_TO }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WUSHILAND_MONTHLY_CAP_USD: ${{ vars.WUSHILAND_MONTHLY_CAP_USD || '15' }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          WUSHILAND_APIFY_MONTHLY_CAP_USD: ${{ vars.WUSHILAND_APIFY_MONTHLY_CAP_USD || '5' }}
+      - name: Check for new topics
+        if: success() || failure()
+        run: python -m wushiland.daily
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           WUSHILAND_WEBHOOK_URL: ${{ secrets.WUSHILAND_WEBHOOK_URL }}

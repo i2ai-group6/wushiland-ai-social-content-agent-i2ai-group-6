@@ -1,9 +1,9 @@
-# Daily trend check. Runs only in a private repository with DAILY_CHECK_ENABLED set to true.
+# Daily trend check, Tuesday to Sunday. The Monday job covers Mondays. Runs only in a private repository with DAILY_CHECK_ENABLED set to true.
 name: Daily trend check
 
 on:
   schedule:
-    - cron: "0 14 * * *"
+    - cron: "0 14 * * 0,2-6"
   workflow_dispatch:
 
 permissions:

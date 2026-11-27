@@ -22,7 +22,7 @@ It does not measure sales or foot traffic, and we make no claim that it increase
 | Second model call that scores brand fit from 1 to 5, with one revision for weak drafts | `wushiland/critic.py` |
 | Memory of the last three weeks so the agent avoids repeating ideas | `wushiland/chat.py`, `wushiland/agent_loop.py` |
 | Scheduled data saved for the hosted page (private repository only) | `wushiland/publish.py` |
-| Monday report and daily trend alerts, with Telegram, Slack or Discord delivery | `wushiland/weekly.py`, `wushiland/daily.py` |
+| Monday report and daily trend alerts, with email, Telegram, Slack or Discord delivery | `wushiland/weekly.py`, `wushiland/daily.py` |
 | Password protected staff page with approval and chat | `streamlit_app.py`, `wushiland/chat.py` |
 | Evaluation script and rating sheet | `scripts/evaluate.py` |
 

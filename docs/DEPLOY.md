@@ -23,7 +23,7 @@ Never commit `.streamlit/secrets.toml` or `.env`.
 
 ## Automatic data on GitHub Actions
 
-Both jobs stay off unless the repository is private. The daily job collects videos, checks for new topics and saves the results to `shared/`. The Monday job plans the week from that data, saves the report to `shared/` and sends it by email or the other channels you set. The hosted page should update after each saved change.
+Both jobs stay off unless the repository is private. The daily job (Tuesday to Sunday, 14:00 UTC) collects videos, checks for new topics and saves the results to `shared/`. The Monday job (13:00 UTC) collects, plans the week, checks for new topics, saves to `shared/` and sends results by email or the other channels you set. Scheduled Monday runs replace any earlier report for that week. A manual run does so only with the force box ticked. The hosted page should update after each saved change.
 
 GitHub runs these jobs only when the workflow files are on the default branch, so merge first or change the default branch. Then set:
 
@@ -33,9 +33,9 @@ GitHub runs these jobs only when the workflow files are on the default branch, s
 | Variable | `DAILY_CHECK_ENABLED=true`, `WEEKLY_RUN_ENABLED=true` |
 | Optional variable | `WUSHILAND_MONTHLY_CAP_USD` (default 15), `WUSHILAND_APIFY_MONTHLY_CAP_USD` (default 5) |
 
-Under Settings, Actions, General, allow workflows read and write permissions. Run each job once by hand from the Actions tab, daily first. These jobs have not yet been run on GitHub.
+The workflows request write permission themselves. Run each job once by hand from the Actions tab.
 
-A daily collection is estimated at about $0.25, so a $5 monthly cap covers about 20 days. `shared/` holds collected captions, creator names and counts. Never make a repository public after the jobs have run, because the history keeps that data.
+Estimated collection cost is about $0.25 a day and $0.36 on Mondays, so a $5 monthly cap covers under three weeks. A full month needs a paid collection plan and a higher `WUSHILAND_APIFY_MONTHLY_CAP_USD`. Each copy of the app (scheduled jobs, hosted page, a laptop) keeps its own model spending record, so set their caps to add up to no more than the approved budget. `shared/` holds collected captions, creator names and counts. Never make a repository public after the jobs have run, because the history keeps that data.
 
 ## Email delivery
 
