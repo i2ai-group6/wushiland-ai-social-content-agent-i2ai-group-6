@@ -74,6 +74,8 @@ Respect each video's platform and provenance; do not assume Instagram evidence d
 Return a JSON object with a reviews array. Review each supplied candidate once using candidate_id,
 decision (adapt/watch/reject), reason, product (exact supplied catalog name or null),
 adaptation_concept, next_step, and evidence_urls (one or more exact URLs from that candidate).
+The audience is English speaking customers in Pittsburgh. Say when a candidate's videos are mostly
+in other languages or from other countries.
 Use English. Give specific practical reasons grounded in dates, available metrics, creator diversity,
 brand fit and uncertainty. A plausible creative idea is not proof of a trend.
 Respect allowed_decisions and blockers. Do not recommend adoption of insufficient, stale or

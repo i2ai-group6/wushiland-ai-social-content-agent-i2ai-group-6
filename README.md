@@ -127,7 +127,7 @@ See [docs/EVALUATION.md](docs/EVALUATION.md) for method, results and what has no
 - **Untrusted text.** Captions and uploads are treated as information. The model's tools are read only apart from submitting drafts, so injected text cannot post, spend on collection or change files. Research shows agents remain vulnerable to prompt injection (Debenedetti et al., 2024), and we have not measured our resistance with live attacks.
 - **Limits of rules.** Guardrails are keyword rules. They miss paraphrases, other languages and many named songs or brands.
 - **The model has not watched videos.** It reads captions, dates and counts.
-- **Bias and coverage.** A few English search terms give a narrow sample with no location filter. It may favour large creators and miss the shop's local and multilingual audience.
+- **Bias and coverage.** A few English search terms give a narrow sample. Searching from the US does not make results local. It may favour large creators and miss the shop's local and multilingual audience.
 - **Data.** Public video captions are sent to the model provider. Do not enter sales figures or private information. Collected data stays out of Git.
 - **People in videos.** Rules and review ask for consent before filming anyone.
 - **Platform terms.** Collection uses a third party service. Check platform terms and get permission before regular use.
@@ -155,7 +155,7 @@ Known limits:
 - Drafts can state recipe or taste details that the menu does not give, so staff must check them.
 - The agent is asked to avoid recent ideas, but nothing in code prevents repetition.
 - Brand scores come from a model using a draft rubric, so they are not a human judgement. Template briefs are not scored.
-- A few search terms give a small trend sample.
+- A few search terms give a small trend sample. TikTok searches run from the US and English videos are shown first, with a warning and translated captions otherwise. Language is judged from captions, spoken words are not translated, and Instagram language, country and availability are unknown.
 - Alerts need a week of history and fresh collection.
 - Hosted storage may be reset, which loses reports, reviews and approvals.
 

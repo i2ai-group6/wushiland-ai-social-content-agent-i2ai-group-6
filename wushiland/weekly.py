@@ -23,6 +23,7 @@ from .agent_loop import AgentPlanner
 from .chat import recent_ideas
 from .critic import score_briefs
 from .ingest.apify import ApifyError, collect
+from .language import label, translate
 from .llm import review_trends
 from .snapshot import saved_data
 
@@ -88,7 +89,14 @@ def trend_section(result):
         lines += [f"### {review['label']} ({review['decision']})", "", review["reason"], ""]
         if review.get("creative_draft"):
             lines += [f"Unverified idea: {review['creative_draft']['hook']}", ""]
-        lines += [f"- {url}" for url in review["evidence_urls"][:3]]
+        if review.get("language_note"):
+            lines += [review["language_note"], ""]
+        videos = {video["source_url"]: video for video in review.get("evidence", [])}
+        for url in review["evidence_urls"][:3]:
+            video = videos.get(url)
+            lines += [f"- {url}" + (f" ({label(video)})" if video else "")]
+            if video and video.get("translation"):
+                lines += [f"  Caption translated by AI: {video['translation']}"]
         lines += [""]
     return lines
 
@@ -202,7 +210,7 @@ def run(start, reports, today, notes=()):
     has_key = bool(os.getenv("ANTHROPIC_API_KEY", "").strip())
     planner = AgentPlanner(recent_ideas=recent_ideas(start, reports.parent)) if has_key else None
     result = generate(start, as_of=today, planner=planner, reviewer=review_trends if has_key else None,
-                      critic=score_briefs if has_key else None,
+                      critic=score_briefs if has_key else None, translator=translate if has_key else None,
                       live_weather=os.getenv("WUSHILAND_LIVE_WEATHER") == "1")
     if not has_key:
         result["trace"].append("ANTHROPIC_API_KEY is missing, so no model was used.")

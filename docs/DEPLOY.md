@@ -35,7 +35,7 @@ GitHub runs these jobs only when the workflow files are on the default branch, s
 
 The workflows request write permission themselves. Run each job once by hand from the Actions tab.
 
-Estimated collection cost is about $0.25 a day and $0.36 on Mondays, so a $5 monthly cap covers under three weeks. A full month needs a paid collection plan and a higher `WUSHILAND_APIFY_MONTHLY_CAP_USD`. Each copy of the app (scheduled jobs, hosted page, a laptop) keeps its own model spending record, so set their caps to add up to no more than the approved budget. `shared/` holds collected captions, creator names and counts. Never make a repository public after the jobs have run, because the history keeps that data.
+Estimated collection cost is about $0.27 a day and $0.42 on Mondays with searches run from the US, so a $5 monthly cap covers under three weeks. A full month needs a paid collection plan and a higher `WUSHILAND_APIFY_MONTHLY_CAP_USD`. Each copy of the app (scheduled jobs, hosted page, a laptop) keeps its own model spending record, so set their caps to add up to no more than the approved budget. `shared/` holds collected captions, creator names and counts. Never make a repository public after the jobs have run, because the history keeps that data.
 
 ## Email delivery
 

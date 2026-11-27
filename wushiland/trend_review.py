@@ -4,7 +4,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from . import guardrails
+from . import guardrails, language
 from .reviews import load_reviews, reviewed_format
 from .brightdata import SEED, timestamp, public_video
 
@@ -54,6 +54,7 @@ def load_trend_evidence(as_of, trace):
             'caption': str(row.get('description') or '')[:1200], 'published_at': row['published_at'],
             'observed_at': row['observed_at'], 'creator': row.get('creator'), 'metrics': metrics,
             'duration_seconds': row.get('duration_seconds'), 'days_old': (as_of-published).days,
+                'language': row.get('language'), 'country': row.get('country'),
             'observation_age_days': (as_of-observed).days}
     candidates = []
     seen = set()
@@ -66,6 +67,8 @@ def load_trend_evidence(as_of, trace):
         clips = [evidence[u] for u in dict.fromkeys(u for u in urls if isinstance(u,str)) if u in evidence]
         if not clips:
             continue
+        # English videos posted from the US are the examples shown first.
+        clips.sort(key=language.rank)
         blockers = []
         if row.get('evidence_status') != 'recent_multi_creator_candidate':
             blockers.append('Insufficient multi-creator popularity evidence in the pipeline output.')
@@ -89,10 +92,12 @@ def load_trend_evidence(as_of, trace):
             'distinct_creators': row.get('distinct_creators'), 'total_sample_plays': row.get('total_sample_plays'),
             'platform_wide_trend_verified': False, 'growth_verified_in_sample': row.get('growth_verified_in_sample') is True,
             'commercial_audio_rights': row.get('commercial_audio_rights', 'not_verified'),
+            'language_note': language.note(clips[:4]),
+            'english_videos': sum(language.group(s) == 'english' for s in clips),
             'blockers': blockers, 'allowed_decisions': ['watch','reject'] if blockers else ['adapt','watch','reject'],
             'evidence': clips[:4], 'evidence_urls': [s['source_url'] for s in clips[:4]]})
     # Give the model diverse evidence rather than many tags on the same video.
-    candidates.sort(key=lambda c: (not c['blockers'], c['distinct_creators'] or 0, c['total_sample_plays'] or 0), reverse=True)
+    candidates.sort(key=lambda c: (not c['blockers'], c['english_videos'] >= 2, c['distinct_creators'] or 0, c['total_sample_plays'] or 0), reverse=True)
     selected, groups = [], set()
     for c in candidates:
         fingerprint = tuple(sorted(c['evidence_urls']))
@@ -117,7 +122,8 @@ def default_review(candidate):
             'reason': ' '.join(candidate['blockers']) or 'Model/brand review is still required before adaptation.',
             'product': None, 'adaptation_concept': '', 'next_step': 'Review the original video, audience relevance and current menu before adopting it.',
             'evidence_urls': candidate['evidence_urls'], 'review_mode': 'Rules fallback',
-            'blockers': candidate['blockers'], 'evidence': candidate['evidence']}
+            'blockers': candidate['blockers'], 'evidence': candidate['evidence'],
+            'language_note': candidate.get('language_note', '')}
 
 def validation_errors(proposal, candidate, names):
     errors = []

@@ -165,7 +165,8 @@ def draft_brief(product, format_name, event, weather, window):
     }
 
 
-def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabled=True, live_weather=False, critic=None):
+def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabled=True, live_weather=False, critic=None,
+             translator=None):
     """Gather evidence and pursue up to five distinct briefs for staff review."""
     as_of = as_of or datetime.now(ET).date()
     end = start + DAY * 6
@@ -184,6 +185,11 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
     trend_packet = load_trend_evidence(as_of, trace)
     trend_reviews = assess_trends(trend_packet, catalog, reviewer, trace, guardrails_enabled,
                                   guardrails.is_cold(weather))
+    if translator:
+        try:
+            translator([clip for review in trend_reviews for clip in review["evidence"]])
+        except ValueError as error:
+            trace.append(f"Captions were not translated. {error}")
     briefs = []
     if planner:
         briefs = model_briefs(planner, start, end, as_of, events, weather, catalog, signals, trace,

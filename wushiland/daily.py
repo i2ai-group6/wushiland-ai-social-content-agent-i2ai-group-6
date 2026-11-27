@@ -13,6 +13,7 @@ from pathlib import Path
 from . import guardrails, llm
 from .agent import ET, load
 from .ingest.apify import ApifyError, collect
+from .language import translate
 from .snapshot import ROOT, saved_data
 from .trend_review import load_trend_evidence
 from .weekly import notify
@@ -80,7 +81,9 @@ def check(runtime, today, reviewer=judge):
                 continue
             alerts.append({"date": str(today), "label": candidate["label"], "reason": str(topic.get("reason"))[:300],
                            "idea": str(topic.get("idea"))[:300], "creators": candidate["distinct_creators"],
-                           "plays": candidate["total_sample_plays"], "links": candidate["evidence_urls"][:3]})
+                           "plays": candidate["total_sample_plays"], "links": candidate["evidence_urls"][:3],
+                           "language_note": candidate.get("language_note", ""),
+                           "translations": translations(candidate["evidence"][:3])})
     state["seen"] = sorted(set(state["seen"]) | {c["id"] for c in new})
     state["alerts"] = (state["alerts"] + alerts)[-100:]
     state["last_run"] = {"date": str(today), "status": packet["status"], "qualifying": len(current),
@@ -90,9 +93,21 @@ def check(runtime, today, reviewer=judge):
     return alerts, state["last_run"]
 
 
+def translations(videos):
+    """English versions of captions in other languages, if they can be made."""
+    try:
+        translate(videos)
+    except ValueError:
+        return []
+    return [video["translation"] for video in videos if video.get("translation")]
+
+
 def message(alert):
     lines = [f"Trend to check: {alert['label']} ({alert['creators']} creators, sample only)",
              alert["reason"], "Idea (unreviewed): " + alert["idea"], *alert["links"]]
+    if alert.get("language_note"):
+        lines.append(alert["language_note"])
+    lines += ["Caption translated by AI: " + text for text in alert.get("translations", [])]
     return "\n".join(lines)
 
 

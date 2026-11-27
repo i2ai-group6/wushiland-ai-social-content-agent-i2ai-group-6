@@ -54,6 +54,10 @@ class ApifyTests(unittest.TestCase):
         env = patch.dict(os.environ, {"APIFY_TOKEN": "", "WUSHILAND_APIFY_MONTHLY_CAP_USD": "5"})
         env.start()
         self.addCleanup(env.stop)
+        # Tests never open real video pages.
+        page = patch("wushiland.ingest.apify.video_available", return_value=True)
+        page.start()
+        self.addCleanup(page.stop)
 
     def test_collection_reaches_the_trend_loader(self):
         client = FakeApify([tiktok(i) for i in range(3)])

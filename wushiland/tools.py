@@ -113,7 +113,7 @@ def run(name, arguments, evidence, posting_dates, guardrails_enabled=True):
 def short_review(review):
     """Keep the parts of a trend review the planner needs."""
     keys = ("candidate_id", "label", "decision", "reason", "product", "adaptation_concept",
-            "evidence_level", "blockers", "evidence_urls", "staff_reviewed_format")
+            "evidence_level", "blockers", "evidence_urls", "staff_reviewed_format", "language_note")
     result = {key: review.get(key) for key in keys}
     result["videos"] = [
         {"caption": clip.get("caption", "")[:300], "published_at": clip.get("published_at"),

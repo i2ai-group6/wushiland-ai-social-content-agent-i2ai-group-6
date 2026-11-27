@@ -15,6 +15,7 @@ from wushiland.agent import ET, generate
 from wushiland.agent_loop import AgentPlanner
 from wushiland.chat import ChatSession, latest_result, recent_ideas
 from wushiland.critic import score_briefs
+from wushiland.language import label, translate
 from wushiland.llm import review_trends
 from wushiland.reviews import FORMATS, add_review, load_reviews
 from wushiland.snapshot import ROOT, saved_data
@@ -107,7 +108,7 @@ with plan_tab:
                     has_key = bool(os.getenv("ANTHROPIC_API_KEY"))
                     result = generate(start, planner=AgentPlanner(wish, recent_ideas=recent_ideas(start, RUNTIME)) if has_key else None,
                                       reviewer=review_trends if has_key else None,
-                                      critic=score_briefs if has_key else None,
+                                      critic=score_briefs if has_key else None, translator=translate if has_key else None,
                                       live_weather=setting("WUSHILAND_LIVE_WEATHER") == "1")
                 dashboard.write_json(RUNTIME / "reports" / f"week-{start}.json", result)
                 st.session_state.result = result
@@ -174,6 +175,8 @@ with trend_tab:
     watched = load_reviews()
     for item in reviews:
         with st.expander(f"{item['label']}: {item['decision']}"):
+            if item.get("language_note"):
+                st.warning(item["language_note"])
             st.text(item["reason"])
             if item.get("creative_draft"):
                 draft = item["creative_draft"]
@@ -183,6 +186,9 @@ with trend_tab:
                 st.link_button(f"Watch video {index + 1}", url)
                 st.text(f"Plays: {video['metrics'].get('plays')}. Posted: {video['published_at'][:10]}."
                         + (f" Reviewed as {watched[url]['format']}." if url in watched else ""))
+                st.text(label(video) + "\nCaption: " + video.get("caption", "")[:300])
+                if video.get("translation"):
+                    st.text("Caption translated by AI: " + video["translation"])
                 with st.form(f"watch-{item['candidate_id']}-{index}"):
                     seen = st.selectbox("Format you saw", FORMATS)
                     name = st.text_input("Your name")
@@ -206,7 +212,11 @@ with alert_tab:
             st.warning("Warming up. Alerts start after one week of history.")
     for alert in reversed(state.get("alerts", [])):
         st.subheader(alert["date"])
+        if alert.get("language_note"):
+            st.warning(alert["language_note"])
         st.text(f"{alert['label']}\n{alert['reason']}\nUnreviewed idea: {alert['idea']}")
+        for text in alert.get("translations", []):
+            st.text("Caption translated by AI: " + text)
         for link in alert["links"]:
             st.link_button(link[:80], link)
 

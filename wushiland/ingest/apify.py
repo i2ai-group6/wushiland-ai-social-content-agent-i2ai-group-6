@@ -31,7 +31,7 @@ MAX_SECONDS = 180
 # Free plan list prices in US dollars, used for estimates only.
 # "cap" is the most Apify may charge for one run. TikTok requires at least 0.50.
 PLATFORMS = {
-    "tiktok": {"actor": "clockworks~tiktok-scraper", "per_item": 0.0037 + 0.0013, "start": 0.006, "cap": 0.50},
+    "tiktok": {"actor": "clockworks~tiktok-scraper", "per_item": 0.0037 + 0.0013 + 0.0013, "start": 0.006, "cap": 0.50},
     "instagram": {"actor": "apify~instagram-hashtag-scraper", "per_item": 0.0026, "start": 0.0, "cap": 0.20},
 }
 
@@ -49,7 +49,9 @@ def actor_input(platform, tags, per_tag):
             "shouldDownloadSlideshowImages": False, "shouldDownloadAvatars": False,
             "shouldDownloadMusicCovers": False, "downloadSubtitlesOptions": "NEVER_DOWNLOAD_SUBTITLES",
             "commentsPerPost": 0, "maxFollowersPerProfile": 0, "maxFollowingPerProfile": 0,
-            "aiVideoDescription": False, "aiVideoSummary": False, "proxyCountryCode": "None"}
+            "aiVideoDescription": False, "aiVideoSummary": False,
+            # Search from the United States, so results are ones viewers there are shown.
+            "proxyCountryCode": "US"}
 
 
 def estimate(platform, items):
@@ -212,6 +214,7 @@ def normalize_row(platform, row, observed):
                    "comments": count(row.get("commentCount")), "shares": count(row.get("shareCount")),
                    "saves": count(row.get("collectCount"))}
         music = field(row, "musicMeta.musicId")
+        language, country = row.get("textLanguage"), row.get("locationCreated")
     else:
         code = str(row.get("shortCode", ""))
         if row.get("productType") != "clips" or not re.fullmatch(r"[\w\-]+", code):
@@ -224,6 +227,8 @@ def normalize_row(platform, row, observed):
         metrics = {"plays": count(row.get("videoPlayCount")), "likes": count(row.get("likesCount")),
                    "comments": count(row.get("commentsCount")), "shares": count(row.get("sharesCount"))}
         music = None
+        # The Instagram tool reports neither.
+        language, country = None, None
     if not creator or published is None:
         return None
     # Instagram often omits the length of a reel. It stays unknown.
@@ -238,7 +243,9 @@ def normalize_row(platform, row, observed):
             "creator": str(creator), "title": caption[:100] or "Short video", "description": caption,
             "published_at": published.isoformat(), "observed_at": observed.isoformat(),
             "duration_seconds": duration, "metrics": metrics, "hashtags": sorted(tags),
-            "music_id": str(music) if music else None}
+            "music_id": str(music) if music else None,
+            "language": str(language)[:10] if language else None,
+            "country": str(country)[:5] if country else None}
 
 
 def build_candidates(evidence, searched):
@@ -281,10 +288,41 @@ def earlier_videos(runtime, now):
         return {}
     kept = {}
     for video in read_json(snapshots[-1], {}).get("evidence", []):
+        # TikTok records without a language field came from searches that were not run from the US.
+        if video["platform"] == "tiktok" and "language" not in video:
+            continue
         published = date(video.get("published_at"))
         if published and now - timedelta(days=WINDOW_DAYS[video["platform"]]) <= published:
             kept[video["source_url"]] = video
     return kept
+
+
+def video_available(url):
+    """True or False from the public video page, or None when it cannot be told."""
+    request = Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US"})
+    try:
+        with urlopen(request, timeout=15) as response:
+            page = response.read(2_000_000).decode("utf-8", "replace")
+    except (HTTPError, URLError, TimeoutError, OSError):
+        return None
+    status = re.search(r'"webapp\.video-detail":\{.*?"statusCode":(\d+)', page)
+    return None if status is None else status.group(1) == "0"
+
+
+def drop_unavailable(evidence):
+    """Remove TikTok videos that are gone. Return how many were removed and left unchecked."""
+    removed = unchecked = 0
+    for url, video in list(evidence.items()):
+        if video["platform"] != "tiktok":
+            continue
+        # Stop asking if the site is not answering this computer.
+        result = None if unchecked >= 8 and removed == 0 else video_available(url)
+        if result is False:
+            del evidence[url]
+            removed += 1
+        elif result is None:
+            unchecked += 1
+    return removed, unchecked
 
 
 def collect(runtime, tags=DEFAULT_TAGS, per_tag=DEFAULT_PER_TAG, platforms=tuple(PLATFORMS), client=None):
@@ -321,12 +359,16 @@ def collect(runtime, tags=DEFAULT_TAGS, per_tag=DEFAULT_PER_TAG, platforms=tuple
             problems.append(f"{name}: {len(rows)} rows returned, none usable.")
     if not new_videos:
         raise ApifyError("No usable videos were collected. " + " ".join(problems))
+    removed, unchecked = drop_unavailable(evidence)
+    if unchecked:
+        problems.append(f"Could not confirm that {unchecked} TikTok videos are still available.")
     videos = list(evidence.values())
     bundle = {"mode": "live", "generated_at": observed.isoformat(), "source_kind": "apify",
               "discovery_method": "Apify search of a few tea-related terms on TikTok and Instagram",
               "sampling_limitations": ["A small search sample, not a trending chart.",
                                        "Includes recent videos from earlier searches.",
-                                       "No location filter. Local audience fit is unverified."],
+                                       "TikTok searches run from the US. Videos can still come from other countries or languages.",
+                                       f"{removed} unavailable videos removed. Instagram availability is not checked."],
               "evidence": videos, "candidates": build_candidates(videos, set(tags) | set(DEFAULT_TAGS)),
               "collection_problems": problems}
     folder = runtime / ("capture-apify-" + observed.strftime("%Y%m%dT%H%M%SZ"))
