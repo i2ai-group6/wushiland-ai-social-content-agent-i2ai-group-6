@@ -1,0 +1,1702 @@
+{
+  "start": "2026-12-07",
+  "end": "2026-12-13",
+  "as_of": "2026-11-27",
+  "mode": "LLM-assisted",
+  "events": [
+    {
+      "name": "Pitt fall final exams",
+      "start": "2026-12-07",
+      "end": "2026-12-11",
+      "kind": "tie_in",
+      "source": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf"
+    },
+    {
+      "name": "CMU fall final exams",
+      "start": "2026-12-07",
+      "end": "2026-12-14",
+      "kind": "tie_in",
+      "source": "https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf"
+    },
+    {
+      "name": "Pitt winter recess",
+      "start": "2026-12-13",
+      "end": "2027-01-10",
+      "kind": "break",
+      "source": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf"
+    }
+  ],
+  "weather": {
+    "season": "winter",
+    "condition": "cold",
+    "fahrenheit": 34,
+    "audience": "CMU students and Oakland visitors",
+    "break_proxy": false,
+    "source": "Simulated Pittsburgh weather and approximate break windows"
+  },
+  "guardrails_enabled": true,
+  "briefs": [
+    {
+      "product": "Earl Grey Milk Tea",
+      "format": "choice",
+      "hook": "Single, Double or Triple? Here's what the tea shot means.",
+      "concept": "One staff member films a single Earl Grey Milk Tea cup and explains the printed tea shot choice for milk teas: Single, Double or Triple. It helps first-time customers order with confidence and works for neighbours and students alike.",
+      "script": [
+        "0-4s. On screen: \"Single, Double or Triple?\". Voice: \"Ordering a milk tea? You get to pick the tea shot.\". Action: Staff member holds the finished Earl Grey Milk Tea steady in one hand toward the phone and smiles.",
+        "4-11s. On screen: \"Single = lighter. Triple = stronger tea\". Voice: \"Single is the gentlest tea flavor, Double is in the middle, and Triple brings the most tea.\". Action: Staff member holds up one, two, then three fingers, one finger count per phrase, cup still in frame.",
+        "11-15s. On screen: \"Not sure? Just ask us\". Voice: \"Not sure which one? Just ask, we are happy to help.\". Action: Staff member nods and gently slides the cup toward the camera."
+      ],
+      "shots": [
+        "Camera: chest height, medium close, phone on a stand and still. Show: staff member's torso and the Earl Grey Milk Tea cup held in front. Length: 4 seconds.",
+        "Camera: same stand position, slightly closer, still. Show: hand with fingers rising from one to three beside the cup. Length: 7 seconds.",
+        "Camera: same position, still. Show: cup being slid toward the lens as the staff member nods. Length: 4 seconds."
+      ],
+      "posting_time": "2026-12-07T15:00:00-05:00",
+      "audience": "CMU students and Oakland visitors",
+      "score": 1,
+      "rationale": [
+        "Audience: CMU students and Oakland visitors.",
+        "Simulated cold weather (34°F). Keep the shoot indoors.",
+        "Drink profile matches the seasonal preference.",
+        "An Oakland concept that works without an event.",
+        "Uses the menu's printed tea shot options (Single, Double, Triple) for milk teas and Earl Grey Milk Tea as a listed Milk Tea.",
+        "Brand fit (model score, draft rubric): 5/5. Explains the printed tea shot choice for a listed milk tea, is easy to film with one person and a stand, delivers its hook, and suits neighbours and newcomers."
+      ],
+      "sources": [
+        "Wushiland Boba menu screens shared with the team on 2026-11-27"
+      ],
+      "staff_review": "Confirm Pittsburgh availability, hours, filming consent and HQ approval before publishing.",
+      "trend_candidate_id": null,
+      "brand_score": 5
+    },
+    {
+      "product": "Black Tea Latte",
+      "format": "checklist",
+      "hook": "Your milk, your latte: two quick choices.",
+      "concept": "A simple on-screen checklist for ordering a Black Tea Latte, covering the milk choice (organic fresh milk or oat milk) and the sweetness levels printed on the menu. One staff member films the cup and a handwritten card with a phone on a stand.",
+      "script": [
+        "0-4s. On screen: \"Ordering a Black Tea Latte?\". Voice: \"Ordering a Black Tea Latte? Two quick choices.\". Action: Staff member places a finished Black Tea Latte on the counter and taps a blank card beside it.",
+        "4-11s. On screen: \"1. Milk: organic fresh or oat. 2. Sweetness: 100, 70, 50, 30 or 0\". Voice: \"One, pick organic fresh milk or oat milk. Two, pick your sweetness, from one hundred percent down to zero.\". Action: Staff member points at the line on the card as each choice is spoken.",
+        "11-15s. On screen: \"Easy. Tell us and we'll make it\". Voice: \"That's it. Tell us and we'll make it your way.\". Action: Staff member lifts the cup into frame and gives a small wave."
+      ],
+      "shots": [
+        "Camera: overhead, medium distance, phone on stand and still. Show: the cup and blank card on the counter, hand tapping the card. Length: 4 seconds.",
+        "Camera: same overhead position, still. Show: card text and finger moving to each line. Length: 7 seconds.",
+        "Camera: same position, still. Show: cup lifted into frame and a small wave. Length: 4 seconds."
+      ],
+      "posting_time": "2026-12-08T12:00:00-05:00",
+      "audience": "CMU students and Oakland visitors",
+      "score": 1,
+      "rationale": [
+        "Audience: CMU students and Oakland visitors.",
+        "Simulated cold weather (34°F). Keep the shoot indoors.",
+        "Drink profile matches the seasonal preference.",
+        "An Oakland concept that works without an event.",
+        "Uses the menu's extras (organic fresh milk or oat milk for tea lattes) and the five printed sweetness percentages, with Black Tea Latte as a listed Tea Latte.",
+        "Brand fit (model score, draft rubric): 4/5. Clear ordering help with menu-confirmed milk and sweetness choices, filmable by one person and delivers on the hook; the Black Tea Latte tea-shot option is left out and the style is a little plain."
+      ],
+      "sources": [
+        "Wushiland Boba menu screens shared with the team on 2026-11-27"
+      ],
+      "staff_review": "Confirm Pittsburgh availability, hours, filming consent and HQ approval before publishing.",
+      "trend_candidate_id": null,
+      "brand_score": 4
+    },
+    {
+      "product": "Cheese Foam Green Milk Tea",
+      "format": "pour",
+      "hook": "What is cheese foam? Watch it settle on top.",
+      "concept": "One staff member films a close-up of cheese foam being spooned onto a Cheese Foam Green Milk Tea with the phone on a stand. A short spoken line tells first-time customers it is a foam layer on top of the drink, so the video answers its hook.",
+      "script": [
+        "0-4s. On screen: \"What is cheese foam?\". Voice: \"What is cheese foam?\". Action: Staff member sets a cup of Green Milk Tea on the counter in front of the phone.",
+        "4-11s. On screen: \"A foam layer on top\". Voice: \"It's a foam layer that sits on top of your tea. Watch.\". Action: Staff member spoons the cheese foam onto the tea and lets it settle, hands then moving out of frame.",
+        "11-15s. On screen: \"Cheese Foam Green Milk Tea\". Voice: \"Cheese Foam Green Milk Tea.\". Action: Staff member picks up the finished cup and turns it a quarter turn toward the lens."
+      ],
+      "shots": [
+        "Camera: eye level, medium close, phone on stand and still. Show: staff member setting the cup on the counter. Length: 4 seconds.",
+        "Camera: same stand, close on the top of the cup, still. Show: foam being spooned on and settling. Length: 7 seconds.",
+        "Camera: same stand, medium close, still. Show: finished cup lifted and turned a quarter turn. Length: 4 seconds."
+      ],
+      "posting_time": "2026-12-12T15:00:00-05:00",
+      "audience": "CMU students and Oakland visitors",
+      "score": 1,
+      "rationale": [
+        "Audience: CMU students and Oakland visitors.",
+        "Simulated cold weather (34°F). Keep the shoot indoors.",
+        "Drink profile matches the seasonal preference.",
+        "An Oakland concept that works without an event.",
+        "Uses the Foam Drinks menu shot (foam settling on top) and the product name, which states Cheese Foam.",
+        "Brand fit (model score, draft rubric): 4/5. Specific to a tea shop, centres a listed topping and drink, one person can film it, and the spoken line answers the hook. It is informative for newcomers. It is slightly thin on moment or warmth, and 'Green Milk Tea' as the base is assumed from the product name."
+      ],
+      "sources": [
+        "Wushiland Boba menu screens shared with the team on 2026-11-27"
+      ],
+      "staff_review": "Confirm Pittsburgh availability, hours, filming consent and HQ approval before publishing.",
+      "trend_candidate_id": null,
+      "brand_score": 4
+    },
+    {
+      "product": "Taro Latte",
+      "format": "pov",
+      "hook": "POV: you're ordering something new, and it's easy.",
+      "concept": "A first-person view from the customer's side with the phone on a stand at counter height. A staff member hands over a Taro Latte and explains the sweetness choice in plain words, making an unfamiliar drink feel low pressure for neighbours and students.",
+      "script": [
+        "0-4s. On screen: \"POV: trying something new\". Voice: \"Hi! Trying something new today?\". Action: Staff member stands facing the phone, smiles and waves.",
+        "4-11s. On screen: \"Pick your sweetness: 100, 70, 50, 30, 0\". Voice: \"Our Taro Latte is one of our Tea Lattes. You choose the sweetness, from one hundred percent down to zero.\". Action: Staff member places a Taro Latte on the counter and points at it.",
+        "11-15s. On screen: \"No pressure, just ask\". Voice: \"No pressure. Just ask us anything.\". Action: Staff member slides the cup toward the lens."
+      ],
+      "shots": [
+        "Camera: customer eye level, medium, phone on stand and still. Show: staff member facing the lens and waving. Length: 4 seconds.",
+        "Camera: same stand, medium close, still. Show: Taro Latte placed on the counter and a finger pointing at it. Length: 7 seconds.",
+        "Camera: same stand, close, still. Show: cup sliding toward the lens. Length: 4 seconds."
+      ],
+      "posting_time": "2026-12-13T12:00:00-05:00",
+      "audience": "CMU students and Oakland visitors",
+      "score": 1,
+      "rationale": [
+        "Audience: CMU students and Oakland visitors.",
+        "Simulated cold weather (34°F). Keep the shoot indoors.",
+        "Drink profile matches the seasonal preference.",
+        "An Oakland concept that works without an event.",
+        "Uses the listed Taro Latte (Tea Latte) and the printed sweetness levels of 100, 70, 50, 30 and 0 percent.",
+        "Brand fit (model score, draft rubric): 3/5. Warm, low pressure and filmable by one person, with confirmed sweetness options, but it only partly delivers 'it's easy' since it covers just sweetness and not other ordering steps. 'Taro Latte is one of our Tea Lattes' is an assumed category, and the drink and the moment are barely shown. It is som"
+      ],
+      "sources": [
+        "Wushiland Boba menu screens shared with the team on 2026-11-27"
+      ],
+      "staff_review": "Confirm Pittsburgh availability, hours, filming consent and HQ approval before publishing.",
+      "trend_candidate_id": null,
+      "brand_score": 3
+    },
+    {
+      "product": "Honey Lemon Black Tea",
+      "format": "routine",
+      "hook": "Making a Honey Lemon Black Tea, start to finish.",
+      "concept": "A short overhead routine of one staff member making a Honey Lemon Black Tea and mentioning the printed option of honey instead of classic syrup. Natural shop sound with a short spoken line, suited to local workers and neighbours.",
+      "script": [
+        "0-4s. On screen: \"Honey Lemon Black Tea\". Voice: \"Let's make a Honey Lemon Black Tea.\". Action: Staff member places an empty cup on the counter in view of the overhead phone.",
+        "4-11s. On screen: \"Honey instead of classic syrup\". Voice: \"You can ask for honey instead of classic syrup.\". Action: Staff member pours the tea into the cup and adds the lemon and honey in order.",
+        "11-15s. On screen: \"Ready when you are\". Voice: none. Action: Staff member seals or caps the cup and sets it down facing the camera."
+      ],
+      "shots": [
+        "Camera: overhead, medium, phone on stand and still. Show: empty cup placed on the counter. Length: 4 seconds.",
+        "Camera: same overhead position, still. Show: hands pouring tea and adding lemon and honey into the cup. Length: 7 seconds.",
+        "Camera: same position, still. Show: the finished cup set down facing the lens. Length: 4 seconds."
+      ],
+      "posting_time": "2026-12-11T15:00:00-05:00",
+      "audience": "CMU students and Oakland visitors",
+      "score": 0,
+      "rationale": [
+        "Audience: CMU students and Oakland visitors.",
+        "Simulated cold weather (34°F). Keep the shoot indoors.",
+        "Adds variety to the drink lineup.",
+        "An Oakland concept that works without an event.",
+        "Uses the menu's honey instead of classic syrup extra and Honey Lemon Black Tea as a listed Fresh Fruit Tea.",
+        "Brand fit (model score, draft rubric): 3/5. Warm, fits neighbours and workers, and mentions the honey option, but the hook and shots are a generic make-a-drink routine and the lemon ingredient is assumed from the name; it offers little help for newcomers and pouring tea into a cup while the overhead stand is still is fine but ordinary."
+      ],
+      "sources": [
+        "Wushiland Boba menu screens shared with the team on 2026-11-27"
+      ],
+      "staff_review": "Confirm Pittsburgh availability, hours, filming consent and HQ approval before publishing.",
+      "trend_candidate_id": null,
+      "brand_score": 3
+    }
+  ],
+  "trace": [
+    "Read the calendar, seasonal scenario, and product catalog.",
+    "Read saved Bright Data candidates export from 2026-11-26.",
+    "No usable saved Bright Data references. Used local creative formats.",
+    "Loaded complete trend evidence: 74 videos; reviewing 8 diverse candidates from 13 groups.",
+    "Trend review: 8 model recommendations; 0 eligible adaptations.",
+    "Agent tool 1: get_calendar_context({}) because: Learn events in planning week Result: Pitt fall final exams, CMU fall final exams, Pitt winter recess",
+    "Agent tool 2: get_weather_outlook({}) because: Choose drinks by season Result: {\"season\": \"winter\", \"condition\": \"cold\", \"fahrenheit\": 34, \"audience\": \"CMU students and Oakland visitors\", \"break_proxy\": false, \"source\": \"Simulated Pittsburgh weather and approximate break windows",
+    "Agent tool 3: get_menu_products({}) because: Get allowed products and ordering choices Result: 48 products",
+    "Agent tool 4: get_trend_evidence({}) because: Check trends eligible Result: loaded, 8 candidates",
+    "Agent tool 5: get_creative_references({}) because: Format ideas Result: 0 references",
+    "Agent tool 6: get_posting_window({\"event\": null}) because: Find eligible dates Result: {\"eligible_dates\": [\"2026-12-07\", \"2026-12-08\", \"2026-12-09\", \"2026-12-10\", \"2026-12-11\", \"2026-12-12\", \"2026-12-13\"]}",
+    "Agent tool 7: submit_briefs({}) because: Submit five briefs with distinct formats Result: 5 briefs submitted",
+    "Model round 1: 3 approved; 2 rejected.",
+    "pour: brand fit 2/5. Hook and visuals are fine, but the concept promises a spoken line explaining foam drinks while the script has no voice, and it does not help newcomers understand the drink. Adding foam while holding the cup still is also awkward for one person.",
+    "pov: brand fit 2/5. Relies on an unsupplied exam-week tie-in that students-only framing and slow-period direction for local residents don't support, and the person holding the phone is also sliding the cup, which is hard to film; the Taro Latte description is also an assumed fact.",
+    "Agent tool 8: submit_briefs({}) because: Replace the two rejected briefs Result: 2 briefs submitted",
+    "Model round 2: 5 approved; 0 rejected.",
+    "Approved 5 of 5 requested briefs after rule-based review."
+  ],
+  "trend_evidence": {
+    "status": "loaded",
+    "snapshot_at": "2026-11-26T22:58:32.577930+00:00",
+    "source_kind": "apify",
+    "discovery_method": "Apify search of a few tea-related terms on TikTok and Instagram",
+    "total_candidates": 13,
+    "reviewed_candidate_limit": 8,
+    "evidence_count": 74,
+    "candidates": [
+      {
+        "id": "18ccb48fbf5dff01",
+        "kind": "hashtag",
+        "label": "bobatea",
+        "evidence_status": "watchlist_insufficient_evidence",
+        "content_format": null,
+        "staff_reviewed_format": null,
+        "evidence_level": "candidate_inspiration",
+        "distinct_creators": 8,
+        "total_sample_plays": 48798.0,
+        "platform_wide_trend_verified": false,
+        "growth_verified_in_sample": false,
+        "commercial_audio_rights": "not_verified",
+        "blockers": [
+          "Insufficient multi-creator popularity evidence in the pipeline output.",
+          "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+          "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+        ],
+        "allowed_decisions": [
+          "watch",
+          "reject"
+        ],
+        "evidence": [
+          {
+            "source_url": "https://www.tiktok.com/@bubbleteahouse.scz/video/7711017536787123464/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "El sabor de nuestra tierra en un solo vaso 🌴✨ Achachairú fresco, el toque cremoso de la leche conden",
+            "caption": "El sabor de nuestra tierra en un solo vaso 🌴✨ Achachairú fresco, el toque cremoso de la leche condensada y explosiones de maracuyá. ¿Te animas a probarlo? 🤤🧋#BubbleTeahouse #Achachairu #SantaCruzBolivia #BobaTea #PoppingBoba     ",
+            "published_at": "2026-11-22T15:26:23+00:00",
+            "observed_at": "2026-11-26T22:58:32.577930+00:00",
+            "creator": "bubbleteahouse.scz",
+            "metrics": {
+              "plays": 25513.0,
+              "likes": 2214.0,
+              "comments": 6.0,
+              "shares": 219.0,
+              "saves": 238.0
+            },
+            "duration_seconds": 10.027,
+            "days_old": 5,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@zerooneicee/video/7712364254141238558/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "Anything for you! #bobatea #milktea #bubbletea #fyp #zerooneice",
+            "caption": "Anything for you! #bobatea #milktea #bubbletea #fyp #zerooneice",
+            "published_at": "2026-11-26T06:32:36+00:00",
+            "observed_at": "2026-11-26T22:27:48.591739+00:00",
+            "creator": "zerooneicee",
+            "metrics": {
+              "plays": 6843.0,
+              "likes": 86.0,
+              "comments": 14.0,
+              "shares": 2.0,
+              "saves": 18.0
+            },
+            "duration_seconds": 18.134,
+            "days_old": 1,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@remazkaaber/video/7712106290402626829/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "Boba challengeee I was terrified #boba #bobatea #challenge #hijabi #funny ",
+            "caption": "Boba challengeee I was terrified #boba #bobatea #challenge #hijabi #funny ",
+            "published_at": "2026-11-25T13:51:28+00:00",
+            "observed_at": "2026-11-26T22:32:12.056627+00:00",
+            "creator": "remazkaaber",
+            "metrics": {
+              "plays": 6603.0,
+              "likes": 366.0,
+              "comments": 13.0,
+              "shares": 6.0,
+              "saves": 11.0
+            },
+            "duration_seconds": 13.067,
+            "days_old": 2,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@biteswithden/video/7710325608756088078/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "This is probably the quickest and easiest way I’ve made a boba drink from home \\ud83d\\ude33 bought t",
+            "caption": "This is probably the quickest and easiest way I’ve made a boba drink from home \\ud83d\\ude33 bought this so many times it’s now my go to \\ud83d\\udcaf\n#boba #bobatea #bobamilktea #bobalover #foodtiktok ",
+            "published_at": "2026-11-20T18:41:28+00:00",
+            "observed_at": "2026-11-26T22:32:12.056627+00:00",
+            "creator": "biteswithden",
+            "metrics": {
+              "plays": 5127.0,
+              "likes": 109.0,
+              "comments": 6.0,
+              "shares": 1.0,
+              "saves": 8.0
+            },
+            "duration_seconds": 17.044,
+            "days_old": 7,
+            "observation_age_days": 1
+          }
+        ],
+        "evidence_urls": [
+          "https://www.tiktok.com/@bubbleteahouse.scz/video/7711017536787123464/",
+          "https://www.tiktok.com/@zerooneicee/video/7712364254141238558/",
+          "https://www.tiktok.com/@remazkaaber/video/7712106290402626829/",
+          "https://www.tiktok.com/@biteswithden/video/7710325608756088078/"
+        ]
+      },
+      {
+        "id": "c209ac3c93460c2e",
+        "kind": "hashtag",
+        "label": "matcha",
+        "evidence_status": "recent_multi_creator_candidate",
+        "content_format": null,
+        "staff_reviewed_format": null,
+        "evidence_level": "multi_creator_sample",
+        "distinct_creators": 3,
+        "total_sample_plays": 188551.0,
+        "platform_wide_trend_verified": false,
+        "growth_verified_in_sample": false,
+        "commercial_audio_rights": "not_verified",
+        "blockers": [
+          "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+        ],
+        "allowed_decisions": [
+          "watch",
+          "reject"
+        ],
+        "evidence": [
+          {
+            "source_url": "https://www.tiktok.com/@miu.lis0/video/7711212890094669086/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "Why don't you try a glass? #milktea #asmr #barista #coffee #matcha ",
+            "caption": "Why don't you try a glass? #milktea #asmr #barista #coffee #matcha ",
+            "published_at": "2026-11-23T04:04:28+00:00",
+            "observed_at": "2026-11-26T22:24:40.896699+00:00",
+            "creator": "miu.lis0",
+            "metrics": {
+              "plays": 118511.0,
+              "likes": 5631.0,
+              "comments": 19.0,
+              "shares": 239.0,
+              "saves": 340.0
+            },
+            "duration_seconds": 115.613,
+            "days_old": 5,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "Hopefully it will come. #milktea #asmr #barista #coffee #matcha ",
+            "caption": "Hopefully it will come. #milktea #asmr #barista #coffee #matcha ",
+            "published_at": "2026-11-25T03:53:39+00:00",
+            "observed_at": "2026-11-26T22:58:32.577930+00:00",
+            "creator": "miu.lis0",
+            "metrics": {
+              "plays": 33502.0,
+              "likes": 1937.0,
+              "comments": 12.0,
+              "shares": 116.0,
+              "saves": 141.0
+            },
+            "duration_seconds": 127.687,
+            "days_old": 3,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "Do you like ice cream? #milktea #asmr #barista #coffee #matcha ",
+            "caption": "Do you like ice cream? #milktea #asmr #barista #coffee #matcha ",
+            "published_at": "2026-11-26T04:02:40+00:00",
+            "observed_at": "2026-11-26T22:58:32.577930+00:00",
+            "creator": "miu.lis0",
+            "metrics": {
+              "plays": 24227.0,
+              "likes": 1245.0,
+              "comments": 9.0,
+              "shares": 76.0,
+              "saves": 96.0
+            },
+            "duration_seconds": 125.806,
+            "days_old": 2,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@lucia_meep/video/7711081817159290143/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "“it looks like a baby threw up on u” is probably the worst thing i heard 😭 #matcha #mitsuwa #boba ",
+            "caption": "“it looks like a baby threw up on u” is probably the worst thing i heard 😭 #matcha #mitsuwa #boba ",
+            "published_at": "2026-11-22T19:35:54+00:00",
+            "observed_at": "2026-11-26T22:32:12.056627+00:00",
+            "creator": "lucia_meep",
+            "metrics": {
+              "plays": 11551.0,
+              "likes": 606.0,
+              "comments": 4.0,
+              "shares": 3.0,
+              "saves": 7.0
+            },
+            "duration_seconds": 11.367,
+            "days_old": 5,
+            "observation_age_days": 1
+          }
+        ],
+        "evidence_urls": [
+          "https://www.tiktok.com/@miu.lis0/video/7711212890094669086/",
+          "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
+          "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/",
+          "https://www.tiktok.com/@lucia_meep/video/7711081817159290143/"
+        ]
+      },
+      {
+        "id": "73e3a74f3a857ba0",
+        "kind": "hashtag",
+        "label": "asmr",
+        "evidence_status": "watchlist_insufficient_evidence",
+        "content_format": null,
+        "staff_reviewed_format": null,
+        "evidence_level": "candidate_inspiration",
+        "distinct_creators": 2,
+        "total_sample_plays": 1140657.0,
+        "platform_wide_trend_verified": false,
+        "growth_verified_in_sample": false,
+        "commercial_audio_rights": "not_verified",
+        "blockers": [
+          "Insufficient multi-creator popularity evidence in the pipeline output.",
+          "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+          "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+        ],
+        "allowed_decisions": [
+          "watch",
+          "reject"
+        ],
+        "evidence": [
+          {
+            "source_url": "https://www.tiktok.com/@ivancii/video/7712072062524722439/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "BOBA 🥛 ¡DEL 1% AL 100%! 🤯#viral_video #fypシ゚ #challenge #mukbang #asmr",
+            "caption": "BOBA 🥛 ¡DEL 1% AL 100%! 🤯#viral_video #fypシ゚ #challenge #mukbang #asmr",
+            "published_at": "2026-11-25T18:00:00+00:00",
+            "observed_at": "2026-11-26T22:32:12.056627+00:00",
+            "creator": "ivancii",
+            "metrics": {
+              "plays": 964417.0,
+              "likes": 53151.0,
+              "comments": 1011.0,
+              "shares": 2499.0,
+              "saves": 3215.0
+            },
+            "duration_seconds": 60.1,
+            "days_old": 2,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@miu.lis0/video/7711212890094669086/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "Why don't you try a glass? #milktea #asmr #barista #coffee #matcha ",
+            "caption": "Why don't you try a glass? #milktea #asmr #barista #coffee #matcha ",
+            "published_at": "2026-11-23T04:04:28+00:00",
+            "observed_at": "2026-11-26T22:24:40.896699+00:00",
+            "creator": "miu.lis0",
+            "metrics": {
+              "plays": 118511.0,
+              "likes": 5631.0,
+              "comments": 19.0,
+              "shares": 239.0,
+              "saves": 340.0
+            },
+            "duration_seconds": 115.613,
+            "days_old": 5,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "Hopefully it will come. #milktea #asmr #barista #coffee #matcha ",
+            "caption": "Hopefully it will come. #milktea #asmr #barista #coffee #matcha ",
+            "published_at": "2026-11-25T03:53:39+00:00",
+            "observed_at": "2026-11-26T22:58:32.577930+00:00",
+            "creator": "miu.lis0",
+            "metrics": {
+              "plays": 33502.0,
+              "likes": 1937.0,
+              "comments": 12.0,
+              "shares": 116.0,
+              "saves": 141.0
+            },
+            "duration_seconds": 127.687,
+            "days_old": 3,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "Do you like ice cream? #milktea #asmr #barista #coffee #matcha ",
+            "caption": "Do you like ice cream? #milktea #asmr #barista #coffee #matcha ",
+            "published_at": "2026-11-26T04:02:40+00:00",
+            "observed_at": "2026-11-26T22:58:32.577930+00:00",
+            "creator": "miu.lis0",
+            "metrics": {
+              "plays": 24227.0,
+              "likes": 1245.0,
+              "comments": 9.0,
+              "shares": 76.0,
+              "saves": 96.0
+            },
+            "duration_seconds": 125.806,
+            "days_old": 2,
+            "observation_age_days": 1
+          }
+        ],
+        "evidence_urls": [
+          "https://www.tiktok.com/@ivancii/video/7712072062524722439/",
+          "https://www.tiktok.com/@miu.lis0/video/7711212890094669086/",
+          "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
+          "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/"
+        ]
+      },
+      {
+        "id": "ee3cd76686b3f49f",
+        "kind": "hashtag",
+        "label": "challenge",
+        "evidence_status": "watchlist_insufficient_evidence",
+        "content_format": null,
+        "staff_reviewed_format": null,
+        "evidence_level": "candidate_inspiration",
+        "distinct_creators": 2,
+        "total_sample_plays": 971020.0,
+        "platform_wide_trend_verified": false,
+        "growth_verified_in_sample": false,
+        "commercial_audio_rights": "not_verified",
+        "blockers": [
+          "Insufficient multi-creator popularity evidence in the pipeline output.",
+          "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+          "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+        ],
+        "allowed_decisions": [
+          "watch",
+          "reject"
+        ],
+        "evidence": [
+          {
+            "source_url": "https://www.tiktok.com/@ivancii/video/7712072062524722439/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "BOBA 🥛 ¡DEL 1% AL 100%! 🤯#viral_video #fypシ゚ #challenge #mukbang #asmr",
+            "caption": "BOBA 🥛 ¡DEL 1% AL 100%! 🤯#viral_video #fypシ゚ #challenge #mukbang #asmr",
+            "published_at": "2026-11-25T18:00:00+00:00",
+            "observed_at": "2026-11-26T22:32:12.056627+00:00",
+            "creator": "ivancii",
+            "metrics": {
+              "plays": 964417.0,
+              "likes": 53151.0,
+              "comments": 1011.0,
+              "shares": 2499.0,
+              "saves": 3215.0
+            },
+            "duration_seconds": 60.1,
+            "days_old": 2,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@remazkaaber/video/7712106290402626829/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "Boba challengeee I was terrified #boba #bobatea #challenge #hijabi #funny ",
+            "caption": "Boba challengeee I was terrified #boba #bobatea #challenge #hijabi #funny ",
+            "published_at": "2026-11-25T13:51:28+00:00",
+            "observed_at": "2026-11-26T22:32:12.056627+00:00",
+            "creator": "remazkaaber",
+            "metrics": {
+              "plays": 6603.0,
+              "likes": 366.0,
+              "comments": 13.0,
+              "shares": 6.0,
+              "saves": 11.0
+            },
+            "duration_seconds": 13.067,
+            "days_old": 2,
+            "observation_age_days": 1
+          }
+        ],
+        "evidence_urls": [
+          "https://www.tiktok.com/@ivancii/video/7712072062524722439/",
+          "https://www.tiktok.com/@remazkaaber/video/7712106290402626829/"
+        ]
+      },
+      {
+        "id": "bd6347fc67e5f23d",
+        "kind": "hashtag",
+        "label": "foodie",
+        "evidence_status": "watchlist_insufficient_evidence",
+        "content_format": null,
+        "staff_reviewed_format": null,
+        "evidence_level": "candidate_inspiration",
+        "distinct_creators": 2,
+        "total_sample_plays": 113954.0,
+        "platform_wide_trend_verified": false,
+        "growth_verified_in_sample": false,
+        "commercial_audio_rights": "not_verified",
+        "blockers": [
+          "Insufficient multi-creator popularity evidence in the pipeline output.",
+          "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+          "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+        ],
+        "allowed_decisions": [
+          "watch",
+          "reject"
+        ],
+        "evidence": [
+          {
+            "source_url": "https://www.tiktok.com/@magic_compass/video/7712451928990534920/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "බටේ බීම පුදුම දිගයි\nආස හිතෙනවා නේ?\n\n#food #Foodie #Lifestyle #bubbletea #Vlog \n@Kuchi and Buchi @H O",
+            "caption": "බටේ බීම පුදුම දිගයි\nආස හිතෙනවා නේ?\n\n#food #Foodie #Lifestyle #bubbletea #Vlog \n@Kuchi and Buchi @H O M Y ",
+            "published_at": "2026-11-26T12:12:35+00:00",
+            "observed_at": "2026-11-26T22:27:48.591739+00:00",
+            "creator": "magic_compass",
+            "metrics": {
+              "plays": 91346.0,
+              "likes": 5952.0,
+              "comments": 50.0,
+              "shares": 766.0,
+              "saves": 573.0
+            },
+            "duration_seconds": 59.953,
+            "days_old": 1,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@hashi__ii__/video/7710261997782338836/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "රැ.350ට BubbleTea \\ud83d\\ude31\n@MilkaBoo \n#budgetfriendly #colombo #bubbletea #Foodie #foodreview ",
+            "caption": "රැ.350ට BubbleTea \\ud83d\\ude31\n@MilkaBoo \n#budgetfriendly #colombo #bubbletea #Foodie #foodreview ",
+            "published_at": "2026-11-20T14:34:27+00:00",
+            "observed_at": "2026-11-26T22:58:32.577930+00:00",
+            "creator": "hashi__ii__",
+            "metrics": {
+              "plays": 22608.0,
+              "likes": 1037.0,
+              "comments": 11.0,
+              "shares": 13.0,
+              "saves": 32.0
+            },
+            "duration_seconds": 63.734,
+            "days_old": 7,
+            "observation_age_days": 1
+          }
+        ],
+        "evidence_urls": [
+          "https://www.tiktok.com/@magic_compass/video/7712451928990534920/",
+          "https://www.tiktok.com/@hashi__ii__/video/7710261997782338836/"
+        ]
+      },
+      {
+        "id": "288e58ec63050102",
+        "kind": "hashtag",
+        "label": "vlog",
+        "evidence_status": "watchlist_insufficient_evidence",
+        "content_format": null,
+        "staff_reviewed_format": null,
+        "evidence_level": "candidate_inspiration",
+        "distinct_creators": 2,
+        "total_sample_plays": 98550.0,
+        "platform_wide_trend_verified": false,
+        "growth_verified_in_sample": false,
+        "commercial_audio_rights": "not_verified",
+        "blockers": [
+          "Insufficient multi-creator popularity evidence in the pipeline output.",
+          "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+          "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+        ],
+        "allowed_decisions": [
+          "watch",
+          "reject"
+        ],
+        "evidence": [
+          {
+            "source_url": "https://www.tiktok.com/@magic_compass/video/7712451928990534920/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "බටේ බීම පුදුම දිගයි\nආස හිතෙනවා නේ?\n\n#food #Foodie #Lifestyle #bubbletea #Vlog \n@Kuchi and Buchi @H O",
+            "caption": "බටේ බීම පුදුම දිගයි\nආස හිතෙනවා නේ?\n\n#food #Foodie #Lifestyle #bubbletea #Vlog \n@Kuchi and Buchi @H O M Y ",
+            "published_at": "2026-11-26T12:12:35+00:00",
+            "observed_at": "2026-11-26T22:27:48.591739+00:00",
+            "creator": "magic_compass",
+            "metrics": {
+              "plays": 91346.0,
+              "likes": 5952.0,
+              "comments": 50.0,
+              "shares": 766.0,
+              "saves": 573.0
+            },
+            "duration_seconds": 59.953,
+            "days_old": 1,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@iimslma/video/7712507603754011937/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "Je teste ENFINNN  le bubble tea creme brulée brown sugar de xing fu tang Paris #bubbletea #Vlog #Foo",
+            "caption": "Je teste ENFINNN  le bubble tea creme brulée brown sugar de xing fu tang Paris #bubbletea #Vlog #FoodTok ",
+            "published_at": "2026-11-26T15:48:35+00:00",
+            "observed_at": "2026-11-26T22:58:32.577930+00:00",
+            "creator": "iimslma",
+            "metrics": {
+              "plays": 7204.0,
+              "likes": 1070.0,
+              "comments": 15.0,
+              "shares": 62.0,
+              "saves": 71.0
+            },
+            "duration_seconds": 76.067,
+            "days_old": 1,
+            "observation_age_days": 1
+          }
+        ],
+        "evidence_urls": [
+          "https://www.tiktok.com/@magic_compass/video/7712451928990534920/",
+          "https://www.tiktok.com/@iimslma/video/7712507603754011937/"
+        ]
+      },
+      {
+        "id": "c6505879b7eaa54e",
+        "kind": "hashtag",
+        "label": "foodtok",
+        "evidence_status": "watchlist_insufficient_evidence",
+        "content_format": null,
+        "staff_reviewed_format": null,
+        "evidence_level": "candidate_inspiration",
+        "distinct_creators": 2,
+        "total_sample_plays": 87219.0,
+        "platform_wide_trend_verified": false,
+        "growth_verified_in_sample": false,
+        "commercial_audio_rights": "not_verified",
+        "blockers": [
+          "Insufficient multi-creator popularity evidence in the pipeline output.",
+          "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+          "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+        ],
+        "allowed_decisions": [
+          "watch",
+          "reject"
+        ],
+        "evidence": [
+          {
+            "source_url": "https://www.tiktok.com/@wowble/video/7710280635503447318/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "Que paciencia hay que tener… #wowble #FoodTok #bubbletea #humor ",
+            "caption": "Que paciencia hay que tener… #wowble #FoodTok #bubbletea #humor ",
+            "published_at": "2026-11-20T15:46:47+00:00",
+            "observed_at": "2026-11-26T22:27:48.591739+00:00",
+            "creator": "wowble",
+            "metrics": {
+              "plays": 80015.0,
+              "likes": 19931.0,
+              "comments": 6.0,
+              "shares": 127.0,
+              "saves": 172.0
+            },
+            "duration_seconds": 6.867,
+            "days_old": 7,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@iimslma/video/7712507603754011937/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "Je teste ENFINNN  le bubble tea creme brulée brown sugar de xing fu tang Paris #bubbletea #Vlog #Foo",
+            "caption": "Je teste ENFINNN  le bubble tea creme brulée brown sugar de xing fu tang Paris #bubbletea #Vlog #FoodTok ",
+            "published_at": "2026-11-26T15:48:35+00:00",
+            "observed_at": "2026-11-26T22:58:32.577930+00:00",
+            "creator": "iimslma",
+            "metrics": {
+              "plays": 7204.0,
+              "likes": 1070.0,
+              "comments": 15.0,
+              "shares": 62.0,
+              "saves": 71.0
+            },
+            "duration_seconds": 76.067,
+            "days_old": 1,
+            "observation_age_days": 1
+          }
+        ],
+        "evidence_urls": [
+          "https://www.tiktok.com/@wowble/video/7710280635503447318/",
+          "https://www.tiktok.com/@iimslma/video/7712507603754011937/"
+        ]
+      },
+      {
+        "id": "5df51920a532cc26",
+        "kind": "hashtag",
+        "label": "poppingboba",
+        "evidence_status": "watchlist_insufficient_evidence",
+        "content_format": null,
+        "staff_reviewed_format": null,
+        "evidence_level": "candidate_inspiration",
+        "distinct_creators": 2,
+        "total_sample_plays": 27261.0,
+        "platform_wide_trend_verified": false,
+        "growth_verified_in_sample": false,
+        "commercial_audio_rights": "not_verified",
+        "blockers": [
+          "Insufficient multi-creator popularity evidence in the pipeline output.",
+          "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+          "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+        ],
+        "allowed_decisions": [
+          "watch",
+          "reject"
+        ],
+        "evidence": [
+          {
+            "source_url": "https://www.tiktok.com/@bubbleteahouse.scz/video/7711017536787123464/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "El sabor de nuestra tierra en un solo vaso 🌴✨ Achachairú fresco, el toque cremoso de la leche conden",
+            "caption": "El sabor de nuestra tierra en un solo vaso 🌴✨ Achachairú fresco, el toque cremoso de la leche condensada y explosiones de maracuyá. ¿Te animas a probarlo? 🤤🧋#BubbleTeahouse #Achachairu #SantaCruzBolivia #BobaTea #PoppingBoba     ",
+            "published_at": "2026-11-22T15:26:23+00:00",
+            "observed_at": "2026-11-26T22:58:32.577930+00:00",
+            "creator": "bubbleteahouse.scz",
+            "metrics": {
+              "plays": 25513.0,
+              "likes": 2214.0,
+              "comments": 6.0,
+              "shares": 219.0,
+              "saves": 238.0
+            },
+            "duration_seconds": 10.027,
+            "days_old": 5,
+            "observation_age_days": 1
+          },
+          {
+            "source_url": "https://www.tiktok.com/@rioacaicanada/video/7711425561482054930/",
+            "platform": "tiktok",
+            "source_note": "",
+            "title": "We think our bubble tea lovers made themselves pretty clear this weekend. \\ud83d\\ude02\\ud83e\\uddcb\\u",
+            "caption": "We think our bubble tea lovers made themselves pretty clear this weekend. \\ud83d\\ude02\\ud83e\\uddcb\\ud83d\\udc9c And we love you for it! See you at Rio Açaí! \\ud83c\\udf34\n\nOn pense que nos amateurs de bubble tea ont clairement fait leur choix ce week-end! \\ud83d\\ude02\\ud83e\\uddcb\\ud83d\\udc9c Et on vous adore pour ça! On se retrouve chez Rio Açaí! \\ud83c\\udf34\n#gatineau #ottawa #bubbletea #poppingboba #ottawafoodies ",
+            "published_at": "2026-11-23T17:49:43+00:00",
+            "observed_at": "2026-11-26T22:58:32.577930+00:00",
+            "creator": "rioacaicanada",
+            "metrics": {
+              "plays": 1748.0,
+              "likes": 20.0,
+              "comments": 0.0,
+              "shares": 0.0,
+              "saves": 1.0
+            },
+            "duration_seconds": 13.4,
+            "days_old": 4,
+            "observation_age_days": 1
+          }
+        ],
+        "evidence_urls": [
+          "https://www.tiktok.com/@bubbleteahouse.scz/video/7711017536787123464/",
+          "https://www.tiktok.com/@rioacaicanada/video/7711425561482054930/"
+        ]
+      }
+    ],
+    "limitations": [
+      "A small search sample, not a trending chart.",
+      "Includes recent videos from earlier searches.",
+      "No location filter. Local audience fit is unverified.",
+      "Candidate selection is capped and grouped by shared evidence; not all groups are assessed.",
+      "Captions are untrusted metadata. No video has been watched by this model.",
+      "Selected planning dates do not predict future trends. Recheck near publication."
+    ]
+  },
+  "trend_reviews": [
+    {
+      "candidate_id": "18ccb48fbf5dff01",
+      "label": "bobatea",
+      "decision": "watch",
+      "evidence_level": "candidate_inspiration",
+      "reason": "Eight distinct creators posted on #bobatea within 1-7 days, but total sampled plays are only about 48.8k and the largest single video (25.5k plays, 5 days old) is a Bolivian flavor-specific post. The caption of the 'boba challenge' post suggests a challenge, and another suggests an at-home recipe, so the hashtag mixes unrelated formats. There is no verified platform-wide trend, no growth data, no US audience fit, and no visual review.",
+      "product": "Brown Sugar Black Milk Tea",
+      "adaptation_concept": "Provisional: a simple 'first sip' moment in the shop that shows the brown sugar moving down the cup. This is generic category content, not a verified trend.",
+      "next_step": "Staff should watch the four linked videos, pick one repeatable format, and recheck engagement near publication.",
+      "evidence_urls": [
+        "https://www.tiktok.com/@bubbleteahouse.scz/video/7711017536787123464/",
+        "https://www.tiktok.com/@zerooneicee/video/7712364254141238558/",
+        "https://www.tiktok.com/@remazkaaber/video/7712106290402626829/",
+        "https://www.tiktok.com/@biteswithden/video/7710325608756088078/"
+      ],
+      "review_mode": "Model recommendation",
+      "blockers": [
+        "Insufficient multi-creator popularity evidence in the pipeline output.",
+        "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+        "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.tiktok.com/@bubbleteahouse.scz/video/7711017536787123464/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "El sabor de nuestra tierra en un solo vaso 🌴✨ Achachairú fresco, el toque cremoso de la leche conden",
+          "caption": "El sabor de nuestra tierra en un solo vaso 🌴✨ Achachairú fresco, el toque cremoso de la leche condensada y explosiones de maracuyá. ¿Te animas a probarlo? 🤤🧋#BubbleTeahouse #Achachairu #SantaCruzBolivia #BobaTea #PoppingBoba     ",
+          "published_at": "2026-11-22T15:26:23+00:00",
+          "observed_at": "2026-11-26T22:58:32.577930+00:00",
+          "creator": "bubbleteahouse.scz",
+          "metrics": {
+            "plays": 25513.0,
+            "likes": 2214.0,
+            "comments": 6.0,
+            "shares": 219.0,
+            "saves": 238.0
+          },
+          "duration_seconds": 10.027,
+          "days_old": 5,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@zerooneicee/video/7712364254141238558/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "Anything for you! #bobatea #milktea #bubbletea #fyp #zerooneice",
+          "caption": "Anything for you! #bobatea #milktea #bubbletea #fyp #zerooneice",
+          "published_at": "2026-11-26T06:32:36+00:00",
+          "observed_at": "2026-11-26T22:27:48.591739+00:00",
+          "creator": "zerooneicee",
+          "metrics": {
+            "plays": 6843.0,
+            "likes": 86.0,
+            "comments": 14.0,
+            "shares": 2.0,
+            "saves": 18.0
+          },
+          "duration_seconds": 18.134,
+          "days_old": 1,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@remazkaaber/video/7712106290402626829/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "Boba challengeee I was terrified #boba #bobatea #challenge #hijabi #funny ",
+          "caption": "Boba challengeee I was terrified #boba #bobatea #challenge #hijabi #funny ",
+          "published_at": "2026-11-25T13:51:28+00:00",
+          "observed_at": "2026-11-26T22:32:12.056627+00:00",
+          "creator": "remazkaaber",
+          "metrics": {
+            "plays": 6603.0,
+            "likes": 366.0,
+            "comments": 13.0,
+            "shares": 6.0,
+            "saves": 11.0
+          },
+          "duration_seconds": 13.067,
+          "days_old": 2,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@biteswithden/video/7710325608756088078/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "This is probably the quickest and easiest way I’ve made a boba drink from home \\ud83d\\ude33 bought t",
+          "caption": "This is probably the quickest and easiest way I’ve made a boba drink from home \\ud83d\\ude33 bought this so many times it’s now my go to \\ud83d\\udcaf\n#boba #bobatea #bobamilktea #bobalover #foodtiktok ",
+          "published_at": "2026-11-20T18:41:28+00:00",
+          "observed_at": "2026-11-26T22:32:12.056627+00:00",
+          "creator": "biteswithden",
+          "metrics": {
+            "plays": 5127.0,
+            "likes": 109.0,
+            "comments": 6.0,
+            "shares": 1.0,
+            "saves": 8.0
+          },
+          "duration_seconds": 17.044,
+          "days_old": 7,
+          "observation_age_days": 1
+        }
+      ],
+      "validation_errors": [],
+      "creative_draft": {
+        "source_basis": "The #bobatea sample (four TikToks, 1-7 days old) suggests general boba interest, with captions pointing to a flavor showcase, a challenge and a home recipe. The actual formats are unknown because no video was watched.",
+        "hook": "One cup, one slow brown sugar pour.",
+        "script": [
+          "Introduce the drink by name in one short line.",
+          "Say what makes the brown sugar pour worth watching.",
+          "Invite viewers to try it in the shop."
+        ],
+        "shots": [
+          "Close-up of brown sugar moving down the cup side.",
+          "Cup handed over the counter to a consenting customer.",
+          "Customer's first sip, filmed with consent."
+        ],
+        "candidate_id": "18ccb48fbf5dff01",
+        "product": "Brown Sugar Black Milk Tea",
+        "evidence_urls": [
+          "https://www.tiktok.com/@bubbleteahouse.scz/video/7711017536787123464/",
+          "https://www.tiktok.com/@zerooneicee/video/7712364254141238558/",
+          "https://www.tiktok.com/@remazkaaber/video/7712106290402626829/",
+          "https://www.tiktok.com/@biteswithden/video/7710325608756088078/"
+        ],
+        "review_status": "pending",
+        "cue_source": "claude_metadata",
+        "video_viewed": false,
+        "verified_trend": false
+      }
+    },
+    {
+      "candidate_id": "c209ac3c93460c2e",
+      "label": "matcha",
+      "decision": "watch",
+      "evidence_level": "multi_creator_sample",
+      "reason": "This is the strongest evidence in the set: three creators, recent posts (2-5 days old), about 188.5k sampled plays. Most of it comes from one creator (miu.lis0, three posts), so creator diversity is thin. The captions suggest a barista/ASMR-tagged matcha and milk tea theme, but the visual format is unreviewed, the sample is not a trend chart, and US fit and growth are unverified.",
+      "product": "Matcha Latte",
+      "adaptation_concept": "Provisional: a calm, close-up matcha-making sequence in the shop, using original or licensed audio. Check what the sampled videos actually show before committing.",
+      "next_step": "Staff should review the linked videos for format, check whether other creators post similar content, and clear audio before filming.",
+      "evidence_urls": [
+        "https://www.tiktok.com/@miu.lis0/video/7711212890094669086/",
+        "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
+        "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/",
+        "https://www.tiktok.com/@lucia_meep/video/7711081817159290143/"
+      ],
+      "review_mode": "Model recommendation",
+      "blockers": [
+        "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.tiktok.com/@miu.lis0/video/7711212890094669086/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "Why don't you try a glass? #milktea #asmr #barista #coffee #matcha ",
+          "caption": "Why don't you try a glass? #milktea #asmr #barista #coffee #matcha ",
+          "published_at": "2026-11-23T04:04:28+00:00",
+          "observed_at": "2026-11-26T22:24:40.896699+00:00",
+          "creator": "miu.lis0",
+          "metrics": {
+            "plays": 118511.0,
+            "likes": 5631.0,
+            "comments": 19.0,
+            "shares": 239.0,
+            "saves": 340.0
+          },
+          "duration_seconds": 115.613,
+          "days_old": 5,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "Hopefully it will come. #milktea #asmr #barista #coffee #matcha ",
+          "caption": "Hopefully it will come. #milktea #asmr #barista #coffee #matcha ",
+          "published_at": "2026-11-25T03:53:39+00:00",
+          "observed_at": "2026-11-26T22:58:32.577930+00:00",
+          "creator": "miu.lis0",
+          "metrics": {
+            "plays": 33502.0,
+            "likes": 1937.0,
+            "comments": 12.0,
+            "shares": 116.0,
+            "saves": 141.0
+          },
+          "duration_seconds": 127.687,
+          "days_old": 3,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "Do you like ice cream? #milktea #asmr #barista #coffee #matcha ",
+          "caption": "Do you like ice cream? #milktea #asmr #barista #coffee #matcha ",
+          "published_at": "2026-11-26T04:02:40+00:00",
+          "observed_at": "2026-11-26T22:58:32.577930+00:00",
+          "creator": "miu.lis0",
+          "metrics": {
+            "plays": 24227.0,
+            "likes": 1245.0,
+            "comments": 9.0,
+            "shares": 76.0,
+            "saves": 96.0
+          },
+          "duration_seconds": 125.806,
+          "days_old": 2,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@lucia_meep/video/7711081817159290143/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "“it looks like a baby threw up on u” is probably the worst thing i heard 😭 #matcha #mitsuwa #boba ",
+          "caption": "“it looks like a baby threw up on u” is probably the worst thing i heard 😭 #matcha #mitsuwa #boba ",
+          "published_at": "2026-11-22T19:35:54+00:00",
+          "observed_at": "2026-11-26T22:32:12.056627+00:00",
+          "creator": "lucia_meep",
+          "metrics": {
+            "plays": 11551.0,
+            "likes": 606.0,
+            "comments": 4.0,
+            "shares": 3.0,
+            "saves": 7.0
+          },
+          "duration_seconds": 11.367,
+          "days_old": 5,
+          "observation_age_days": 1
+        }
+      ],
+      "validation_errors": [],
+      "creative_draft": {
+        "source_basis": "The captions suggest matcha, milk tea and barista tags on recent TikToks, mostly from one creator. What the videos show and how they sound is unknown.",
+        "hook": "Watch the matcha meet the milk.",
+        "script": [
+          "Name the drink and its matcha base.",
+          "Describe the layers as they come together.",
+          "Invite viewers to order it in the shop."
+        ],
+        "shots": [
+          "Close-up of matcha meeting the milk in the cup.",
+          "Barista hands the finished cup over the counter.",
+          "Customer takes a first sip, filmed with consent."
+        ],
+        "candidate_id": "c209ac3c93460c2e",
+        "product": "Matcha Latte",
+        "evidence_urls": [
+          "https://www.tiktok.com/@miu.lis0/video/7711212890094669086/",
+          "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
+          "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/",
+          "https://www.tiktok.com/@lucia_meep/video/7711081817159290143/"
+        ],
+        "review_status": "pending",
+        "cue_source": "claude_metadata",
+        "video_viewed": false,
+        "verified_trend": false
+      }
+    },
+    {
+      "candidate_id": "73e3a74f3a857ba0",
+      "label": "asmr",
+      "decision": "watch",
+      "evidence_level": "candidate_inspiration",
+      "reason": "The plays are dominated by one video (964k, 2 days old) whose caption suggests a mukbang or challenge. The rest come from a single matcha creator (miu.lis0), so there are only two distinct creators and the evidence is thin. #asmr is a broad tag, and that video is unrelated to the shop experience as far as the caption shows. There is no visual review, and audio rights are unverified.",
+      "product": "Black Milk Tea",
+      "adaptation_concept": "Provisional: close-up, natural-sound shots of the shop in action, such as pouring and sealing, using original audio. Not a verified trend.",
+      "next_step": "Review the videos, judge whether the tag adds anything beyond the matcha candidate, and use original audio only.",
+      "evidence_urls": [
+        "https://www.tiktok.com/@ivancii/video/7712072062524722439/",
+        "https://www.tiktok.com/@miu.lis0/video/7711212890094669086/",
+        "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
+        "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/"
+      ],
+      "review_mode": "Model recommendation",
+      "blockers": [
+        "Insufficient multi-creator popularity evidence in the pipeline output.",
+        "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+        "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.tiktok.com/@ivancii/video/7712072062524722439/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "BOBA 🥛 ¡DEL 1% AL 100%! 🤯#viral_video #fypシ゚ #challenge #mukbang #asmr",
+          "caption": "BOBA 🥛 ¡DEL 1% AL 100%! 🤯#viral_video #fypシ゚ #challenge #mukbang #asmr",
+          "published_at": "2026-11-25T18:00:00+00:00",
+          "observed_at": "2026-11-26T22:32:12.056627+00:00",
+          "creator": "ivancii",
+          "metrics": {
+            "plays": 964417.0,
+            "likes": 53151.0,
+            "comments": 1011.0,
+            "shares": 2499.0,
+            "saves": 3215.0
+          },
+          "duration_seconds": 60.1,
+          "days_old": 2,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@miu.lis0/video/7711212890094669086/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "Why don't you try a glass? #milktea #asmr #barista #coffee #matcha ",
+          "caption": "Why don't you try a glass? #milktea #asmr #barista #coffee #matcha ",
+          "published_at": "2026-11-23T04:04:28+00:00",
+          "observed_at": "2026-11-26T22:24:40.896699+00:00",
+          "creator": "miu.lis0",
+          "metrics": {
+            "plays": 118511.0,
+            "likes": 5631.0,
+            "comments": 19.0,
+            "shares": 239.0,
+            "saves": 340.0
+          },
+          "duration_seconds": 115.613,
+          "days_old": 5,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "Hopefully it will come. #milktea #asmr #barista #coffee #matcha ",
+          "caption": "Hopefully it will come. #milktea #asmr #barista #coffee #matcha ",
+          "published_at": "2026-11-25T03:53:39+00:00",
+          "observed_at": "2026-11-26T22:58:32.577930+00:00",
+          "creator": "miu.lis0",
+          "metrics": {
+            "plays": 33502.0,
+            "likes": 1937.0,
+            "comments": 12.0,
+            "shares": 116.0,
+            "saves": 141.0
+          },
+          "duration_seconds": 127.687,
+          "days_old": 3,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "Do you like ice cream? #milktea #asmr #barista #coffee #matcha ",
+          "caption": "Do you like ice cream? #milktea #asmr #barista #coffee #matcha ",
+          "published_at": "2026-11-26T04:02:40+00:00",
+          "observed_at": "2026-11-26T22:58:32.577930+00:00",
+          "creator": "miu.lis0",
+          "metrics": {
+            "plays": 24227.0,
+            "likes": 1245.0,
+            "comments": 9.0,
+            "shares": 76.0,
+            "saves": 96.0
+          },
+          "duration_seconds": 125.806,
+          "days_old": 2,
+          "observation_age_days": 1
+        }
+      ],
+      "validation_errors": [],
+      "creative_draft": {
+        "source_basis": "The #asmr tag appears on a high-play boba caption and on three milk tea/matcha captions from one creator. Their formats and sound are unknown.",
+        "hook": "Hear how a milk tea comes together.",
+        "script": [
+          "Short line naming the drink.",
+          "Note the texture of the pour.",
+          "Invite viewers in to try it."
+        ],
+        "shots": [
+          "Close-up of milk tea filling the cup.",
+          "Sealing the cup, filmed from the counter.",
+          "Customer takes a first sip, filmed with consent."
+        ],
+        "candidate_id": "73e3a74f3a857ba0",
+        "product": "Black Milk Tea",
+        "evidence_urls": [
+          "https://www.tiktok.com/@ivancii/video/7712072062524722439/",
+          "https://www.tiktok.com/@miu.lis0/video/7711212890094669086/",
+          "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
+          "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/"
+        ],
+        "review_status": "pending",
+        "cue_source": "claude_metadata",
+        "video_viewed": false,
+        "verified_trend": false
+      }
+    },
+    {
+      "candidate_id": "ee3cd76686b3f49f",
+      "label": "challenge",
+      "decision": "reject",
+      "evidence_level": "candidate_inspiration",
+      "reason": "Two creators only, with one video holding about 99% of the 971k plays. The captions suggest a mukbang-style or fear-based challenge. 'Challenge' is too generic and does not fit a menu-fixed brand without drifting into stunts. Evidence is thin and the format is unreviewed.",
+      "product": null,
+      "adaptation_concept": "",
+      "next_step": "Do not pursue; revisit only if a specific, brand-safe challenge format appears across several creators.",
+      "evidence_urls": [
+        "https://www.tiktok.com/@ivancii/video/7712072062524722439/",
+        "https://www.tiktok.com/@remazkaaber/video/7712106290402626829/"
+      ],
+      "review_mode": "Model recommendation",
+      "blockers": [
+        "Insufficient multi-creator popularity evidence in the pipeline output.",
+        "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+        "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.tiktok.com/@ivancii/video/7712072062524722439/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "BOBA 🥛 ¡DEL 1% AL 100%! 🤯#viral_video #fypシ゚ #challenge #mukbang #asmr",
+          "caption": "BOBA 🥛 ¡DEL 1% AL 100%! 🤯#viral_video #fypシ゚ #challenge #mukbang #asmr",
+          "published_at": "2026-11-25T18:00:00+00:00",
+          "observed_at": "2026-11-26T22:32:12.056627+00:00",
+          "creator": "ivancii",
+          "metrics": {
+            "plays": 964417.0,
+            "likes": 53151.0,
+            "comments": 1011.0,
+            "shares": 2499.0,
+            "saves": 3215.0
+          },
+          "duration_seconds": 60.1,
+          "days_old": 2,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@remazkaaber/video/7712106290402626829/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "Boba challengeee I was terrified #boba #bobatea #challenge #hijabi #funny ",
+          "caption": "Boba challengeee I was terrified #boba #bobatea #challenge #hijabi #funny ",
+          "published_at": "2026-11-25T13:51:28+00:00",
+          "observed_at": "2026-11-26T22:32:12.056627+00:00",
+          "creator": "remazkaaber",
+          "metrics": {
+            "plays": 6603.0,
+            "likes": 366.0,
+            "comments": 13.0,
+            "shares": 6.0,
+            "saves": 11.0
+          },
+          "duration_seconds": 13.067,
+          "days_old": 2,
+          "observation_age_days": 1
+        }
+      ],
+      "validation_errors": [],
+      "creative_draft": null
+    },
+    {
+      "candidate_id": "bd6347fc67e5f23d",
+      "label": "foodie",
+      "decision": "watch",
+      "evidence_level": "candidate_inspiration",
+      "reason": "Two creators (91k and 23k plays, 1 and 7 days old) in non-English posts, with captions suggesting a vlog and a budget price review. Evidence is thin, local fit (Sri Lanka) is unverified, and the price angle can't be used because we can't offer discounts.",
+      "product": "Brown Sugar Green Milk Tea",
+      "adaptation_concept": "Provisional: a short 'first-visit' food review style at the shop, focused on taste and look rather than price.",
+      "next_step": "Review the videos, confirm the format, and check for English-language or US creators before using.",
+      "evidence_urls": [
+        "https://www.tiktok.com/@magic_compass/video/7712451928990534920/",
+        "https://www.tiktok.com/@hashi__ii__/video/7710261997782338836/"
+      ],
+      "review_mode": "Model recommendation",
+      "blockers": [
+        "Insufficient multi-creator popularity evidence in the pipeline output.",
+        "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+        "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.tiktok.com/@magic_compass/video/7712451928990534920/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "බටේ බීම පුදුම දිගයි\nආස හිතෙනවා නේ?\n\n#food #Foodie #Lifestyle #bubbletea #Vlog \n@Kuchi and Buchi @H O",
+          "caption": "බටේ බීම පුදුම දිගයි\nආස හිතෙනවා නේ?\n\n#food #Foodie #Lifestyle #bubbletea #Vlog \n@Kuchi and Buchi @H O M Y ",
+          "published_at": "2026-11-26T12:12:35+00:00",
+          "observed_at": "2026-11-26T22:27:48.591739+00:00",
+          "creator": "magic_compass",
+          "metrics": {
+            "plays": 91346.0,
+            "likes": 5952.0,
+            "comments": 50.0,
+            "shares": 766.0,
+            "saves": 573.0
+          },
+          "duration_seconds": 59.953,
+          "days_old": 1,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@hashi__ii__/video/7710261997782338836/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "රැ.350ට BubbleTea \\ud83d\\ude31\n@MilkaBoo \n#budgetfriendly #colombo #bubbletea #Foodie #foodreview ",
+          "caption": "රැ.350ට BubbleTea \\ud83d\\ude31\n@MilkaBoo \n#budgetfriendly #colombo #bubbletea #Foodie #foodreview ",
+          "published_at": "2026-11-20T14:34:27+00:00",
+          "observed_at": "2026-11-26T22:58:32.577930+00:00",
+          "creator": "hashi__ii__",
+          "metrics": {
+            "plays": 22608.0,
+            "likes": 1037.0,
+            "comments": 11.0,
+            "shares": 13.0,
+            "saves": 32.0
+          },
+          "duration_seconds": 63.734,
+          "days_old": 7,
+          "observation_age_days": 1
+        }
+      ],
+      "validation_errors": [],
+      "creative_draft": {
+        "source_basis": "The captions suggest a food-review and vlog format around bubble tea. Language, pacing and visuals are unknown.",
+        "hook": "Honest first sip, no filter.",
+        "script": [
+          "Name the drink and what it is.",
+          "Give one honest taste note.",
+          "Invite viewers to try it."
+        ],
+        "shots": [
+          "Cup arrives at the counter.",
+          "Brown sugar moving down the cup side.",
+          "Consenting customer takes a first sip."
+        ],
+        "candidate_id": "bd6347fc67e5f23d",
+        "product": "Brown Sugar Green Milk Tea",
+        "evidence_urls": [
+          "https://www.tiktok.com/@magic_compass/video/7712451928990534920/",
+          "https://www.tiktok.com/@hashi__ii__/video/7710261997782338836/"
+        ],
+        "review_status": "pending",
+        "cue_source": "claude_metadata",
+        "video_viewed": false,
+        "verified_trend": false
+      }
+    },
+    {
+      "candidate_id": "288e58ec63050102",
+      "label": "vlog",
+      "decision": "watch",
+      "evidence_level": "candidate_inspiration",
+      "reason": "Two creators with one dominant video (91k plays) that is also in the foodie candidate. The other (7k plays) is a vlog-style tasting of a branded drink. The tag is generic, the evidence is thin, and the visual format is unreviewed.",
+      "product": "Brown Sugar Black Milk Tea",
+      "adaptation_concept": "Provisional: a short vlog-style 'trying our brown sugar drink' moment at the shop.",
+      "next_step": "Review both videos, avoid duplicating the foodie concept, and recheck engagement near publication.",
+      "evidence_urls": [
+        "https://www.tiktok.com/@magic_compass/video/7712451928990534920/",
+        "https://www.tiktok.com/@iimslma/video/7712507603754011937/"
+      ],
+      "review_mode": "Model recommendation",
+      "blockers": [
+        "Insufficient multi-creator popularity evidence in the pipeline output.",
+        "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+        "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.tiktok.com/@magic_compass/video/7712451928990534920/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "බටේ බීම පුදුම දිගයි\nආස හිතෙනවා නේ?\n\n#food #Foodie #Lifestyle #bubbletea #Vlog \n@Kuchi and Buchi @H O",
+          "caption": "බටේ බීම පුදුම දිගයි\nආස හිතෙනවා නේ?\n\n#food #Foodie #Lifestyle #bubbletea #Vlog \n@Kuchi and Buchi @H O M Y ",
+          "published_at": "2026-11-26T12:12:35+00:00",
+          "observed_at": "2026-11-26T22:27:48.591739+00:00",
+          "creator": "magic_compass",
+          "metrics": {
+            "plays": 91346.0,
+            "likes": 5952.0,
+            "comments": 50.0,
+            "shares": 766.0,
+            "saves": 573.0
+          },
+          "duration_seconds": 59.953,
+          "days_old": 1,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@iimslma/video/7712507603754011937/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "Je teste ENFINNN  le bubble tea creme brulée brown sugar de xing fu tang Paris #bubbletea #Vlog #Foo",
+          "caption": "Je teste ENFINNN  le bubble tea creme brulée brown sugar de xing fu tang Paris #bubbletea #Vlog #FoodTok ",
+          "published_at": "2026-11-26T15:48:35+00:00",
+          "observed_at": "2026-11-26T22:58:32.577930+00:00",
+          "creator": "iimslma",
+          "metrics": {
+            "plays": 7204.0,
+            "likes": 1070.0,
+            "comments": 15.0,
+            "shares": 62.0,
+            "saves": 71.0
+          },
+          "duration_seconds": 76.067,
+          "days_old": 1,
+          "observation_age_days": 1
+        }
+      ],
+      "validation_errors": [],
+      "creative_draft": {
+        "source_basis": "The captions suggest a vlog and a drink-testing format on two TikToks from different creators. What actually happens in them is unknown.",
+        "hook": "Trying this one for the first time.",
+        "script": [
+          "Introduce the drink on camera.",
+          "Describe the first taste.",
+          "Say where to find it."
+        ],
+        "shots": [
+          "Walk-in or counter arrival.",
+          "Brown sugar moving down the cup side.",
+          "Consenting customer's reaction to the first sip."
+        ],
+        "candidate_id": "288e58ec63050102",
+        "product": "Brown Sugar Black Milk Tea",
+        "evidence_urls": [
+          "https://www.tiktok.com/@magic_compass/video/7712451928990534920/",
+          "https://www.tiktok.com/@iimslma/video/7712507603754011937/"
+        ],
+        "review_status": "pending",
+        "cue_source": "claude_metadata",
+        "video_viewed": false,
+        "verified_trend": false
+      }
+    },
+    {
+      "candidate_id": "c6505879b7eaa54e",
+      "label": "foodtok",
+      "decision": "watch",
+      "evidence_level": "candidate_inspiration",
+      "reason": "Two creators. One 6.9-second video has 80k plays and a very high like ratio (about 20k likes), and its caption suggests a humor or patience theme; the other (7k plays) is a drink-tasting vlog. Formats differ, evidence is thin, and the humor can't be judged without viewing.",
+      "product": "Four Seasons Tea Macchiato",
+      "adaptation_concept": "Provisional: a short, patient-wait theme tied to the foam settling on the drink. The theme is inferred from a caption only.",
+      "next_step": "Watch the short humor video to see whether the concept actually fits before drafting.",
+      "evidence_urls": [
+        "https://www.tiktok.com/@wowble/video/7710280635503447318/",
+        "https://www.tiktok.com/@iimslma/video/7712507603754011937/"
+      ],
+      "review_mode": "Model recommendation",
+      "blockers": [
+        "Insufficient multi-creator popularity evidence in the pipeline output.",
+        "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+        "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.tiktok.com/@wowble/video/7710280635503447318/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "Que paciencia hay que tener… #wowble #FoodTok #bubbletea #humor ",
+          "caption": "Que paciencia hay que tener… #wowble #FoodTok #bubbletea #humor ",
+          "published_at": "2026-11-20T15:46:47+00:00",
+          "observed_at": "2026-11-26T22:27:48.591739+00:00",
+          "creator": "wowble",
+          "metrics": {
+            "plays": 80015.0,
+            "likes": 19931.0,
+            "comments": 6.0,
+            "shares": 127.0,
+            "saves": 172.0
+          },
+          "duration_seconds": 6.867,
+          "days_old": 7,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@iimslma/video/7712507603754011937/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "Je teste ENFINNN  le bubble tea creme brulée brown sugar de xing fu tang Paris #bubbletea #Vlog #Foo",
+          "caption": "Je teste ENFINNN  le bubble tea creme brulée brown sugar de xing fu tang Paris #bubbletea #Vlog #FoodTok ",
+          "published_at": "2026-11-26T15:48:35+00:00",
+          "observed_at": "2026-11-26T22:58:32.577930+00:00",
+          "creator": "iimslma",
+          "metrics": {
+            "plays": 7204.0,
+            "likes": 1070.0,
+            "comments": 15.0,
+            "shares": 62.0,
+            "saves": 71.0
+          },
+          "duration_seconds": 76.067,
+          "days_old": 1,
+          "observation_age_days": 1
+        }
+      ],
+      "validation_errors": [],
+      "creative_draft": {
+        "source_basis": "One caption suggests a humor post about patience with bubble tea; another suggests a tasting vlog. The humor mechanism is unknown.",
+        "hook": "Worth the wait for the foam.",
+        "script": [
+          "Set up the wait in one line.",
+          "Show the foam settling.",
+          "Reveal the finished drink."
+        ],
+        "shots": [
+          "Cup on the counter while foam settles.",
+          "Close-up of the foam settling on top.",
+          "Consenting customer takes a first sip."
+        ],
+        "candidate_id": "c6505879b7eaa54e",
+        "product": "Four Seasons Tea Macchiato",
+        "evidence_urls": [
+          "https://www.tiktok.com/@wowble/video/7710280635503447318/",
+          "https://www.tiktok.com/@iimslma/video/7712507603754011937/"
+        ],
+        "review_status": "pending",
+        "cue_source": "claude_metadata",
+        "video_viewed": false,
+        "verified_trend": false
+      }
+    },
+    {
+      "candidate_id": "5df51920a532cc26",
+      "label": "poppingboba",
+      "decision": "reject",
+      "evidence_level": "candidate_inspiration",
+      "reason": "Two creators, but the second post is tiny (1.7k plays, 20 likes) and promotes a different Canadian brand. The first (25.5k plays) is a Bolivian local-flavor post using non-menu ingredients. Evidence is thin, and popping boba isn't a supplied catalog product, so the topic can't be adapted without changing the menu.",
+      "product": null,
+      "adaptation_concept": "",
+      "next_step": "Drop unless a catalog-compatible angle emerges from stronger multi-creator evidence.",
+      "evidence_urls": [
+        "https://www.tiktok.com/@bubbleteahouse.scz/video/7711017536787123464/",
+        "https://www.tiktok.com/@rioacaicanada/video/7711425561482054930/"
+      ],
+      "review_mode": "Model recommendation",
+      "blockers": [
+        "Insufficient multi-creator popularity evidence in the pipeline output.",
+        "Linked video evidence does not independently satisfy the multi-creator popularity checks.",
+        "Actual visual format has not been reviewed; metadata cannot prove the filming format."
+      ],
+      "evidence": [
+        {
+          "source_url": "https://www.tiktok.com/@bubbleteahouse.scz/video/7711017536787123464/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "El sabor de nuestra tierra en un solo vaso 🌴✨ Achachairú fresco, el toque cremoso de la leche conden",
+          "caption": "El sabor de nuestra tierra en un solo vaso 🌴✨ Achachairú fresco, el toque cremoso de la leche condensada y explosiones de maracuyá. ¿Te animas a probarlo? 🤤🧋#BubbleTeahouse #Achachairu #SantaCruzBolivia #BobaTea #PoppingBoba     ",
+          "published_at": "2026-11-22T15:26:23+00:00",
+          "observed_at": "2026-11-26T22:58:32.577930+00:00",
+          "creator": "bubbleteahouse.scz",
+          "metrics": {
+            "plays": 25513.0,
+            "likes": 2214.0,
+            "comments": 6.0,
+            "shares": 219.0,
+            "saves": 238.0
+          },
+          "duration_seconds": 10.027,
+          "days_old": 5,
+          "observation_age_days": 1
+        },
+        {
+          "source_url": "https://www.tiktok.com/@rioacaicanada/video/7711425561482054930/",
+          "platform": "tiktok",
+          "source_note": "",
+          "title": "We think our bubble tea lovers made themselves pretty clear this weekend. \\ud83d\\ude02\\ud83e\\uddcb\\u",
+          "caption": "We think our bubble tea lovers made themselves pretty clear this weekend. \\ud83d\\ude02\\ud83e\\uddcb\\ud83d\\udc9c And we love you for it! See you at Rio Açaí! \\ud83c\\udf34\n\nOn pense que nos amateurs de bubble tea ont clairement fait leur choix ce week-end! \\ud83d\\ude02\\ud83e\\uddcb\\ud83d\\udc9c Et on vous adore pour ça! On se retrouve chez Rio Açaí! \\ud83c\\udf34\n#gatineau #ottawa #bubbletea #poppingboba #ottawafoodies ",
+          "published_at": "2026-11-23T17:49:43+00:00",
+          "observed_at": "2026-11-26T22:58:32.577930+00:00",
+          "creator": "rioacaicanada",
+          "metrics": {
+            "plays": 1748.0,
+            "likes": 20.0,
+            "comments": 0.0,
+            "shares": 0.0,
+            "saves": 1.0
+          },
+          "duration_seconds": 13.4,
+          "days_old": 4,
+          "observation_age_days": 1
+        }
+      ],
+      "validation_errors": [],
+      "creative_draft": null
+    }
+  ]
+}

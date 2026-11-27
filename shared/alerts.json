@@ -1,0 +1,14 @@
+{
+  "first_run": "2026-11-26",
+  "seen": [
+    "c209ac3c93460c2e"
+  ],
+  "alerts": [],
+  "last_run": {
+    "date": "2026-11-26",
+    "status": "loaded",
+    "qualifying": 1,
+    "new": 0,
+    "warming_up": true
+  }
+}
