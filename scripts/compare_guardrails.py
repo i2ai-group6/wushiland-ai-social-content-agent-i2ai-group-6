@@ -26,7 +26,7 @@ CASES = {
 
 def accepted(hook, enabled):
     def planner(evidence, feedback, used_formats):
-        return [{"product": "Boba Milk Tea", "event": None, "format": "pour", "hook": hook,
+        return [{"product": "Black Milk Tea", "event": None, "format": "pour", "hook": hook,
                  "concept": "Film a handoff at the counter.", "why": "Scripted test case.",
                  "script": ["One", "Two", "Three"], "shots": ["Counter", "Cup", "Handoff"]}]
 

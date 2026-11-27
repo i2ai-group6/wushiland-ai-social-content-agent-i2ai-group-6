@@ -64,7 +64,7 @@ class GuardrailTests(unittest.TestCase):
                      "evidence_urls": [url]}
         text = "Free boba, guaranteed"
         proposal = {"candidate_id": "c1", "decision": "watch", "reason": "Weak evidence.",
-                    "product": "Boba Milk Tea", "adaptation_concept": text, "next_step": "Check.",
+                    "product": "Black Milk Tea", "adaptation_concept": text, "next_step": "Check.",
                     "evidence_urls": [url],
                     "creative_draft": {"source_basis": "Caption.", "hook": text,
                                        "script": [text] * 3, "shots": [text] * 3}}

@@ -23,19 +23,35 @@ Never commit `.streamlit/secrets.toml` or `.env`.
 
 ## Automatic data on GitHub Actions
 
-Both jobs stay off unless the repository is private. The daily job collects videos, checks for new topics and saves the results to `shared/`. The Monday job plans the week from that data, saves the report to `shared/` and sends it to the webhook. The hosted page should update after each saved change.
+Both jobs stay off unless the repository is private. The daily job collects videos, checks for new topics and saves the results to `shared/`. The Monday job plans the week from that data, saves the report to `shared/` and sends it by email or the other channels you set. The hosted page should update after each saved change.
 
 Merge to the default branch, then set:
 
 | Kind | Name |
 |---|---|
-| Secret | `ANTHROPIC_API_KEY`, `APIFY_TOKEN`; optional `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, or `WUSHILAND_WEBHOOK_URL` |
+| Secret | `ANTHROPIC_API_KEY`, `APIFY_TOKEN`; `WUSHILAND_EMAIL_FROM`, `WUSHILAND_EMAIL_PASSWORD`, `WUSHILAND_EMAIL_TO`; optional `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, or `WUSHILAND_WEBHOOK_URL` |
 | Variable | `DAILY_CHECK_ENABLED=true`, `WEEKLY_RUN_ENABLED=true` |
 | Optional variable | `WUSHILAND_MONTHLY_CAP_USD` (default 15), `WUSHILAND_APIFY_MONTHLY_CAP_USD` (default 5) |
 
 Under Settings, Actions, General, allow workflows read and write permissions. Run each job once by hand from the Actions tab, daily first. These jobs have not yet been run on GitHub.
 
 A daily collection is estimated at about $0.25, so a $5 monthly cap covers about 20 days. `shared/` holds collected captions, creator names and counts. Never make a repository public after the jobs have run, because the history keeps that data.
+
+## Email delivery
+
+The business asked for reports by email. Use a separate account for the app, not a personal one.
+
+1. Create a Gmail account for the app and turn on 2-Step Verification.
+2. In the account's security settings create an app password.
+3. Set these three values in `.env`, and later as repository secrets:
+
+```
+WUSHILAND_EMAIL_FROM=the new address
+WUSHILAND_EMAIL_PASSWORD=the app password
+WUSHILAND_EMAIL_TO=recipient addresses, separated by commas
+```
+
+Test with your own address as the only recipient first. `WUSHILAND_SMTP_HOST` changes the server (default `smtp.gmail.com`, SSL on port 465). Delivery has been tested with scripted replies only.
 
 ## Telegram delivery
 

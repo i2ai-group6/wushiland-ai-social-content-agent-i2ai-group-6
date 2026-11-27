@@ -33,8 +33,8 @@ def setting(name, default=""):
     return os.getenv(name, default)
 
 
-st.set_page_config(page_title="Weekly video briefs", page_icon="🍵", layout="wide")
-st.title("Weekly video briefs")
+st.set_page_config(page_title="Wushiland Boba video briefs", page_icon="🍵", layout="wide")
+st.title("Wushiland Boba: weekly video briefs")
 
 password = setting("APP_PASSWORD")
 if len(password) < 8:

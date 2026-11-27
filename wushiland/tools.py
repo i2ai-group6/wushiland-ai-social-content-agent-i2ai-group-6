@@ -41,8 +41,9 @@ DECLARATIONS = [
             "Get the planning season, weather and likely audience for the week. Use it to choose drinks and "
             "indoor or outdoor shoots. Check the source field: it is either a forecast or SIMULATED."),
     declare("get_menu_products",
-            "List the only products you may feature, with a taste profile and a suggested shot. "
-            "Use the exact product name in briefs."),
+            "List the only products you may feature, with menu category and a suggested shot, plus the "
+            "ordering choices and toppings printed on the menu. Use the exact product name in briefs. "
+            "popular means the menu marks it with a crown."),
     declare("get_trend_evidence",
             "Get reviewed short-video topic candidates with their decision, blockers and sample metrics. "
             "Use it before mentioning any trend. Only an 'adapt' decision may be cited in a brief. "
@@ -80,7 +81,8 @@ def run(name, arguments, evidence, posting_dates, guardrails_enabled=True):
     if name == "get_weather_outlook":
         return evidence["weather"]
     if name == "get_menu_products":
-        return {"products": evidence["products"], "formats": evidence["formats"]}
+        return {"products": evidence["products"], "options": evidence.get("options", {}),
+                "formats": evidence["formats"]}
     if name == "get_trend_evidence":
         packet = evidence.get("trend_evidence", {})
         return {"status": packet.get("status", "missing"),

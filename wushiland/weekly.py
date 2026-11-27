@@ -7,8 +7,11 @@ import argparse
 import json
 import os
 import re
+import smtplib
+import ssl
 import sys
 from datetime import date, datetime, timedelta
+from email.message import EmailMessage
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -25,6 +28,7 @@ from .snapshot import saved_data
 
 ROOT = Path(__file__).resolve().parent.parent
 WEBHOOK_HOSTS = {"hooks.slack.com", "discord.com"}
+EMAIL = re.compile(r"[^@\s,<>]+@[^@\s,<>]+\.[^@\s,<>]+")
 
 
 def week_start(today, weeks_ahead=0):
@@ -116,8 +120,9 @@ def staff_message(report):
 
 
 def notify(text):
-    """Send text to Telegram and to Slack or Discord, whichever is set. Return True if sent."""
-    sent = send_telegram(text)
+    """Send text by email, Telegram, Slack or Discord, whichever is set. Return True if sent."""
+    sent = send_email(text)
+    sent = send_telegram(text) or sent
     url = os.getenv("WUSHILAND_WEBHOOK_URL", "").strip()
     if not url:
         return sent
@@ -126,6 +131,32 @@ def notify(text):
         raise ValueError("WUSHILAND_WEBHOOK_URL must be a Slack or Discord HTTPS webhook.")
     for part in split_message(text):
         post(url, parsed.hostname, part)
+    return True
+
+
+def send_email(text):
+    """Send one plain text email through an SMTP account kept for this app."""
+    sender = os.getenv("WUSHILAND_EMAIL_FROM", "").strip()
+    password = os.getenv("WUSHILAND_EMAIL_PASSWORD", "").replace(" ", "")
+    to = [item.strip() for item in os.getenv("WUSHILAND_EMAIL_TO", "").split(",") if item.strip()]
+    if not sender and not password and not to:
+        return False
+    if not password or not to or not all(EMAIL.fullmatch(item) for item in [sender, *to]):
+        raise ValueError("Set WUSHILAND_EMAIL_FROM, WUSHILAND_EMAIL_PASSWORD and WUSHILAND_EMAIL_TO correctly.")
+    message = EmailMessage()
+    message["From"] = sender
+    message["To"] = ", ".join(to)
+    # The first line of the report or alert becomes the subject.
+    message["Subject"] = (text.strip().splitlines() or ["Video briefs"])[0].lstrip("# ")[:150]
+    message.set_content(text)
+    host = os.getenv("WUSHILAND_SMTP_HOST", "").strip() or "smtp.gmail.com"
+    try:
+        with smtplib.SMTP_SSL(host, 465, timeout=30, context=ssl.create_default_context()) as server:
+            server.login(sender, password)
+            server.send_message(message)
+    except (smtplib.SMTPException, OSError):
+        # Server replies can repeat account details, so they are left out.
+        raise ValueError("The email could not be delivered.") from None
     return True
 
 

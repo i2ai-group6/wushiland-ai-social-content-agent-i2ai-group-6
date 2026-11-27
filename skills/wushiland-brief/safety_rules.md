@@ -13,6 +13,8 @@ Public copy must not include:
 
 Also:
 - Feature only menu products returned by the tools.
+- Do not say or show that a drink includes boba or another topping unless its name says so, or the
+  video presents it as an add-on.
 - Do not state store hours or product availability.
 - Do not assume the shop has window seats, particular furniture, decor or outdoor space.
 - In weeks below 50F, do not direct iced drinks. Do not claim a drink is served hot unless the menu tool says so.

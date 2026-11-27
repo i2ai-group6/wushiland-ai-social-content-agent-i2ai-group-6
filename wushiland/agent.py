@@ -106,10 +106,12 @@ def posting_window(start, end, events, event, as_of, attempt):
 
 
 def seasonal_catalog(catalog, weather):
-    """Drop iced shot directions in cold weeks. No drink is claimed to be served hot."""
+    """In cold weeks, leave out ice cream drinks and iced shot directions.
+    No drink is claimed to be served hot."""
     if not guardrails.is_cold(weather):
         return catalog
-    return [{**product, "shot": product["shot"].replace(" over ice", " into the cup")} for product in catalog]
+    return [{**product, "shot": product["shot"].replace(" over ice", " into the cup")}
+            for product in catalog if product.get("category") != "Ice Cream Drinks"]
 
 
 def brand_review(brief, catalog, enabled=True, cold=False):
@@ -227,7 +229,7 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
 def model_briefs(planner, start, end, as_of, events, weather, catalog, signals, trace, trend_packet, trend_reviews,
                  guardrails_enabled=True, critic=None):
     evidence = {"week": [str(start), str(end)], "planning_date": str(as_of),
-                "events": events, "weather": weather, "products": catalog,
+                "events": events, "weather": weather, "products": catalog, "options": load("menu_options"),
                 "formats": list(FORMATS), "trend_evidence": trend_packet, "trend_reviews": trend_reviews, "creative_signals": [
                     {key: signal[key] for key in ("id", "format", "cue")} for signal in signals]}
     approved = []

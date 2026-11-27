@@ -17,6 +17,8 @@ class WeeklyTests(unittest.TestCase):
         self.folder = Path(folder.name)
         env = patch.dict(os.environ, {"ANTHROPIC_API_KEY": "", "WUSHILAND_WEBHOOK_URL": "",
                                       "TELEGRAM_BOT_TOKEN": "", "TELEGRAM_CHAT_ID": "",
+                                      "WUSHILAND_EMAIL_FROM": "", "WUSHILAND_EMAIL_PASSWORD": "",
+                                      "WUSHILAND_EMAIL_TO": "",
                                       "WUSHILAND_LEDGER": str(self.folder / "spend.json")})
         env.start()
         self.addCleanup(env.stop)
@@ -51,6 +53,25 @@ class WeeklyTests(unittest.TestCase):
             with patch("wushiland.weekly.run") as run:
                 self.assertEqual(weekly.main(["--runtime", str(self.folder)]), 0)
                 run.assert_not_called()
+
+    def test_email_sends_without_leaking_the_password(self):
+        env = {"WUSHILAND_EMAIL_FROM": "app@example.com", "WUSHILAND_EMAIL_PASSWORD": "abcd efgh",
+               "WUSHILAND_EMAIL_TO": "one@example.com, two@example.com"}
+        with patch.dict(os.environ, env):
+            with patch("wushiland.weekly.smtplib.SMTP_SSL") as smtp:
+                self.assertTrue(weekly.notify("# Weekly video briefs\n\nBody\n"))
+            server = smtp.return_value.__enter__.return_value
+            server.login.assert_called_once_with("app@example.com", "abcdefgh")
+            sent = server.send_message.call_args.args[0]
+            self.assertEqual(sent["Subject"], "Weekly video briefs")
+            self.assertEqual(sent["To"], "one@example.com, two@example.com")
+            with patch("wushiland.weekly.smtplib.SMTP_SSL", side_effect=OSError("abcdefgh")):
+                with self.assertRaises(ValueError) as error:
+                    weekly.notify("hello")
+            self.assertNotIn("abcd", str(error.exception))
+        with patch.dict(os.environ, {**env, "WUSHILAND_EMAIL_TO": ""}):
+            with self.assertRaises(ValueError):
+                weekly.notify("hello")
 
     def test_telegram_sends_in_parts_without_leaking_the_token(self):
         env = {"TELEGRAM_BOT_TOKEN": "123:SECRET", "TELEGRAM_CHAT_ID": "-100200"}

@@ -95,6 +95,7 @@ def render(start="", result=None, error=""):
         for index, brief in enumerate(result["briefs"], 1):
             posting = datetime.fromisoformat(brief["posting_time"]).strftime("%a %b %d, %I:%M %p ET")
             sources = "".join(f'<li><a href="{escape(source, quote=True)}">{escape(source)}</a></li>'
+                              if source.startswith("https://") else f"<li>{escape(source)}</li>"
                               for source in dict.fromkeys(brief["sources"]))
             cards += (
                 f"<article><h3>{index}. {escape(brief['hook'])}</h3>"
@@ -107,7 +108,7 @@ def render(start="", result=None, error=""):
         cards += f"<details><summary>Agent decisions</summary>{items(result['trace'])}</details>"
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wushiland Weekly Briefs</title>
+<title>Wushiland Boba Weekly Briefs</title>
 <style>
 * {{box-sizing:border-box}} body {{margin:0;background:#f6f4ed;color:#242d25;font:16px/1.5 'DM Sans',system-ui,sans-serif}}
 main {{max-width:790px;margin:auto;padding:36px 20px}} h1 {{font-size:clamp(2rem,6vw,3.1rem);line-height:1.1}}

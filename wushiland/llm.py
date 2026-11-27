@@ -39,7 +39,7 @@ def strict_object(properties):
     return {"type": "object", "properties": properties,
             "required": list(properties), "additionalProperties": False}
 
-INSTRUCTIONS = """Plan distinct, filmable short videos for Wushiland in Pittsburgh.
+INSTRUCTIONS = """Plan distinct, filmable short videos for Wushiland Boba in Pittsburgh.
 Use your tools to gather the facts you need before drafting. Decide which tools to use
 and in what order; skip a tool that would not help, and call one again if you need to.
 Aim for five briefs, each using a different format, and never fewer than three when the
@@ -68,7 +68,7 @@ Use only facts returned by tools. A holiday or observance is not evidence of a c
 Never state the weather as fact in public copy. Never tie a brief to an event of kind avoid."""
 
 
-REVIEW_INSTRUCTIONS = """Review supplied short-video topic candidates for a fixed-product Wushiland marketing project.
+REVIEW_INSTRUCTIONS = """Review supplied short-video topic candidates for a fixed-product Wushiland Boba marketing project.
 Respect each video's platform and provenance; do not assume Instagram evidence describes TikTok trends or vice versa.
 Return a JSON object with a reviews array. Review each supplied candidate once using candidate_id,
 decision (adapt/watch/reject), reason, product (exact supplied catalog name or null),

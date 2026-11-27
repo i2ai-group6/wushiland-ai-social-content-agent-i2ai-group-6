@@ -1,4 +1,4 @@
-# Wushiland Weekly Briefs
+# Wushiland Boba Weekly Briefs
 
 An AI planning agent that drafts short video ideas for a tea shop's staff. Staff review, approve, film and post. The app never posts anything.
 
@@ -80,6 +80,9 @@ Put these in `.env`, which Git ignores:
 ANTHROPIC_API_KEY=
 APIFY_TOKEN=
 APP_PASSWORD=
+WUSHILAND_EMAIL_FROM=
+WUSHILAND_EMAIL_PASSWORD=
+WUSHILAND_EMAIL_TO=
 WUSHILAND_WEBHOOK_URL=
 TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
@@ -129,6 +132,10 @@ See [docs/EVALUATION.md](docs/EVALUATION.md) for method, results and what has no
 - **People in videos.** Rules and review ask for consent before filming anyone.
 - **Platform terms.** Collection uses a third party service. Check platform terms and get permission before regular use.
 
+## Menu
+
+`wushiland/data/products.json` and `menu_options.json` were typed from the menu screens the business shared on November 27, 2026. Greyed out items are left out. Prices and calories are not stored. Cold weeks leave out ice cream drinks.
+
 ## Data and simulation
 
 No business sales data is used or stored here. `scripts/make_sample_data.py` writes invented videos for demonstrations. Quality checks: every record is flagged as a fixture, links use the reserved `example.com` domain, topic names are prefixed `SIMULATED`, one topic is deliberately too weak to qualify, the data is read only when `WUSHILAND_SAMPLE_DATA=1`, and a test confirms both the switch and the labels. It shows how the system behaves and says nothing about real trends.
@@ -153,7 +160,7 @@ Known limits:
 
 ## What's next
 
-- Confirmed menu, brand guide and local event sources
+- Confirmed brand guide and local event sources
 - Web search for local events
 - A database so approvals and video reviews survive restarts
 - Official platform access where available

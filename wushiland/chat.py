@@ -94,6 +94,7 @@ def evidence_from(result):
     return {"week": [result["start"], result["end"]], "planning_date": result["as_of"],
             "events": result["events"], "weather": result["weather"],
             "products": seasonal_catalog(load("products"), result["weather"]), "formats": list(FORMATS),
+            "options": load("menu_options"),
             "trend_evidence": result.get("trend_evidence", {}),
             "trend_reviews": result.get("trend_reviews", []), "creative_signals": []}
 

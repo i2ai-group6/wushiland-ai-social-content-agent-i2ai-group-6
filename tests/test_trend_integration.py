@@ -13,7 +13,7 @@ DAY=date(2026,11,13)
 
 def proposal(c,decision='watch'):
     return {'candidate_id':c['id'],'decision':decision,'reason':'Metadata suggests a possible topic, but evidence and video review are insufficient.',
-            'product':'Boba Milk Tea','adaptation_concept':'Provisional customer reaction idea using the existing drink.',
+            'product':'Black Milk Tea','adaptation_concept':'Provisional customer reaction idea using the existing drink.',
             'next_step':'Review the original video before choosing a format.','evidence_urls':c['evidence_urls'][:1]}
 
 class IntegrationTests(unittest.TestCase):
@@ -129,7 +129,7 @@ class IntegrationTests(unittest.TestCase):
     def test_planner_cannot_cite_watchlist_as_adopted(self):
         c=self.packet()['candidates'][0]
         def planner(*_):
-            return [{'product':'Boba Milk Tea','format':'pov','event':None,'hook':'Tea break','concept':'Counter shot',
+            return [{'product':'Black Milk Tea','format':'pov','event':None,'hook':'Tea break','concept':'Counter shot',
                      'why':'A local break','script':['a','b','c'],'shots':['a','b','c'],'trend_candidate_id':c['id']}]
         r=generate(DAY,as_of=DAY,planner=planner)
         self.assertTrue(any('eligible adapt' in s for s in r['trace']))

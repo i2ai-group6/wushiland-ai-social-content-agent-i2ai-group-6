@@ -27,7 +27,7 @@ class WeeklyBriefTests(unittest.TestCase):
                          ["Christmas Day", "New Year's Day"])
         result = generate(start, as_of=start)
         self.assertTrue(result["weather"]["break_proxy"])
-        self.assertEqual(result["briefs"][0]["product"], "Boba Milk Tea")
+        self.assertEqual(result["briefs"][0]["product"], "Black Milk Tea")
         self.assertTrue(all(datetime.fromisoformat(brief["posting_time"]).date() > start
                             for brief in result["briefs"]))
         self.assertTrue(all("neighbors" in brief["audience"] for brief in result["briefs"]))
@@ -46,7 +46,7 @@ class WeeklyBriefTests(unittest.TestCase):
                 return [{"product": "Invented tea", "format": "pour"}]
             self.assertIn("exact catalog product", feedback[0])
             return [
-                {"product": "Boba Milk Tea", "event": "Spring Carnival", "format": format_name,
+                {"product": "Black Milk Tea", "event": "Spring Carnival", "format": format_name,
                  "hook": "A tea break between Booth visits",
                  "concept": "Film a handoff at the indoor counter.",
                  "script": ["Between Booth visits?", "Take a tea break", "Save for Carnival"],
@@ -76,7 +76,7 @@ class WeeklyBriefTests(unittest.TestCase):
             start = date(2027, 1, 4)
             result = generate(start, as_of=start)
         self.assertEqual(len(result["briefs"]), 5)
-        self.assertFalse(any(brief["product"] == "Boba Milk Tea" for brief in result["briefs"]))
+        self.assertFalse(any(brief["product"] == "Black Milk Tea" for brief in result["briefs"]))
         self.assertTrue(any("Rejected" in step for step in result["trace"]))
 
     def test_minimal_form(self):

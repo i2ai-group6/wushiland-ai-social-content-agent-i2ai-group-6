@@ -1,0 +1,39 @@
+{
+  "source": "Wushiland Boba menu screens shared with the team on 2026-11-27",
+  "note": "Choices printed on the menu. A drink includes a topping only when its name says so.",
+  "sweetness_percent": [
+    100,
+    70,
+    50,
+    30,
+    0
+  ],
+  "ice": [
+    "Regular",
+    "Less ice",
+    "No ice"
+  ],
+  "tea_shot_for_milk_tea_and_latte": [
+    "Single",
+    "Double",
+    "Triple"
+  ],
+  "extras": [
+    "Honey instead of classic syrup",
+    "Extra matcha shot for matcha drinks",
+    "Organic fresh milk or oat milk for tea lattes"
+  ],
+  "toppings": [
+    "Boba",
+    "Pearl (mini boba)",
+    "Grass Jelly",
+    "Coconut Jelly",
+    "Aloe Vera",
+    "Red Beans",
+    "Vanilla Ice Cream",
+    "Mango Sorbet",
+    "Cheese Foam",
+    "Matcha Foam",
+    "Macchiato"
+  ]
+}
