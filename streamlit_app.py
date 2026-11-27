@@ -15,7 +15,7 @@ from wushiland.agent import ET, generate
 from wushiland.agent_loop import AgentPlanner
 from wushiland.chat import ChatSession, latest_result, recent_ideas
 from wushiland.critic import score_briefs
-from wushiland.language import label, translate
+from wushiland.language import label as video_label, translate
 from wushiland.llm import review_trends
 from wushiland.reviews import FORMATS, add_review, load_reviews
 from wushiland.snapshot import ROOT, saved_data
@@ -186,7 +186,7 @@ with trend_tab:
                 st.link_button(f"Watch video {index + 1}", url)
                 st.text(f"Plays: {video['metrics'].get('plays')}. Posted: {video['published_at'][:10]}."
                         + (f" Reviewed as {watched[url]['format']}." if url in watched else ""))
-                st.text(label(video) + "\nCaption: " + video.get("caption", "")[:300])
+                st.text(video_label(video) + "\nCaption: " + video.get("caption", "")[:300])
                 if video.get("translation"):
                     st.text("Caption translated by AI: " + video["translation"])
                 with st.form(f"watch-{item['candidate_id']}-{index}"):
