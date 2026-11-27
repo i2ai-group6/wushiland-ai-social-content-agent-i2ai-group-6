@@ -58,9 +58,31 @@ Observed collection limits: several TikTok terms in one run returned only one te
 
 One live week after the scoring step was added: five briefs scored 3 or 4 out of 5, with reasons, including one note that a draft used descriptions that were not supplied. This is a single run, scored by a model against a draft rubric. It has not been compared with human ratings. The 20 brief set in section 2 was generated before this step existed.
 
-## 7. Human ratings (not yet done)
+## 7. Second run with the full menu
 
-Raters score each brief in `runtime/evaluation/ratings.csv` from 1 to 5 for usefulness and brand fit. Target: average of at least 3. Summarise with:
+Run on November 27, 2026 after adding the store menu, the business's direction, brand scoring and filming checks, using the same four weeks:
+
+| Check | Result |
+|---|---|
+| Briefs | 20: 18 drafted by the agent, 2 templates |
+| Weeks with 3 to 5 briefs | 4 of 4 |
+| Briefs on a blocked day | 0 |
+| Briefs without a source or reason | 0 |
+| Briefs failing content rules | 0 |
+| Briefs citing a trend | 0 |
+| Drafts sent back for revision | 9: 8 by the brand score, 1 by the filming check (wordless idea with spoken lines) |
+| Brand score of the 18 agent drafts (model scored) | average 3.8 of 5, lowest 3 |
+| Estimated model cost | about $0.83 |
+
+The two templates filled weeks where only four agent drafts passed. Templates now top up a plan only when fewer than three agent drafts pass.
+
+Reading the 18 drafts, some still state things the menu does not say, such as preparation order, what a stronger tea shot tastes like, or sweetness choices for every drink. A rule against recipe and taste claims was added after this run and has not been re-run. Staff and the business must check these claims.
+
+The two runs are not directly comparable: the menu, rules and instructions all changed.
+
+## 8. Human ratings (not yet done)
+
+The set sent for rating is the first run in section 2, made with the earlier four tea menu. Raters score each brief in `runtime/evaluation/ratings.csv` from 1 to 5 for usefulness and brand fit. Target: average of at least 3. Summarise with:
 
 ```sh
 python scripts/evaluate.py ratings runtime/evaluation/ratings.csv

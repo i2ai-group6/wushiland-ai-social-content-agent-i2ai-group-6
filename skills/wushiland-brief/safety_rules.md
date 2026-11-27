@@ -13,6 +13,8 @@ Public copy must not include:
 
 Also:
 - Feature only menu products returned by the tools.
+- Do not state recipes, preparation order, ingredients beyond the drink name, or how an option
+  changes the taste, unless a tool says so. Show staff making the drink their usual way.
 - Do not say or show that a drink includes boba or another topping unless its name says so, or the
   video presents it as an add-on.
 - Do not state store hours or product availability.

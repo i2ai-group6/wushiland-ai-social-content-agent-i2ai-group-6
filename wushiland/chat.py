@@ -4,6 +4,7 @@ Chat never collects data and never posts anything.
 Run in a terminal with: python -m wushiland.chat
 """
 import json
+from datetime import date, timedelta
 import sys
 from pathlib import Path
 
@@ -116,13 +117,21 @@ def recent_ideas(start, runtime=None, shared=None):
     return ideas
 
 
-def latest_result(runtime=None, shared=None):
-    """The saved report for the latest week, or None. A local copy wins over a shared one."""
+def latest_result(runtime=None, shared=None, today=None):
+    """The saved report for the week in progress, or the nearest one. None if there are none.
+    A local copy wins over a shared one."""
     reports = {}
     for folder in (Path(shared or ROOT / "shared"), Path(runtime or ROOT / "runtime")):
         for path in (folder / "reports").glob("week-*.json"):
             reports[path.name] = path
-    return json.loads(reports[max(reports)].read_text(encoding="utf-8")) if reports else None
+    if not reports:
+        return None
+    today = today or date.today()
+    this_week = f"week-{today - timedelta(days=6)}.json"
+    # The first saved week that has not ended yet, else the most recent one.
+    current = [name for name in reports if name >= this_week]
+    name = min(current) if current else max(reports)
+    return json.loads(reports[name].read_text(encoding="utf-8"))
 
 
 def main():

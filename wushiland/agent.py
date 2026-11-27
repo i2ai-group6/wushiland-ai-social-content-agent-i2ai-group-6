@@ -13,6 +13,8 @@ DATA = Path(__file__).parent / "data"
 ET = ZoneInfo("America/New_York")
 DAY = timedelta(days=1)
 MAX_BRIEFS = 5
+# Templates are weaker than agent drafts, so they only top up a plan below this.
+MIN_BRIEFS = 3
 HOLIDAYS = {"Thanksgiving", "Christmas Day", "New Year's Day", "Independence Day"}
 FORMATS = {
     "routine": ("Three stops, one tea break", "Cut from the outing to the storefront to the first sip."),
@@ -192,8 +194,13 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
     event_options += [event for event in events if event["name"] in HOLIDAYS]
     signal_formats = {signal["format"]: signal for signal in reversed(signals)}
     formats = dict.fromkeys([*signal_formats, *FORMATS])
+    wanted = MAX_BRIEFS
+    if model_count >= MIN_BRIEFS:
+        wanted = model_count
+        if model_count < MAX_BRIEFS:
+            trace.append(f"Kept {model_count} agent briefs without adding templates.")
     for attempt, format_name in enumerate(formats):
-        if len(briefs) >= MAX_BRIEFS:
+        if len(briefs) >= wanted:
             break
         if any(brief["format"] == format_name for brief in briefs):
             continue
@@ -219,7 +226,7 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
                 continue
             briefs.append(brief)
             break
-        if len(briefs) == MAX_BRIEFS:
+        if len(briefs) >= wanted:
             break
     checks = "rule-based review" if guardrails_enabled else "structure checks only (guardrails OFF)"
     trace.append(f"Approved {len(briefs)} of {MAX_BRIEFS} requested briefs after {checks}.")
@@ -271,7 +278,8 @@ def model_briefs(planner, start, end, as_of, events, weather, catalog, signals, 
         # Stop when the list is full, or when nothing needs fixing.
         if len(approved) == MAX_BRIEFS or not feedback and approved:
             return approved
-    trace.append("Filled remaining slots with reviewed templates where possible.")
+    if len(approved) < MIN_BRIEFS:
+        trace.append("Filled remaining slots with reviewed templates where possible.")
     return approved
 
 

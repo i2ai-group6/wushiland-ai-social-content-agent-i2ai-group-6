@@ -151,7 +151,8 @@ In scope: ideas and scripts for short videos, planning support, staff review. Ou
 Known limits:
 - Local street fairs, other sports and most off campus events are not in the calendar.
 - Drink serving temperature is not confirmed, so briefs avoid claiming it.
-- Brand voice guidance is a draft.
+- Brand voice guidance is a draft. The business gave audience and content direction but no tone guide.
+- Drafts can state recipe or taste details that the menu does not give, so staff must check them.
 - The agent is asked to avoid recent ideas, but nothing in code prevents repetition.
 - Brand scores come from a model using a draft rubric, so they are not a human judgement. Template briefs are not scored.
 - A few search terms give a small trend sample.
