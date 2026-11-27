@@ -16,7 +16,7 @@ from .snapshot import ROOT
 MAX_CALLS_PER_QUESTION = 6
 MAX_QUESTIONS = 20
 READ_ONLY = ("get_calendar_context", "get_weather_outlook", "get_menu_products", "get_trend_evidence",
-             "get_creative_references", "check_event_conflicts", "get_posting_window", "check_brand_and_safety")
+             "check_event_conflicts", "get_posting_window", "check_brand_and_safety")
 
 PROMPT = """You help tea shop staff understand and adjust this week's short-video plan.
 Use the tools and the saved plan. Say which facts you used. If something is not in them, say you do
@@ -97,7 +97,7 @@ def evidence_from(result):
             "products": seasonal_catalog(load("products"), result["weather"]), "formats": list(FORMATS),
             "options": load("menu_options"),
             "trend_evidence": result.get("trend_evidence", {}),
-            "trend_reviews": result.get("trend_reviews", []), "creative_signals": []}
+            "trend_reviews": result.get("trend_reviews", [])}
 
 
 def recent_ideas(start, runtime=None, shared=None):

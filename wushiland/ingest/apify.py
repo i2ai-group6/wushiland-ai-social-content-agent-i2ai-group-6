@@ -6,6 +6,7 @@ Actually collect (spends Apify credit): python -m wushiland.ingest.apify --confi
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -14,9 +15,6 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
-
-from .pipeline import number, save
-from .trends import GENERIC, date
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "https://api.apify.com/v2"
@@ -34,6 +32,38 @@ PLATFORMS = {
     "tiktok": {"actor": "clockworks~tiktok-scraper", "per_item": 0.0037 + 0.0013 + 0.0013, "start": 0.006, "cap": 0.50},
     "instagram": {"actor": "apify~instagram-hashtag-scraper", "per_item": 0.0026, "start": 0.0, "cap": 0.20},
 }
+
+
+# Tags that appear on all kinds of video, so they never name a topic.
+GENERIC = {"fyp", "foryou", "foryoupage", "viral", "trending", "trend", "tiktok", "xyzbca", "capcut", "video", "fy",
+           "fyp\u30b7", "meme", "memes", "funny", "humor", "music", "dance", "dances", "global", "4u", "party",
+           "tiktoktrend"}
+
+
+def date(value):
+    """A time with a timezone, in UTC, or None."""
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return None
+    return parsed.astimezone(timezone.utc) if parsed.tzinfo else None
+
+
+def save(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+
+
+def number(value):
+    """A finite number of zero or more, or None."""
+    if isinstance(value, bool):
+        return None
+    try:
+        result = float(str(value).replace(",", ""))
+    except (ValueError, TypeError):
+        return None
+    return result if math.isfinite(result) and result >= 0 else None
 
 
 class ApifyError(ValueError):

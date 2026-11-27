@@ -3,7 +3,7 @@
 ## Staff page on Streamlit Community Cloud
 
 1. Push the code to a private repository you control.
-2. In Streamlit Community Cloud create an app from that repository. Choose the branch with the code (`trav/dec3-enhancements` until it is merged), main file `streamlit_app.py`.
+2. In Streamlit Community Cloud create an app from that repository. Choose the `main` branch, main file `streamlit_app.py`.
 3. Under the app's secrets add:
 
 ```toml

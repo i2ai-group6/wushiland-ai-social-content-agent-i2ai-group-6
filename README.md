@@ -32,7 +32,7 @@ It does not measure sales or foot traffic, and we make no claim that it increase
 
 ```mermaid
 flowchart TD
-    A[Apify collection or CSV upload] --> B[Saved video evidence]
+    A[Daily Apify collection] --> B[Saved video evidence]
     B --> C[Code filters evidence and adds blockers]
     C --> D[Claude reviews topics: adapt, watch or reject]
     E[Calendar, weather, menu] --> F
@@ -57,7 +57,6 @@ The model decides what to look up and what to propose. Code decides what is allo
 | `get_weather_outlook` | Forecast or simulated weather, and likely audience |
 | `get_menu_products` | The only products that may be featured |
 | `get_trend_evidence` | Reviewed topics with blockers and sample metrics |
-| `get_creative_references` | Saved format ideas |
 | `check_event_conflicts` | Whether a date is blocked |
 | `get_posting_window` | Eligible posting dates |
 | `check_brand_and_safety` | Content rule check on a draft |
@@ -102,7 +101,7 @@ python -m wushiland.daily                   # daily alert check
 python -m wushiland.chat                    # chat in the terminal
 ```
 
-Without a model key everything still runs and produces labelled templates. `python -m wushiland.app` starts the earlier local page, which keeps CSV and JSON upload.
+Without a model key everything still runs and produces labelled templates.
 
 Deployment and scheduling steps are in [docs/DEPLOY.md](docs/DEPLOY.md).
 
@@ -115,7 +114,7 @@ Deployment and scheduling steps are in [docs/DEPLOY.md](docs/DEPLOY.md).
 | Monthly collection cap (`WUSHILAND_APIFY_MONTHLY_CAP_USD`) | $5 |
 | Staff page daily plans and chat questions | 10 and 40 |
 
-In our first live tests on Claude Sonnet 5.5 without trend videos, one weekly plan cost a few cents. Real trend data costs more. These caps cover only this copy of the app, so also set limits in the provider accounts.
+In live tests on Claude Sonnet 5.5 with collected videos, one weekly plan cost about $0.20. These caps cover only this copy of the app, so also set limits in the provider accounts.
 
 ## Evaluation
 
@@ -126,11 +125,11 @@ See [docs/EVALUATION.md](docs/EVALUATION.md) for method, results and what has no
 - **Human control.** Nothing is posted or sent to headquarters automatically. Edited briefs are checked again before approval.
 - **No invented evidence.** Cited videos and topic IDs are checked against saved records. A topic cannot be adopted until staff watch its videos.
 - **Honest labels.** Template, fallback, simulated data and simulated weather are labelled.
-- **Untrusted text.** Captions and uploads are treated as information. The model's tools are read only apart from submitting drafts, so injected text cannot post, spend on collection or change files. Research shows agents remain vulnerable to prompt injection (Debenedetti et al., 2024), and we have not measured our resistance with live attacks.
+- **Untrusted text.** Captions are treated as information. The model's tools are read only apart from submitting drafts, so injected text cannot post, spend on collection or change files. Research shows agents remain vulnerable to prompt injection (Debenedetti et al., 2024), and we have not measured our resistance with live attacks.
 - **Limits of rules.** Guardrails are keyword rules. They miss paraphrases, other languages and many named songs or brands.
 - **The model has not watched videos.** It reads captions, dates and counts.
 - **Bias and coverage.** A few English search terms give a narrow sample. Searching from the US does not make results local. It may favour large creators and miss the shop's local and multilingual audience.
-- **Data.** Public video captions are sent to the model provider. Do not enter sales figures or private information. Collected data stays out of Git.
+- **Data.** Public video captions are sent to the model provider. Do not enter sales figures or private information. The scheduled jobs save collected captions, creator names and counts in `shared/`, so the repository must stay private.
 - **People in videos.** Rules and review ask for consent before filming anyone.
 - **Platform terms.** Collection uses a third party service. Check platform terms and get permission before regular use.
 
@@ -205,4 +204,4 @@ Tests run offline with scripted model replies and invented records.
 
 ## More
 
-[Project scope](PROJECT_SCOPE.md) · [Data sources and uploads](START_HERE.md) · [Presentation plan](docs/PRESENTATION.md)
+[Project scope](PROJECT_SCOPE.md) (written before the scope grew to include daily collection) · [Presentation plan](docs/PRESENTATION.md)

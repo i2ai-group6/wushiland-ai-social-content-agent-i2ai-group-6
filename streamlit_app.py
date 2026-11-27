@@ -5,7 +5,7 @@ It needs APP_PASSWORD. It never collects data and never posts anything.
 """
 import os
 import time
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import streamlit as st
@@ -171,7 +171,7 @@ with trend_tab:
              "the same format in three of its videos, then plan the week again.")
     reviews = (st.session_state.result or {}).get("trend_reviews", [])
     if not reviews:
-        st.info("No trend candidates in this plan. Collect or upload videos first.")
+        st.info("No trend candidates in this plan. Collect videos first.")
     watched = load_reviews()
     for item in reviews:
         with st.expander(f"{item['label']}: {item['decision']}"):

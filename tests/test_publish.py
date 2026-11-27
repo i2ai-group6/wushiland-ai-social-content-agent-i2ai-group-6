@@ -25,7 +25,7 @@ class PublishTests(unittest.TestCase):
         env = patch.dict(os.environ, {})
         env.start()
         self.addCleanup(env.stop)
-        os.environ.pop("WUSHILAND_BRIGHTDATA_DIR", None)
+        os.environ.pop("WUSHILAND_EVIDENCE_DIR", None)
 
     def test_state_travels_to_a_fresh_machine(self):
         first, second = self.root / "first", self.root / "second"
@@ -55,8 +55,8 @@ class PublishTests(unittest.TestCase):
         write(runtime / "trends.json", {"mode": "live", "generated_at": "2026-11-01"})
         write(self.shared / "capture" / "trends.json", {"mode": "live", "generated_at": "2026-11-20"})
         with saved_data(runtime, self.shared):
-            self.assertEqual(os.environ["WUSHILAND_BRIGHTDATA_DIR"], str(self.shared))
-        self.assertNotIn("WUSHILAND_BRIGHTDATA_DIR", os.environ)
+            self.assertEqual(os.environ["WUSHILAND_EVIDENCE_DIR"], str(self.shared))
+        self.assertNotIn("WUSHILAND_EVIDENCE_DIR", os.environ)
 
 
 if __name__ == "__main__":

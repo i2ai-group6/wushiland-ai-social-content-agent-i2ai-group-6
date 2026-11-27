@@ -1,12 +1,11 @@
 """Load complete saved evidence and validate model recommendations independently."""
 import json
 import os
-from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from . import guardrails, language
 from .reviews import load_reviews, reviewed_format
-from .brightdata import SEED, timestamp, public_video
+from .evidence import public_video, timestamp
 
 ET = ZoneInfo('America/New_York')
 
@@ -15,9 +14,9 @@ def simulated_allowed():
 
 
 def load_trend_evidence(as_of, trace):
-    root = Path(os.getenv('WUSHILAND_BRIGHTDATA_DIR', str(SEED)))
+    folder = os.getenv('WUSHILAND_EVIDENCE_DIR')
     snapshots = []
-    for path in sorted(root.rglob('trends.json')):
+    for path in sorted(Path(folder).rglob('trends.json')) if folder else []:
         try:
             data = json.loads(path.read_text(encoding='utf-8'))
             exported = timestamp(data.get('generated_at'))
@@ -34,7 +33,7 @@ def load_trend_evidence(as_of, trace):
     for row in data.get('evidence', []) if isinstance(data.get('evidence'),list) else []:
         if not isinstance(row, dict):
             continue
-        real = (row.get('is_fixture') is False and row.get('provider') in ('bright_data','user_upload','apify')
+        real = (row.get('is_fixture') is False and row.get('provider') == 'apify'
                 and public_video(row.get('source_url')))
         sample = (data.get('mode') == 'simulated' and row.get('is_fixture') is True
                   and str(row.get('source_url', '')).startswith('https://example.com/simulated/'))
@@ -108,7 +107,7 @@ def load_trend_evidence(as_of, trace):
             break
     trace.append(f"Loaded complete trend evidence: {len(evidence)} videos; reviewing {len(selected)} diverse candidates from {len(data['candidates'])} groups.")
     return {'status': 'loaded' if selected else 'no_usable_evidence', 'snapshot_at': exported.isoformat(),
-            'source_kind':data.get('source_kind','bright_data'),
+            'source_kind':data.get('source_kind','apify'),
             'discovery_method':data.get('discovery_method','TikTok keyword-search sample'),
             'total_candidates': len(data['candidates']), 'reviewed_candidate_limit': 8,
             'evidence_count': len(evidence), 'candidates': selected,

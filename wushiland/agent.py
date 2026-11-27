@@ -5,7 +5,6 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import guardrails
-from .brightdata import load_creative_signals
 from .weather import apply_forecast
 from .trend_review import load_trend_evidence, assess_trends
 
@@ -181,7 +180,6 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
         weather = apply_forecast(weather, start, end)
     catalog = seasonal_catalog(load("products"), weather)
     trace = ["Read the calendar, seasonal scenario, and product catalog."]
-    signals = load_creative_signals(as_of, trace)
     trend_packet = load_trend_evidence(as_of, trace)
     trend_reviews = assess_trends(trend_packet, catalog, reviewer, trace, guardrails_enabled,
                                   guardrails.is_cold(weather))
@@ -192,20 +190,18 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
             trace.append(f"Captions were not translated. {error}")
     briefs = []
     if planner:
-        briefs = model_briefs(planner, start, end, as_of, events, weather, catalog, signals, trace,
+        briefs = model_briefs(planner, start, end, as_of, events, weather, catalog, trace,
                               trend_packet, trend_reviews, guardrails_enabled,
                               critic if guardrails_enabled else None)
     model_count = len(briefs)
     event_options = [event for event in events if event["kind"] == "tie_in" and event["name"] not in HOLIDAYS]
     event_options += [event for event in events if event["name"] in HOLIDAYS]
-    signal_formats = {signal["format"]: signal for signal in reversed(signals)}
-    formats = dict.fromkeys([*signal_formats, *FORMATS])
     wanted = MAX_BRIEFS
     if model_count >= MIN_BRIEFS:
         wanted = model_count
         if model_count < MAX_BRIEFS:
             trace.append(f"Kept {model_count} agent briefs without adding templates.")
-    for attempt, format_name in enumerate(formats):
+    for attempt, format_name in enumerate(FORMATS):
         if len(briefs) >= wanted:
             break
         if any(brief["format"] == format_name for brief in briefs):
@@ -225,7 +221,6 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
         ordered.sort(key=lambda product: product["name"] in used)
         for product in ordered:
             brief = draft_brief(product, format_name, event, weather, window)
-            add_reference(brief, signal_formats.get(format_name))
             problems = brand_review(brief, catalog, guardrails_enabled, guardrails.is_cold(weather))
             if problems:
                 trace.append(f"Rejected {format_name} with {product['name']}: {', '.join(problems)}.")
@@ -245,12 +240,11 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
             "trend_evidence": trend_packet, "trend_reviews": trend_reviews}
 
 
-def model_briefs(planner, start, end, as_of, events, weather, catalog, signals, trace, trend_packet, trend_reviews,
+def model_briefs(planner, start, end, as_of, events, weather, catalog, trace, trend_packet, trend_reviews,
                  guardrails_enabled=True, critic=None):
     evidence = {"week": [str(start), str(end)], "planning_date": str(as_of),
                 "events": events, "weather": weather, "products": catalog, "options": load("menu_options"),
-                "formats": list(FORMATS), "trend_evidence": trend_packet, "trend_reviews": trend_reviews, "creative_signals": [
-                    {key: signal[key] for key in ("id", "format", "cue")} for signal in signals]}
+                "formats": list(FORMATS), "trend_evidence": trend_packet, "trend_reviews": trend_reviews}
     approved = []
     feedback = []
     for attempt in range(2):
@@ -269,7 +263,7 @@ def model_briefs(planner, start, end, as_of, events, weather, catalog, signals, 
             break
         feedback = []
         for candidate in candidates[:MAX_BRIEFS]:
-            brief, problem = validate_candidate(candidate, evidence, start, end, as_of, attempt, approved, signals,
+            brief, problem = validate_candidate(candidate, evidence, start, end, as_of, attempt, approved,
                                                 guardrails_enabled)
             if problem:
                 feedback.append(problem)
@@ -319,7 +313,7 @@ def planner_log(planner):
     return drain() if drain else []
 
 
-def validate_candidate(candidate, evidence, start, end, as_of, attempt, approved, signals,
+def validate_candidate(candidate, evidence, start, end, as_of, attempt, approved,
                        guardrails_enabled=True):
     if not isinstance(candidate, dict):
         return None, "Each proposed brief must be a JSON object."
@@ -347,12 +341,6 @@ def validate_candidate(candidate, evidence, start, end, as_of, attempt, approved
     # Each beat stays on one line, so staff can edit them line by line.
     brief.update({field: [" ".join(line.split()) for line in candidate[field]] for field in lists})
     brief["rationale"].append(candidate["why"])
-    signal_id = candidate.get("creative_signal_id")
-    if signal_id is not None:
-        signal = next((item for item in signals if item["id"] == signal_id and item["format"] == format_name), None)
-        if signal is None:
-            return None, "Use a supplied creative signal ID matching the format, or use null."
-        add_reference(brief, signal)
     trend_id = candidate.get('trend_candidate_id')
     if trend_id is not None:
         review = next((r for r in evidence.get('trend_reviews', []) if r['candidate_id'] == trend_id), None)
@@ -371,10 +359,3 @@ def validate_candidate(candidate, evidence, start, end, as_of, attempt, approved
 
 def valid_text(value):
     return isinstance(value, str) and bool(value.strip()) and len(value) <= 600
-
-
-def add_reference(brief, signal):
-    if signal:
-        age = "Historical example. " if signal["historical"] else ""
-        brief["rationale"].append(f"{age}{signal['label']} {signal['cue']} Snapshot: {signal['snapshot']}.")
-        brief["sources"].append(signal["url"])

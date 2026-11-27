@@ -1,5 +1,4 @@
 from pathlib import Path
-import json
 import os
 import unittest
 from datetime import date
@@ -7,12 +6,11 @@ from unittest.mock import patch, Mock
 from wushiland.llm import ResponseFormatError
 from wushiland.agent import generate, load
 from wushiland.trend_review import assess_trends, load_trend_evidence
-from wushiland.web import render_trend_reviews
 
 
 class RepairTests(unittest.TestCase):
     def setUp(self):
-        env = patch.dict(os.environ, {"WUSHILAND_BRIGHTDATA_DIR": str(Path(__file__).parent / "fixtures")})
+        env = patch.dict(os.environ, {"WUSHILAND_EVIDENCE_DIR": str(Path(__file__).parent / "fixtures")})
         env.start()
         self.addCleanup(env.stop)
 
@@ -31,11 +29,6 @@ class RepairTests(unittest.TestCase):
         self.assertEqual(result['mode'],'Templates')
         self.assertTrue(any('Retrying malformed' in t for t in result['trace']))
 
-    def test_duplicate_evidence_collapsed_and_fallback_explicit(self):
-        result=generate(date(2026,11,13),as_of=date(2026,11,13))
-        item=result['trend_reviews'][0]
-        result['trend_reviews']=[item,dict(item,label='1234567')]
-        page=render_trend_reviews(result)
-        self.assertIn('shared video evidence',page)
-        self.assertIn('Audio-based candidate',page)
-        self.assertIn('keyword-search sample',page)
+
+if __name__ == '__main__':
+    unittest.main()

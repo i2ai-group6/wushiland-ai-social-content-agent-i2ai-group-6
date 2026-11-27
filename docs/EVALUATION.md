@@ -2,7 +2,7 @@
 
 ## 1. Offline tests
 
-Unit and integration tests cover the agent loop, spending caps, guardrails, collection, calendar, review step, alerts, chat, approval and uploads. They use scripted replies, so they show the code behaves correctly, not that the ideas are good.
+Unit and integration tests cover the agent loop, spending caps, guardrails, collection, calendar, review step, alerts, chat, approval, language filtering and the staff page. They use scripted replies, so they show the code behaves correctly, not that the ideas are good.
 
 ## 2. Automatic checks on generated briefs
 

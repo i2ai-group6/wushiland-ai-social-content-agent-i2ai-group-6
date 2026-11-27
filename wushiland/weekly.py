@@ -10,7 +10,7 @@ import re
 import smtplib
 import ssl
 import sys
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from email.message import EmailMessage
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -254,7 +254,7 @@ def main(argv=None):
             # A failed collection must not stop the report.
             notes = [f"New collection failed, so saved data is used. {error}"]
     try:
-        # Use the newest saved upload or collection, if there is one.
+        # Use the newest saved collection, if there is one.
         with saved_data(runtime):
             result, path = run(start, reports, today, notes)
         sent = notify(staff_message(path.read_text(encoding="utf-8")))

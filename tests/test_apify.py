@@ -64,7 +64,7 @@ class ApifyTests(unittest.TestCase):
         folder, bundle, problems = apify.collect(self.folder, platforms=["tiktok"], client=client)
         self.assertEqual(problems, [])
         self.assertEqual([c["label"] for c in bundle["candidates"]], ["sharedtag"])
-        with patch.dict(os.environ, {"WUSHILAND_BRIGHTDATA_DIR": str(folder)}):
+        with patch.dict(os.environ, {"WUSHILAND_EVIDENCE_DIR": str(folder)}):
             packet = load_trend_evidence(date.today() + timedelta(days=1), [])
         self.assertEqual(packet["status"], "loaded")
         self.assertEqual(packet["candidates"][0]["evidence_level"], "multi_creator_sample")

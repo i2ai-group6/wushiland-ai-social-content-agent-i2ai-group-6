@@ -35,7 +35,7 @@ class Case(unittest.TestCase):
         (self.folder / "trends.json").write_text(json.dumps(data))
         self.urls = urls
         env = patch.dict(os.environ, {"ANTHROPIC_API_KEY": "TEST_ONLY",
-                                      "WUSHILAND_BRIGHTDATA_DIR": str(self.folder),
+                                      "WUSHILAND_EVIDENCE_DIR": str(self.folder),
                                       "WUSHILAND_REVIEWS": str(self.folder / "reviews.json"),
                                       "WUSHILAND_LEDGER": str(self.folder / "spend.json")})
         env.start()

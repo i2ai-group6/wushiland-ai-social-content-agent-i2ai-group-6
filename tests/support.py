@@ -18,8 +18,7 @@ def brief(format_name, **changes):
     values = {"product": "Black Milk Tea", "event": None, "format": format_name,
               "hook": "A warm tea break", "concept": "Film a handoff at the counter.",
               "why": "Fits the simulated cold week.", "script": ["One", "Two", "Three"],
-              "shots": ["Counter", "Cup", "Handoff"], "trend_candidate_id": None,
-              "creative_signal_id": None}
+              "shots": ["Counter", "Cup", "Handoff"], "trend_candidate_id": None}
     values.update(changes)
     return values
 

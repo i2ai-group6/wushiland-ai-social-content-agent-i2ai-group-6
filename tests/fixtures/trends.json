@@ -5,7 +5,7 @@
     {
       "source_url": "https://www.tiktok.com/@synthetic0/video/100000/",
       "platform": "tiktok",
-      "provider": "bright_data",
+      "provider": "apify",
       "is_fixture": false,
       "title": "SYNTHETIC TEST RECORD",
       "description": "Synthetic test metadata; not a real collected video.",
@@ -21,7 +21,7 @@
     {
       "source_url": "https://www.tiktok.com/@synthetic1/video/100001/",
       "platform": "tiktok",
-      "provider": "bright_data",
+      "provider": "apify",
       "is_fixture": false,
       "title": "SYNTHETIC TEST RECORD",
       "description": "Synthetic test metadata; not a real collected video.",
@@ -37,7 +37,7 @@
     {
       "source_url": "https://www.tiktok.com/@synthetic2/video/100002/",
       "platform": "tiktok",
-      "provider": "bright_data",
+      "provider": "apify",
       "is_fixture": false,
       "title": "SYNTHETIC TEST RECORD",
       "description": "Synthetic test metadata; not a real collected video.",
@@ -53,7 +53,7 @@
     {
       "source_url": "https://www.tiktok.com/@synthetic3/video/100003/",
       "platform": "tiktok",
-      "provider": "bright_data",
+      "provider": "apify",
       "is_fixture": false,
       "title": "SYNTHETIC TEST RECORD",
       "description": "Synthetic test metadata; not a real collected video.",
@@ -69,7 +69,7 @@
     {
       "source_url": "https://www.tiktok.com/@synthetic4/video/100004/",
       "platform": "tiktok",
-      "provider": "bright_data",
+      "provider": "apify",
       "is_fixture": false,
       "title": "SYNTHETIC TEST RECORD",
       "description": "Synthetic test metadata; not a real collected video.",
@@ -85,7 +85,7 @@
     {
       "source_url": "https://www.tiktok.com/@synthetic5/video/100005/",
       "platform": "tiktok",
-      "provider": "bright_data",
+      "provider": "apify",
       "is_fixture": false,
       "title": "SYNTHETIC TEST RECORD",
       "description": "Synthetic test metadata; not a real collected video.",
@@ -101,7 +101,7 @@
     {
       "source_url": "https://www.tiktok.com/@synthetic6/video/100006/",
       "platform": "tiktok",
-      "provider": "bright_data",
+      "provider": "apify",
       "is_fixture": false,
       "title": "SYNTHETIC TEST RECORD",
       "description": "Synthetic test metadata; not a real collected video.",
@@ -117,7 +117,7 @@
     {
       "source_url": "https://www.tiktok.com/@synthetic7/video/100007/",
       "platform": "tiktok",
-      "provider": "bright_data",
+      "provider": "apify",
       "is_fixture": false,
       "title": "SYNTHETIC TEST RECORD",
       "description": "Synthetic test metadata; not a real collected video.",
@@ -133,7 +133,7 @@
     {
       "source_url": "https://www.tiktok.com/@synthetic8/video/100008/",
       "platform": "tiktok",
-      "provider": "bright_data",
+      "provider": "apify",
       "is_fixture": false,
       "title": "SYNTHETIC TEST RECORD",
       "description": "Synthetic test metadata; not a real collected video.",
@@ -149,7 +149,7 @@
     {
       "source_url": "https://www.tiktok.com/@synthetic9/video/100009/",
       "platform": "tiktok",
-      "provider": "bright_data",
+      "provider": "apify",
       "is_fixture": false,
       "title": "SYNTHETIC TEST RECORD",
       "description": "Synthetic test metadata; not a real collected video.",
@@ -165,7 +165,7 @@
     {
       "source_url": "https://www.tiktok.com/@synthetic10/video/100010/",
       "platform": "tiktok",
-      "provider": "bright_data",
+      "provider": "apify",
       "is_fixture": false,
       "title": "SYNTHETIC TEST RECORD",
       "description": "Synthetic test metadata; not a real collected video.",
@@ -181,7 +181,7 @@
     {
       "source_url": "https://www.tiktok.com/@synthetic11/video/100011/",
       "platform": "tiktok",
-      "provider": "bright_data",
+      "provider": "apify",
       "is_fixture": false,
       "title": "SYNTHETIC TEST RECORD",
       "description": "Synthetic test metadata; not a real collected video.",

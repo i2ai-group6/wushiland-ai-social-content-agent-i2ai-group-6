@@ -7,7 +7,6 @@ import unittest
 from unittest.mock import patch
 from wushiland.agent import generate, load
 from wushiland.trend_review import load_trend_evidence, assess_trends
-from wushiland.web import render
 
 DAY=date(2026,11,13)
 
@@ -18,7 +17,7 @@ def proposal(c,decision='watch'):
 
 class IntegrationTests(unittest.TestCase):
     def setUp(self):
-        env = patch.dict(os.environ, {"WUSHILAND_BRIGHTDATA_DIR": str(Path(__file__).parent / "fixtures")})
+        env = patch.dict(os.environ, {"WUSHILAND_EVIDENCE_DIR": str(Path(__file__).parent / "fixtures")})
         env.start()
         self.addCleanup(env.stop)
 
@@ -53,7 +52,7 @@ class IntegrationTests(unittest.TestCase):
     def test_watchlist_can_have_pending_storyboard_without_adoption(self):
         p=self.packet(); r=proposal(p['candidates'][0], 'adapt')
         r['creative_draft']={'source_basis':'Caption topic only; visual joke unknown.',
-            'hook':'<script>Tea break</script>', 'script':['Set up','Show drink','React'],
+            'hook':'Tea break', 'script':['Set up','Show drink','React'],
             'shots':['Counter','Cup','Consenting staff']}
         reviews=assess_trends(p,load('products'),lambda _: [r],[])
         item=reviews[0]
@@ -61,12 +60,6 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(item['creative_draft']['review_status'],'pending')
         self.assertFalse(item['creative_draft']['video_viewed'])
         self.assertEqual(item['creative_draft']['evidence_urls'],r['evidence_urls'])
-        result=generate(DAY,as_of=DAY)
-        result['trend_reviews']=reviews
-        page=render(str(DAY),result)
-        self.assertIn('Evergreen alternatives',page)
-        self.assertIn('pending staff review',page)
-        self.assertNotIn('<script>Tea break</script>',page)
 
     def test_bad_storyboard_does_not_discard_valid_review(self):
         p=self.packet(); r=proposal(p['candidates'][0])
@@ -114,17 +107,9 @@ class IntegrationTests(unittest.TestCase):
         self.assertTrue(all(any('older' in b for b in c['blockers']) for c in packet['candidates']))
 
     def test_incomplete_export_is_explicit(self):
-        with TemporaryDirectory() as d,patch.dict(os.environ,{'WUSHILAND_BRIGHTDATA_DIR':d}):
+        with TemporaryDirectory() as d,patch.dict(os.environ,{'WUSHILAND_EVIDENCE_DIR':d}):
             Path(d,'trends.json').write_text(json.dumps({'mode':'live','generated_at':'2026-11-13T00:00:00Z','candidates':[{'content_format':None}]}))
             self.assertEqual(self.packet()['status'],'no_usable_evidence')
-
-    def test_html_escapes_model_and_source_content(self):
-        r=generate(DAY,as_of=DAY)
-        r['trend_reviews'][0]['reason']='<script>alert(1)</script>'
-        page=render(str(DAY),r)
-        self.assertNotIn('<script>alert(1)</script>',page)
-        self.assertIn('&lt;script&gt;',page)
-        self.assertIn('Original videos and metrics',page)
 
     def test_planner_cannot_cite_watchlist_as_adopted(self):
         c=self.packet()['candidates'][0]

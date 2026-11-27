@@ -33,7 +33,7 @@ class EvaluateTests(unittest.TestCase):
         now = datetime(2026, 12, 2, 12, tzinfo=timezone.utc)
         with TemporaryDirectory() as folder:
             Path(folder, "trends.json").write_text(json.dumps(make_sample_data.build(now)))
-            env = {"WUSHILAND_BRIGHTDATA_DIR": folder, "WUSHILAND_REVIEWS": str(Path(folder, "none.json"))}
+            env = {"WUSHILAND_EVIDENCE_DIR": folder, "WUSHILAND_REVIEWS": str(Path(folder, "none.json"))}
             with patch.dict(os.environ, {**env, "WUSHILAND_SAMPLE_DATA": ""}):
                 self.assertEqual(load_trend_evidence(date(2026, 12, 3), [])["candidates"], [])
             with patch.dict(os.environ, {**env, "WUSHILAND_SAMPLE_DATA": "1"}):

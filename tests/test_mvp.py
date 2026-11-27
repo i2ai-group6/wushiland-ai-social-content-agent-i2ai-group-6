@@ -1,13 +1,8 @@
-import json
 import unittest
-from pathlib import Path
-from tempfile import TemporaryDirectory
 from datetime import date, datetime
 from unittest.mock import patch
 
 from wushiland.agent import calendar, generate, load
-from wushiland.web import render
-from wushiland.brightdata import load_creative_signals
 
 
 class WeeklyBriefTests(unittest.TestCase):
@@ -18,7 +13,7 @@ class WeeklyBriefTests(unittest.TestCase):
         self.assertEqual(len({brief["format"] for brief in result["briefs"]}), 5)
         self.assertTrue(all("Spring Carnival" in brief["concept"] for brief in result["briefs"]))
         self.assertTrue(all("indoors" in brief["concept"] for brief in result["briefs"]))
-        self.assertIn("Templates", render(str(start), result=result))
+        self.assertEqual(result["mode"], "Templates")
 
     def test_winter_break_cross_year_and_holiday_conflicts(self):
         start = date(2026, 12, 25)
@@ -78,39 +73,6 @@ class WeeklyBriefTests(unittest.TestCase):
         self.assertEqual(len(result["briefs"]), 5)
         self.assertFalse(any(brief["product"] == "Black Milk Tea" for brief in result["briefs"]))
         self.assertTrue(any("Rejected" in step for step in result["trace"]))
-
-    def test_minimal_form(self):
-        page = render()
-        self.assertIn('name="start"', page)
-        self.assertNotIn("Trend reports", page)
-        self.assertNotIn('name="demo"', page)
-
-
-class SavedCreativeTests(unittest.TestCase):
-    def test_reload_uses_newest_export_and_tolerates_bad_files(self):
-        seed = Path("wushiland/data/brightdata/signals.json")
-        export = json.loads(seed.read_text())
-        with TemporaryDirectory() as directory, patch.dict(
-            "os.environ", {"WUSHILAND_BRIGHTDATA_DIR": directory}
-        ):
-            root = Path(directory)
-            (root / "signals.json").write_text(json.dumps(export))
-            newer = root / "newer"
-            newer.mkdir()
-            (newer / "signals.json").write_text("{")
-            day = date(2027, 4, 12)
-            refs = load_creative_signals(day, [])
-            self.assertTrue(refs and all(ref["historical"] for ref in refs))
-            export["generated_at"] = "2027-04-10T01:00:00Z"
-            export["signals"] = []
-            (newer / "signals.json").write_text(json.dumps(export))
-            self.assertEqual(load_creative_signals(day, []), [])
-
-    def test_template_brief_cites_saved_reference(self):
-        result = generate(date(2027, 4, 12), as_of=date(2027, 4, 12))
-        self.assertTrue(any(any("tiktok.com" in url for url in brief["sources"])
-                            for brief in result["briefs"]))
-        self.assertTrue(all("Spring Carnival" in brief["concept"] for brief in result["briefs"]))
 
 
 if __name__ == "__main__":

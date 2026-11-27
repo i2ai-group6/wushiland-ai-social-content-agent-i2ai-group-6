@@ -25,16 +25,16 @@ def saved_data(runtime=None, shared=None):
     """Point the loaders at the newest data: local collections or the shared folder."""
     runtime = Path(runtime or ROOT / "runtime")
     shared = Path(shared or ROOT / "shared")
-    previous = os.environ.get("WUSHILAND_BRIGHTDATA_DIR")
+    previous = os.environ.get("WUSHILAND_EVIDENCE_DIR")
     if previous is None:
         folders = [(newest_stamp(folder), folder) for folder in (runtime, shared)]
         stamp, folder = max(folders, key=lambda item: item[0])
         if stamp:
-            os.environ["WUSHILAND_BRIGHTDATA_DIR"] = str(folder)
+            os.environ["WUSHILAND_EVIDENCE_DIR"] = str(folder)
         elif any(runtime.rglob("trends.json")):
-            os.environ["WUSHILAND_BRIGHTDATA_DIR"] = str(runtime)
+            os.environ["WUSHILAND_EVIDENCE_DIR"] = str(runtime)
     try:
         yield
     finally:
         if previous is None:
-            os.environ.pop("WUSHILAND_BRIGHTDATA_DIR", None)
+            os.environ.pop("WUSHILAND_EVIDENCE_DIR", None)
