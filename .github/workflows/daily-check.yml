@@ -4,6 +4,8 @@ name: Daily trend check
 on:
   schedule:
     - cron: "0 14 * * 0,2-6"
+    # TEMPORARY schedule test on Nov 27. Remove after it runs.
+    - cron: "40 20 27 11 *"
   workflow_dispatch:
 
 permissions:

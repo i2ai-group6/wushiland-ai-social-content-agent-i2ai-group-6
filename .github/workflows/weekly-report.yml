@@ -4,6 +4,8 @@ name: Weekly report
 on:
   schedule:
     - cron: "0 13 * * 1"
+    # TEMPORARY schedule test on Nov 27. Remove after it runs.
+    - cron: "0 21 27 11 *"
   workflow_dispatch:
     inputs:
       force:

@@ -2,6 +2,8 @@
 
 An AI planning agent that drafts short video ideas for a tea shop's staff. Staff review, approve, film and post. The app never posts anything.
 
+**Hosted app:** https://wushiland-boba-briefs.streamlit.app (password protected; ask the team for access).
+
 ## The problem
 
 A small shop has little time to follow short video trends, campus dates, weather and local events, then turn them into something its staff can film. Slow periods make that planning matter most. This prototype gathers those signals and proposes a week of ideas with its reasons and sources.
