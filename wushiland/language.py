@@ -50,8 +50,10 @@ def note(videos):
     american = sum(video.get("country") == "US" for video in videos)
     if english == total and american * 2 >= total:
         return ""
-    return (f"Warning: check that this suits local customers. Sample videos: {total}. With English captions: "
-            f"{english}. Posted from the US: {american}. Spoken words are not translated.")
+    unknown = sum(group(video) == "unclear" for video in videos)
+    return (f"Warning: check that this suits local customers. Sample videos: {total}. Confirmed English "
+            f"captions: {english}. Language not reported: {unknown}. Confirmed from the US: {american}. "
+            "Spoken words are not translated.")
 
 
 def translation_schema():

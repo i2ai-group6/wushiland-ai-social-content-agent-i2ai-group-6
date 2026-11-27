@@ -29,7 +29,7 @@ class LanguageTests(unittest.TestCase):
     def test_warning_only_when_needed(self):
         self.assertEqual(language.note([ENGLISH, ENGLISH]), "")
         text = language.note([ENGLISH, ABROAD])
-        self.assertIn("With English captions: 1.", text)
+        self.assertIn("Confirmed English captions: 1. Language not reported: 0.", text)
         # One English video from abroad is not worth a warning on its own.
         self.assertEqual(language.note([ENGLISH, {**ENGLISH, "country": "GB"}]), "")
         self.assertIn("Spoken words are not translated", text)
