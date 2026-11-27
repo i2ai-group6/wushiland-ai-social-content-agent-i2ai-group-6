@@ -3,7 +3,7 @@
 ## Staff page on Streamlit Community Cloud
 
 1. Push the code to a private repository you control.
-2. In Streamlit Community Cloud create an app from that repository, main file `streamlit_app.py`.
+2. In Streamlit Community Cloud create an app from that repository. Choose the branch with the code (`trav/dec3-enhancements` until it is merged), main file `streamlit_app.py`.
 3. Under the app's secrets add:
 
 ```toml
@@ -25,7 +25,7 @@ Never commit `.streamlit/secrets.toml` or `.env`.
 
 Both jobs stay off unless the repository is private. The daily job collects videos, checks for new topics and saves the results to `shared/`. The Monday job plans the week from that data, saves the report to `shared/` and sends it by email or the other channels you set. The hosted page should update after each saved change.
 
-Merge to the default branch, then set:
+GitHub runs these jobs only when the workflow files are on the default branch, so merge first or change the default branch. Then set:
 
 | Kind | Name |
 |---|---|
