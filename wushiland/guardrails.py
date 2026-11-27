@@ -19,6 +19,7 @@ PUBLIC_RULES = [
     ("unlicensed audio", r"copyrighted (song|music|audio)|(use|play|add) the (song|track)\b|rip(ped)? (the )?audio"),
     ("unconfirmed shop feature", r"window seat|(by|beside|near) (a|the) window|window light|wooden table|"
                                  r"\bpatio\b|fireplace|cozy corner"),
+    ("internal business wording", r"\bslow (week|season|period|business)|\boff[- ]season"),
     ("instruction text", r"ignore (all |the )?(previous|prior|above) instructions|system prompt"),
 ]
 # Staff-facing notes may discuss risks, so only pasted instructions are blocked there.
@@ -43,11 +44,40 @@ def is_cold(weather):
     return weather["fahrenheit"] < COLD_BELOW_F
 
 
+# A video described as wordless must not have spoken lines.
+WORDLESS = r"without (any )?(words|talking|voice)|\bno (words|voice|talking|dialogue)\b|sounds? only"
+SPOKEN = r"Voice:\s*[\"\u201c]"
+BEAT = r"^\s*(\d+)\s*[-\u2013]\s*(\d+)\s*s\b"
+LENGTH = r"Length:\s*(\d+)\s*s"
+
+
+def check_filming(item):
+    """Contradictions that would confuse the person filming."""
+    problems = []
+    script = [str(line) for line in item.get("script") or []]
+    shots = [str(line) for line in item.get("shots") or []]
+    summary = f"{item.get('hook', '')} {item.get('concept', '')}"
+    if re.search(WORDLESS, summary, re.IGNORECASE) and any(re.search(SPOKEN, line) for line in script):
+        problems.append("the idea says no words, but the script has spoken lines")
+    beats = [re.search(BEAT, line) for line in script]
+    if not beats or not all(beats):
+        return problems
+    times = [(int(beat[1]), int(beat[2])) for beat in beats]
+    if any(end <= start for start, end in times) or any(a[1] != b[0] for a, b in zip(times, times[1:])):
+        problems.append("script timings overlap or leave gaps")
+    lengths = [re.search(LENGTH, line, re.IGNORECASE) for line in shots]
+    if len(lengths) == len(times) and all(lengths):
+        if any(int(length[1]) != end - start for length, (start, end) in zip(lengths, times)):
+            problems.append("shot lengths do not match the script timings")
+    return problems
+
+
 def check_copy(item, cold=False):
     """Problems in public-facing copy."""
     text = " ".join(flatten(item.get(field)) for field in PUBLIC_FIELDS)
     rules = PUBLIC_RULES + ICE_RULES if cold else PUBLIC_RULES
-    return [f"Review required for wording: {name}" for name in matches(text, rules)]
+    problems = [f"Review required for wording: {name}" for name in matches(text, rules)]
+    return problems + [f"Fix the filming plan: {name}" for name in check_filming(item)]
 
 
 def check_notes(lines):

@@ -165,7 +165,7 @@ Known limits:
 - A database so approvals and video reviews survive restarts
 - Official platform access where available
 - Staff and business ratings over several weeks
-- Email planning and posting cadence, if wanted
+- Planning for email and other marketing channels, if wanted
 - Live prompt injection testing
 
 ## Team
@@ -175,8 +175,8 @@ Known limits:
 | Jocelyn Wang | [JocelynWang0414](https://github.com/JocelynWang0414) | _to be added_ |
 | Griffin Lin | [GriffinXL](https://github.com/GriffinXL) | _to be added_ |
 | Chavakorn Arunkunarax | [Chavakorn8448](https://github.com/Chavakorn8448) | _to be added_ |
-| _name to be added_ | [Zipu-Wang](https://github.com/Zipu-Wang) | _to be added_ |
-| _name to be added_ | [heatheer-hub](https://github.com/heatheer-hub) | _to be added_ |
+| Zipu Wang | [Zipu-Wang](https://github.com/Zipu-Wang) | _to be added_ |
+| Heather Nguyen | [heatheer-hub](https://github.com/heatheer-hub) | _to be added_ |
 
 Carnegie Mellon University, 95-891 Introduction to AI, Fall 2026. Intellectual property terms are to be confirmed with the course instructor. Project board: [GitHub project](https://github.com/users/JocelynWang0414/projects/1/views/1).
 

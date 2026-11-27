@@ -6,7 +6,12 @@
   {"name": "Pitt fall final exams", "start": "2026-12-07", "end": "2026-12-11", "kind": "tie_in", "source": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf"},
   {"name": "CMU fall final exams", "start": "2026-12-07", "end": "2026-12-14", "kind": "tie_in", "source": "https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf"},
   {"name": "Pitt winter recess", "start": "2026-12-13", "end": "2027-01-10", "kind": "break", "source": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf"},
+  {"name": "CMU winter break", "start": "2026-12-15", "end": "2027-01-18", "kind": "break", "source": "https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf"},
   {"name": "Steelers home game (Dec 20)", "start": "2026-12-20", "end": "2026-12-20", "kind": "avoid", "source": "https://www.steelers.com/schedule/"},
   {"name": "Pitt spring term begins", "start": "2027-01-11", "end": "2027-01-11", "kind": "tie_in", "source": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf"},
-  {"name": "Pitt spring final exams", "start": "2027-04-26", "end": "2027-04-30", "kind": "tie_in", "source": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf"}
+  {"name": "CMU spring term begins", "start": "2027-01-19", "end": "2027-01-19", "kind": "tie_in", "source": "https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf"},
+  {"name": "Pitt spring recess", "start": "2027-03-07", "end": "2027-03-14", "kind": "break", "source": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf"},
+  {"name": "CMU spring break", "start": "2027-03-08", "end": "2027-03-12", "kind": "break", "source": "https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf"},
+  {"name": "Pitt spring final exams", "start": "2027-04-26", "end": "2027-04-30", "kind": "tie_in", "source": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf"},
+  {"name": "CMU spring final exams", "start": "2027-05-03", "end": "2027-05-11", "kind": "tie_in", "source": "https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf"}
 ]

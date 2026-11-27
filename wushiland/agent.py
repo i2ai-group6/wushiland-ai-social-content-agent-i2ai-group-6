@@ -84,7 +84,7 @@ def blocked_dates(events):
     return blocked
 
 
-def posting_window(start, end, events, event, as_of, attempt):
+def posting_window(start, end, events, event, as_of, attempt, taken=()):
     earliest = max(start, as_of)
     if event and date.fromisoformat(event["end"]) < earliest:
         return None
@@ -102,7 +102,13 @@ def posting_window(start, end, events, event, as_of, attempt):
     if not candidates:
         return None
     index = min(attempt, len(candidates) - 1)
-    return datetime.combine(candidates[index], datetime.strptime("15:00" if attempt % 2 == 0 else "12:00", "%H:%M").time(), ET)
+    # Prefer a day that no other brief uses, starting from the usual choice.
+    day = next((day for day in candidates[index:] + candidates[:index] if day not in taken), candidates[index])
+    return datetime.combine(day, datetime.strptime("15:00" if attempt % 2 == 0 else "12:00", "%H:%M").time(), ET)
+
+
+def taken_days(briefs):
+    return {datetime.fromisoformat(brief["posting_time"]).date() for brief in briefs}
 
 
 def seasonal_catalog(catalog, weather):
@@ -192,11 +198,11 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
         if any(brief["format"] == format_name for brief in briefs):
             continue
         event = event_options[attempt % len(event_options)] if event_options else None
-        window = posting_window(start, end, events, event, as_of, attempt)
+        window = posting_window(start, end, events, event, as_of, attempt, taken_days(briefs))
         if window is None and event:
             trace.append(f"Switched {format_name} to evergreen timing because its event window was unavailable.")
             event = None
-            window = posting_window(start, end, events, None, as_of, attempt)
+            window = posting_window(start, end, events, None, as_of, attempt, taken_days(briefs))
         if window is None:
             trace.append(f"Skipped {format_name}: no eligible posting date.")
             continue
@@ -319,7 +325,7 @@ def validate_candidate(candidate, evidence, start, end, as_of, attempt, approved
         values = candidate.get(field)
         if not isinstance(values, list) or len(values) != 3 or not all(map(valid_text, values)):
             return None, "Provide exactly three text beats for both script and shots."
-    window = posting_window(start, end, events, event, as_of, attempt + len(approved))
+    window = posting_window(start, end, events, event, as_of, attempt + len(approved), taken_days(approved))
     if window is None:
         return None, "The event has no eligible posting window. Try another event or use null."
     brief = draft_brief(product, format_name, event, weather, window)

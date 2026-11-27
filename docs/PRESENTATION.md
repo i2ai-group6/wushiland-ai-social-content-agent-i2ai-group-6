@@ -15,7 +15,7 @@
 11. What's next
 12. Team and collaboration
 
-Do not show client business data, and name the client only with permission.
+Do not show client business data such as costs or sales. The business allows its name, "Wushiland Boba". Ask before showing anything doubtful.
 
 ## Demo script, about four minutes
 
