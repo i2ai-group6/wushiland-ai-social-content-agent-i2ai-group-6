@@ -20,11 +20,11 @@ It does not measure sales or foot traffic, and we make no claim that it increase
 | Optional National Weather Service forecast, otherwise labelled simulated weather | `wushiland/weather.py` |
 | TikTok and Instagram collection through Apify, with spending limits | `wushiland/ingest/apify.py` |
 | Staff confirmation of video formats before a trend can be adopted | `wushiland/reviews.py` |
-| Content guardrails with a with and without comparison | `wushiland/guardrails.py`, `scripts/compare_guardrails.py` |
+| Content and filming guardrails, such as matching shot lengths and no promises of speed in hooks, compared with guardrails on and off | `wushiland/guardrails.py`, `scripts/compare_guardrails.py` |
 | Second model call that scores brand fit from 1 to 5, with one revision for weak drafts | `wushiland/critic.py` |
 | Memory of the last three weeks so the agent avoids repeating ideas | `wushiland/chat.py`, `wushiland/agent_loop.py` |
 | Scheduled data saved for the hosted page (private repository only) | `wushiland/publish.py` |
-| Monday report and daily trend alerts, with email, Telegram, Slack or Discord delivery | `wushiland/weekly.py`, `wushiland/email_report.py`, `wushiland/daily.py` |
+| Monday report sent as a short formatted email, and daily trend alerts, with Telegram, Slack or Discord as other options | `wushiland/weekly.py`, `wushiland/email_report.py`, `wushiland/daily.py` |
 | Password protected staff page with approval and chat | `streamlit_app.py`, `wushiland/chat.py` |
 | Evaluation script and rating sheet | `scripts/evaluate.py` |
 
@@ -48,6 +48,17 @@ flowchart TD
 ```
 
 The model decides what to look up and what to propose. Code decides what is allowed: it filters evidence, picks posting times, validates every draft, limits cost and blocks unsupported trend claims. If the model fails, the output uses templates and says so.
+
+### Automatic runs
+
+GitHub Actions runs these in the private repository. The times are Pittsburgh winter time, and GitHub may start a run late.
+
+| When | What happens |
+|---|---|
+| Monday, 8:00 AM | Collect videos, plan the week, check for new topics, email the report |
+| Tuesday to Sunday, 9:00 AM | Collect videos and check for new topics. Email only when there is an alert |
+
+Results are saved to `shared/` on `main`, and the hosted page updates from there. Alerts start after one week of history.
 
 ### Agent tools
 
@@ -87,6 +98,7 @@ WUSHILAND_EMAIL_TO=
 WUSHILAND_WEBHOOK_URL=
 TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
+WUSHILAND_LIVE_WEATHER=1
 ```
 
 Then:
@@ -157,7 +169,9 @@ Known limits:
 - The agent is asked to avoid recent ideas, but nothing in code prevents repetition.
 - Brand scores come from a model using a draft rubric, so they are not a human judgement. Template briefs are not scored.
 - A few search terms give a small trend sample. TikTok searches run from the US and English videos are shown first, with a warning and translated captions otherwise. Language is judged from captions, spoken words are not translated, and Instagram language, country and availability are unknown.
+- A count in a hook, such as "three steps", is judged by the model and staff, not by a code rule.
 - Alerts need a week of history and fresh collection.
+- The scheduled jobs have been checked with manual runs. A scheduled start can be late or skipped.
 - Hosted storage may be reset, which loses reports, reviews and approvals.
 
 ## What's next
