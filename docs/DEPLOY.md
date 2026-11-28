@@ -23,7 +23,7 @@ Never commit `.streamlit/secrets.toml` or `.env`.
 
 ## Automatic data on GitHub Actions
 
-Both jobs stay off unless the repository is private. The daily job (Tuesday to Sunday, 14:00 UTC) collects videos, checks for new topics and saves the results to `shared/`. The Monday job (13:00 UTC) collects, plans the week, checks for new topics, saves to `shared/` and sends results by email or the other channels you set. Scheduled Monday runs replace any earlier report for that week. A manual run does so only with the force box ticked. The hosted page should update after each saved change.
+Both jobs stay off unless the repository is private. The daily job (Tuesday to Sunday, 14:00 UTC) collects videos, checks for new topics and saves the results to `shared/`. The Monday job (13:00 UTC) collects, plans the week, checks for new topics, saves to `shared/` and sends results by email or the other channels you set. The email holds the schedule, scripts, shots and topic links; reasons, scores and sources stay in the app and the saved report. Scheduled Monday runs replace any earlier report for that week. A manual run does so only with the force box ticked. The hosted page should update after each saved change.
 
 GitHub runs these jobs only when the workflow files are on the default branch, so merge first or change the default branch. Then set:
 

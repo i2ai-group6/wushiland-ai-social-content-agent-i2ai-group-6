@@ -9,6 +9,7 @@ import os
 import sys
 from datetime import datetime
 from pathlib import Path
+from textwrap import shorten
 
 from . import guardrails, llm
 from .agent import ET, load
@@ -79,8 +80,8 @@ def check(runtime, today, reviewer=judge):
                 continue
             if guardrails.check_copy({"concept": topic.get("idea")}) or len(alerts) >= MAX_ALERTS:
                 continue
-            alerts.append({"date": str(today), "label": candidate["label"], "reason": str(topic.get("reason"))[:300],
-                           "idea": str(topic.get("idea"))[:300], "creators": candidate["distinct_creators"],
+            alerts.append({"date": str(today), "label": candidate["label"], "reason": shorten(str(topic.get("reason")), width=300, placeholder=" ..."),
+                           "idea": shorten(str(topic.get("idea")), width=300, placeholder=" ..."), "creators": candidate["distinct_creators"],
                            "plays": candidate["total_sample_plays"], "links": candidate["evidence_urls"][:3],
                            "language_note": candidate.get("language_note", ""),
                            "translations": translations(candidate["evidence"][:3])})

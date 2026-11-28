@@ -22,6 +22,7 @@ from .agent import ET, generate
 from .agent_loop import AgentPlanner
 from .chat import recent_ideas
 from .critic import score_briefs
+from .email_report import weekly_email
 from .ingest.apify import ApifyError, collect
 from .language import label, translate
 from .llm import review_trends
@@ -121,15 +122,10 @@ def split_message(text, size=1900):
     return parts
 
 
-def staff_message(report):
-    """The report without the technical trace. A temporary runner loses its files,
-    so the message itself must carry the briefs."""
-    return report.split("## How this was produced")[0].rstrip() + "\n"
-
-
-def notify(text):
-    """Send text by email, Telegram, Slack or Discord, whichever is set. Return True if sent."""
-    sent = send_email(text)
+def notify(text, html=None):
+    """Send text by email, Telegram, Slack or Discord, whichever is set. Return True if sent.
+    Only email can show the HTML version."""
+    sent = send_email(text, html)
     sent = send_telegram(text) or sent
     url = os.getenv("WUSHILAND_WEBHOOK_URL", "").strip()
     if not url:
@@ -142,8 +138,8 @@ def notify(text):
     return True
 
 
-def send_email(text):
-    """Send one plain text email through an SMTP account kept for this app."""
+def send_email(text, html=None):
+    """Send one email through an SMTP account kept for this app."""
     sender = os.getenv("WUSHILAND_EMAIL_FROM", "").strip()
     password = os.getenv("WUSHILAND_EMAIL_PASSWORD", "").replace(" ", "")
     to = [item.strip() for item in os.getenv("WUSHILAND_EMAIL_TO", "").split(",") if item.strip()]
@@ -157,6 +153,8 @@ def send_email(text):
     # The first line of the report or alert becomes the subject.
     message["Subject"] = (text.strip().splitlines() or ["Video briefs"])[0].lstrip("# ")[:150]
     message.set_content(text)
+    if html:
+        message.add_alternative(html, subtype="html")
     host = os.getenv("WUSHILAND_SMTP_HOST", "").strip() or "smtp.gmail.com"
     try:
         with smtplib.SMTP_SSL(host, 465, timeout=30, context=ssl.create_default_context()) as server:
@@ -257,7 +255,8 @@ def main(argv=None):
         # Use the newest saved collection, if there is one.
         with saved_data(runtime):
             result, path = run(start, reports, today, notes)
-        sent = notify(staff_message(path.read_text(encoding="utf-8")))
+        # A temporary runner loses its files, so the message itself carries the briefs.
+        sent = notify(*weekly_email(result, budget.spent_this_month(), budget.monthly_cap(), notes))
     except (ValueError, OSError) as error:
         print(f"Weekly run failed: {error}", file=sys.stderr)
         try:

@@ -47,7 +47,7 @@ class StaffPageTests(unittest.TestCase):
                 page.button[0].click().run()
         self.assertEqual([error.value for error in page.exception], [])
         shown = " ".join(item.value for item in page.text)
-        self.assertIn("Not English (es). Posted from: MX.", shown)
+        self.assertIn("Not English (es). Posted from: Mexico.", shown)
         self.assertIn("Caption translated by AI: Just a test", shown)
 
 

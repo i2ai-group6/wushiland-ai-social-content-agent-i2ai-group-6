@@ -1,6 +1,7 @@
 """A second model call that scores drafts for brand fit against the skill folder rubric."""
 import json
 from pathlib import Path
+from textwrap import shorten
 
 from . import llm
 from .skill import SKILL
@@ -37,5 +38,7 @@ def score_briefs(briefs):
     items = reply.get("scores")
     for item in items if isinstance(items, list) else []:
         if isinstance(item, dict) and isinstance(item.get("score"), int) and 1 <= item["score"] <= 5:
-            scores[item.get("format")] = (item["score"], str(item.get("reason"))[:300])
+            # A long reason is cut at a whole word.
+            reason = shorten(str(item.get("reason")), width=400, placeholder=" ...")
+            scores[item.get("format")] = (item["score"], reason)
     return scores

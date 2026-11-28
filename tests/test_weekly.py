@@ -34,7 +34,6 @@ class WeeklyTests(unittest.TestCase):
         self.assertEqual(result["mode"], "Templates")
         self.assertIn("TEMPLATE FALLBACK", text)
         self.assertIn("SIMULATED", text)
-        self.assertNotIn("How this was produced", weekly.staff_message(text))
         self.assertFalse(weekly.already_done(path))
 
     def test_main_does_not_print_report_contents(self):
