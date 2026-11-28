@@ -49,6 +49,13 @@ WORDLESS = r"without (any )?(words|talking|voice)|\bno (words|voice|talking|dial
 SPOKEN = r"Voice:\s*[\"\u201c]"
 BEAT = r"^\s*(\d+)\s*[-\u2013]\s*(\d+)\s*s\b"
 LENGTH = r"Length:\s*(\d+)\s*s"
+# Words viewers read or hear must not promise how fast something happens.
+QUOTED = r"(?:On screen|Voice):\s*[\"\u201c]([^\"\u201d]*)[\"\u201d]"
+AMOUNT = (r"(?:\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|"
+          r"forty[- ]five|sixty|a few|a couple of)")
+UNIT = r"(?:seconds?|secs?|minutes?|mins?)\b"
+TIME_PROMISE = (rf"\b(?:in|under|within)\s+(?:(?:just|only|under|less than)\s+)*{AMOUNT}[\s-]*{UNIT}|"
+                rf"\b{AMOUNT}[\s-]*(?:second|sec|minute|min)[\s-]+(?:guide|order|lesson|tour)\b")
 
 
 def check_filming(item):
@@ -56,6 +63,9 @@ def check_filming(item):
     problems = []
     script = [str(line) for line in item.get("script") or []]
     shots = [str(line) for line in item.get("shots") or []]
+    spoken = [str(item.get("hook", ""))] + [words for line in script for words in re.findall(QUOTED, line)]
+    if any(re.search(TIME_PROMISE, words, re.IGNORECASE) for words in spoken):
+        problems.append("remove the promise of a number of seconds or minutes from the hook and spoken or on screen words")
     summary = f"{item.get('hook', '')} {item.get('concept', '')}"
     if re.search(WORDLESS, summary, re.IGNORECASE) and any(re.search(SPOKEN, line) for line in script):
         problems.append("the idea says no words, but the script has spoken lines")

@@ -13,4 +13,6 @@
 - Script timings run on without gaps, and each shot length equals its beat.
 - A video described as having no words has `Voice: none` in every beat.
 - The video delivers what the hook promises.
+- The hook, on screen words and voice never promise how fast something happens, such as "in 3 seconds"
+  or "30 second guide". A number such as "three steps" matches what the beats show.
 - why: one staff-facing sentence that names the facts used

@@ -29,6 +29,21 @@ class FilmingTests(unittest.TestCase):
         shots = SHOTS[:2] + ["Camera: still. Show: the cup. Length: 9 seconds."]
         self.assertIn("do not match", guardrails.check_copy(brief(shots=shots))[0])
 
+    def test_time_promises_are_blocked(self):
+        for hook in ("Pick your sweetness in 3 seconds", "Order in under a minute",
+                     "Your 30-second guide to toppings", "Ready within five mins"):
+            self.assertIn("seconds or minutes", " ".join(guardrails.check_copy(brief(hook=hook))), hook)
+        spoken = ['0-4s. On screen: "A" Voice: "Done in just 10 seconds." Action: set the cup down.'] + SCRIPT[1:]
+        self.assertTrue(guardrails.check_copy(brief(concept="A close-up.", script=spoken)))
+
+    def test_counts_and_camera_timing_pass(self):
+        for hook in ("Three steps to order", "The last three seconds before your tea leaves the counter",
+                     "Take a minute for tea"):
+            self.assertEqual(guardrails.check_copy(brief(hook=hook)), [], hook)
+        held = SCRIPT[:2] + ['12-16s. On screen: "C" Voice: none. Action: hold still for 3 seconds, '
+                             'then lift in 2 seconds.']
+        self.assertEqual(guardrails.check_copy(brief(script=held)), [])
+
     def test_internal_wording_is_blocked(self):
         self.assertTrue(guardrails.check_copy({"hook": "Slow week? Come by."}))
         self.assertTrue(guardrails.check_copy({"hook": "Off-season treat"}))
