@@ -3,13 +3,14 @@
   "seen": [
     "288e58ec63050102",
     "73e3a74f3a857ba0",
+    "bd6347fc67e5f23d",
     "c209ac3c93460c2e"
   ],
   "alerts": [],
   "last_run": {
     "date": "2026-11-27",
     "status": "loaded",
-    "qualifying": 1,
+    "qualifying": 2,
     "new": 1,
     "warming_up": true
   }
