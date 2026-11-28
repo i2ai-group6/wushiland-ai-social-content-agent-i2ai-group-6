@@ -4,8 +4,6 @@ name: Daily trend check
 on:
   schedule:
     - cron: "0 14 * * 0,2-6"
-    # TEMPORARY schedule test on Nov 27. Remove after it runs.
-    - cron: "40 20 27 11 *"
   workflow_dispatch:
 
 permissions:
@@ -25,6 +23,9 @@ jobs:
       WUSHILAND_LIVE_WEATHER: "1"
     steps:
       - uses: actions/checkout@v4
+        # A job that waited its turn must start from what the earlier job saved.
+        with:
+          ref: ${{ github.event.repository.default_branch }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
