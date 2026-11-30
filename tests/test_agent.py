@@ -88,6 +88,10 @@ class AgentLoopTests(OfflineCase):
         for tool in tools.DECLARATIONS:
             self.assertTrue(tool["strict"])
             self.assertGreater(len(tool["description"]), 60)
+            # The description the model reads is the function's own docstring.
+            self.assertEqual(tool["description"], " ".join(getattr(tools, tool["name"]).__doc__.split()))
+            for name, value in tool["input_schema"]["properties"].items():
+                self.assertIn("description", value, f"{tool['name']}.{name}")
             self.assertFalse(tool["input_schema"]["additionalProperties"])
 
 

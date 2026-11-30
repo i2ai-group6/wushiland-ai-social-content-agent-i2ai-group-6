@@ -51,7 +51,7 @@ WUSHILAND_EMAIL_PASSWORD=the app password
 WUSHILAND_EMAIL_TO=recipient addresses, separated by commas
 ```
 
-Test with your own address as the only recipient first. `WUSHILAND_SMTP_HOST` changes the server (default `smtp.gmail.com`, SSL on port 465). Delivery has been tested with scripted replies only.
+Test with your own address as the only recipient first. `WUSHILAND_SMTP_HOST` changes the server (default `smtp.gmail.com`, SSL on port 465). Delivery from the scheduled job was confirmed on November 27, 2026.
 
 ## Telegram delivery
 

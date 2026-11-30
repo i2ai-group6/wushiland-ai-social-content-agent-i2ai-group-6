@@ -10,22 +10,67 @@ A small shop has little time to follow short video trends, campus dates, weather
 
 It does not measure sales or foot traffic, and we make no claim that it increases them.
 
+## Project scope
+
+For one week at a time, draft up to five ranked short video briefs for the staff of one Pittsburgh tea shop, using campus and game dates, holidays, weather, the shop's menu and a small sample of public TikTok and Instagram captions. Staff review, edit, approve, film and post.
+
+| In scope | Out of scope |
+|---|---|
+| Briefs with hook, concept, script, shots, posting time, reasons and sources | Finished video files |
+| A staff page for planning, approval and questions about the plan | Automatic posting or sending to headquarters |
+| Scheduled collection, a Monday email report and topic alerts | Point of sale integration, sales or return measurement |
+
+Changes since our first plan:
+
+| First plan | Now | Why |
+|---|---|---|
+| Weekly trend reports from public websites, no direct TikTok or Instagram collection | Scheduled public video collection through Apify, a third party service | Weekly reports can miss short lived trends |
+| Free tier models | Paid Claude models with a monthly cap | Part of the paid tier we proposed at the progress meeting |
+| Chat interface to request ideas | A short form plans the week; chat answers questions about the plan | Planning is one fixed request, and chat only reads |
+| Comparable brand content as a signal | Not built | Out of time |
+
+## Business value, opportunities and challenges
+
+```mermaid
+flowchart LR
+    A[Little staff time to follow trends, dates and weather] --> B[Agent gathers them and drafts a week of ideas]
+    B --> C[Staff spend their time choosing and filming]
+    C --> D[More regular, on brand posting, including slow periods]
+```
+
+The last step is the goal, not a measured result.
+
+- **Opportunities.** Low model cost (about $0.20 per weekly plan in live tests), timing tied to local dates, a consistent filming format, and a skill folder the shop can edit.
+- **Challenges.** Social data is limited and depends on a third party and platform terms. The brand voice is still a draft. Staff must check claims and film the videos. Someone at the business must own the accounts, keys and billing. Hosted storage can be reset.
+
+## Requirements and where to find them
+
+| Course requirement | Where |
+|---|---|
+| Agentic workflow | [How it works](#how-it-works), `wushiland/agent_loop.py` |
+| Pretrained model | [Models](#models) |
+| Five or more custom agent tools with docstrings | [Agent tools](#agent-tools), `wushiland/tools.py` |
+| Skill folder | `skills/wushiland-brief/` |
+| Performance evaluation | [Evaluation](#evaluation), [docs/EVALUATION.md](docs/EVALUATION.md) |
+| Data protection and simulated data | [Data and simulation](#data-and-simulation) |
+| Safety guardrails, with and without | [Guardrails](#guardrails) |
+
 ## What it does
 
 | Feature | Where |
 |---|---|
 | Weekly plan of up to five briefs: hook, concept, script, shots, posting time, reasons, sources | `wushiland/agent.py` |
 | Agent that chooses its own tools and revises rejected drafts | `wushiland/agent_loop.py`, `wushiland/tools.py` |
-| Calendar with university dates, game days and holidays | `wushiland/data/` |
-| Optional National Weather Service forecast, otherwise labelled simulated weather | `wushiland/weather.py` |
-| TikTok and Instagram collection through Apify, with spending limits | `wushiland/ingest/apify.py` |
+| Calendar with university dates [3, 4], game days [5] and holidays | `wushiland/data/` |
+| Optional National Weather Service forecast [6], otherwise labelled simulated weather | `wushiland/weather.py` |
+| TikTok and Instagram collection through Apify [8], with spending limits | `wushiland/ingest/apify.py` |
 | Staff confirmation of video formats before a trend can be adopted | `wushiland/reviews.py` |
 | Content and filming guardrails, such as matching shot lengths and no promises of speed in hooks, compared with guardrails on and off | `wushiland/guardrails.py`, `scripts/compare_guardrails.py` |
 | Second model call that scores brand fit from 1 to 5, with one revision for weak drafts | `wushiland/critic.py` |
 | Memory of the last three weeks so the agent avoids repeating ideas | `wushiland/chat.py`, `wushiland/agent_loop.py` |
 | Scheduled data saved for the hosted page (private repository only) | `wushiland/publish.py` |
 | Monday report sent as a short formatted email, and daily trend alerts, with Telegram, Slack or Discord as other options | `wushiland/weekly.py`, `wushiland/email_report.py`, `wushiland/daily.py` |
-| Password protected staff page with approval and chat | `streamlit_app.py`, `wushiland/chat.py` |
+| Password protected staff page, built with Streamlit [9], with approval and chat | `streamlit_app.py`, `wushiland/chat.py` |
 | Evaluation script and rating sheet | `scripts/evaluate.py` |
 
 ## How it works
@@ -49,14 +94,25 @@ flowchart TD
 
 The model decides what to look up and what to propose. Code decides what is allowed: it filters evidence, picks posting times, validates every draft, limits cost and blocks unsupported trend claims. If the model fails, the output uses templates and says so.
 
+This is one planning agent inside a fixed workflow with a person approving the result. It is not a multi agent or self learning system.
+
+### Models
+
+Pretrained Claude models, called through the Claude API [7]. We trained no model.
+
+| Model | Used for |
+|---|---|
+| Claude Sonnet 5.5 | Planning agent, trend review, brand score, staff chat |
+| Claude Haiku 5.5 | Daily topic check and caption translation |
+
 ### Automatic runs
 
-GitHub Actions runs these in the private repository. The times are Pittsburgh winter time, and GitHub may start a run late.
+GitHub Actions can run these in the private repository. The times are Pittsburgh winter time, and GitHub may start a run late.
 
 | When | What happens |
 |---|---|
 | Monday, 8:00 AM | Collect videos, plan the week, check for new topics, email the report |
-| Tuesday to Sunday, 9:00 AM | Collect videos and check for new topics. Email only when there is an alert |
+| Tuesday to Sunday, 9:00 AM | Collect videos and check for new topics. Email only when there is an alert. **Paused since November 27, 2026** to save collection credit |
 
 Results are saved to `shared/` on `main`, and the hosted page updates from there. Alerts start after one week of history.
 
@@ -73,7 +129,14 @@ Results are saved to `shared/` on `main`, and the hosted page updates from there
 | `check_brand_and_safety` | Content rule check on a draft |
 | `submit_briefs` | Hand drafts to validation |
 
-Each tool has a description written for the model in `wushiland/tools.py`. The agent also reads `skills/wushiland-brief/` at run time.
+Each tool is a function in `wushiland/tools.py`. Its docstring is sent to the model as the tool description, and every input has its own description. Inputs follow a strict schema, and the only way to finish is `submit_briefs`, which code then validates. The agent also reads `skills/wushiland-brief/` at run time.
+
+### Code demo
+
+```sh
+python scripts/demo_agent.py            # live: prints each tool call and why (paid, about $0.20)
+python scripts/demo_agent.py --replay   # saved run, free and offline
+```
 
 ## Quick start
 
@@ -130,14 +193,37 @@ In live tests on Claude Sonnet 5.5 with collected videos, one weekly plan cost a
 
 ## Evaluation
 
-See [docs/EVALUATION.md](docs/EVALUATION.md) for method, results and what has not been measured.
+Summary of [docs/EVALUATION.md](docs/EVALUATION.md), which has the method and what has not been measured.
+
+| Check | Result |
+|---|---|
+| 20 briefs over four weeks, full menu (November 27) | 18 agent drafts and 2 templates, none on a blocked day, none without a source or reason |
+| Team ratings of an earlier 20 briefs (2 of 5 members) | Would film 3.03, on brand 3.33, out of 5 |
+| Ratings from the business | Not yet collected |
+
+The ratings are from the builders and cover an older version of the tool.
+
+## Guardrails
+
+Layers: content and filming rules in code, validation of every draft against the menu and calendar, a second model call that scores brand fit, spending and step limits, written safety rules in the skill folder, and staff approval.
+
+| Ten hand written bad drafts, no model | Guardrails on | Guardrails off |
+|---|---|---|
+| Bad drafts shown | 0 of 10 | 10 of 10 |
+
+```sh
+python scripts/compare_guardrails.py                  # free, the table above
+python scripts/compare_live_guardrails.py --confirm   # real model, on and off (paid)
+```
+
+The table shows what the checker catches among cases we wrote. It does not show how often the model would write them.
 
 ## Responsible AI
 
 - **Human control.** Nothing is posted or sent to headquarters automatically. Edited briefs are checked again before approval.
 - **No invented evidence.** Cited videos and topic IDs are checked against saved records. A topic cannot be adopted until staff watch its videos.
 - **Honest labels.** Template, fallback, simulated data and simulated weather are labelled.
-- **Untrusted text.** Captions are treated as information. The model's tools are read only apart from submitting drafts, so injected text cannot post, spend on collection or change files. Research shows agents remain vulnerable to prompt injection (Debenedetti et al., 2024), and we have not measured our resistance with live attacks.
+- **Untrusted text.** Captions are treated as information. The model's tools are read only apart from submitting drafts, so injected text cannot post, spend on collection or change files. Research shows agents remain vulnerable to prompt injection [1], and we have not measured our resistance with live attacks.
 - **Limits of rules.** Guardrails are keyword rules. They miss paraphrases, other languages and many named songs or brands.
 - **The model has not watched videos.** It reads captions, dates and counts.
 - **Bias and coverage.** A few English search terms give a narrow sample. Searching from the US does not make results local. It may favour large creators and miss the shop's local and multilingual audience.
@@ -155,7 +241,9 @@ No business sales data is used or stored here. `scripts/make_sample_data.py` wri
 
 ## How we used agentic tools to build this
 
-An AI coding assistant (Claude Code) audited the first version against the written scope, then built features in small commits with offline tests, and ran live checks only within approved spending limits. People decide scope, review the changes and approve briefs.
+An AI coding assistant, Claude Code [10], audited the first version against the written scope, then wrote code, tests and documentation in small commits with offline tests, and ran live checks only within approved spending limits. People decide scope, review the changes and approve briefs.
+
+The app uses the Python standard library and Streamlit. No code was copied from other projects.
 
 ## Scope and limits
 
@@ -174,10 +262,26 @@ Known limits:
 - The scheduled jobs have been checked with manual runs. A scheduled start can be late or skipped.
 - Hosted storage may be reset, which loses reports, reviews and approvals.
 
+## Research
+
+**Main paper:** Debenedetti et al., *AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents*, NeurIPS 2024 Datasets and Benchmarks [1]. It tests agents that use tools on untrusted data, with 97 tasks and 629 security test cases, and finds that attacks can still break security properties.
+
+How it relates to our design:
+
+| Concern | Our choice |
+|---|---|
+| Text returned by tools can carry instructions | Captions are labelled as untrusted information, in tool descriptions and instructions |
+| An injected agent can take harmful actions | Tools only read, apart from submitting drafts. Nothing posts, spends on collection or changes files |
+| Prompt rules alone can fail | Code validates every draft, and staff approve it |
+
+We did not run AgentDojo against our agent, so we make no claim about its resistance.
+
+**Also used:** Yao et al., *τ-bench*, ICLR 2025 [2], found that tool using agents are often inconsistent from run to run. That is why code checks the results, limits stop long runs and templates take over, clearly labelled, when the agent fails.
+
 ## What's next
 
 - Confirmed brand guide and local event sources
-- Web search for local events
+- Web search, newsletters and comparable brand content as signals
 - A database so approvals and video reviews survive restarts
 - Official platform access where available
 - Staff and business ratings over several weeks
@@ -198,8 +302,8 @@ Carnegie Mellon University, 95-891 Introduction to AI, Fall 2026. Intellectual p
 
 ## References
 
-1. E. Debenedetti, J. Zhang, M. Balunović, L. Beurer-Kellner, M. Fischer, F. Tramèr. AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. 2024. https://arxiv.org/abs/2406.13352
-2. S. Yao, N. Shinn, P. Razavi, K. Narasimhan. τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. 2024. https://arxiv.org/abs/2406.12045
+1. E. Debenedetti, J. Zhang, M. Balunović, L. Beurer-Kellner, M. Fischer, F. Tramèr. AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. NeurIPS 2024 Datasets and Benchmarks Track. https://arxiv.org/abs/2406.13352
+2. S. Yao, N. Shinn, P. Razavi, K. Narasimhan. τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. ICLR 2025. https://arxiv.org/abs/2406.12045
 3. Carnegie Mellon University academic calendar 2026-2027. https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf
 4. University of Pittsburgh academic calendar 2026-2027. https://www.registrar.pitt.edu/calendars
 5. Pittsburgh Steelers schedule. https://www.steelers.com/schedule/
@@ -207,6 +311,7 @@ Carnegie Mellon University, 95-891 Introduction to AI, Fall 2026. Intellectual p
 7. Claude API documentation. https://platform.claude.com/docs
 8. Apify API documentation. https://docs.apify.com/api/v2
 9. Streamlit documentation. https://docs.streamlit.io
+10. Anthropic. Claude Code (AI coding assistant), 2026. https://claude.com/claude-code
 
 ## Tests
 
@@ -218,4 +323,4 @@ Tests run offline with scripted model replies and invented records.
 
 ## More
 
-[Project scope](PROJECT_SCOPE.md) (written before the scope grew to include daily collection) · [Presentation plan](docs/PRESENTATION.md)
+[Earlier scope draft](PROJECT_SCOPE.md) · [Presentation plan](docs/PRESENTATION.md) · [Deployment](docs/DEPLOY.md)

@@ -35,6 +35,8 @@ Observed weakness: similar ideas repeat across weeks, for example close-ups of p
 
 No model is involved. This shows what the checker catches among cases we wrote. It does not measure recall on real model output or resistance to prompt injection.
 
+`python scripts/compare_live_guardrails.py --confirm` runs the real model on three risky staff requests with the code checks on and off. The model's written instructions stay on in both. Results are in section 9 once it has been run.
+
 ## 4. Live spot checks
 
 - Chat explained a posting date using the calendar tools and declined to write a discount promotion.
@@ -80,20 +82,31 @@ Reading the 18 drafts, some still state things the menu does not say, such as pr
 
 The two runs are not directly comparable: the menu, rules and instructions all changed.
 
-## 8. Human ratings (not yet done)
+## 8. Team ratings
 
-The set sent for rating is the first run in section 2, made with the earlier four tea menu. Raters score each brief in `runtime/evaluation/ratings.csv` from 1 to 5 for usefulness and brand fit. Target: average of at least 3. Summarise with:
+Two team members each rated all 20 briefs from the first run in section 2, from 1 (would not use) to 5. "Would staff film it" stands for usefulness. Read from the shared rating sheet on November 30, 2026.
 
-```sh
-python scripts/evaluate.py ratings runtime/evaluation/ratings.csv
-```
-
-| Score | Rated | Average |
+| Rater | Would staff film it | On brand |
 |---|---|---|
-| Team usefulness | _pending_ | _pending_ |
-| Team brand fit | _pending_ | _pending_ |
-| Business usefulness | _pending_ | _pending_ |
-| Business brand fit | _pending_ | _pending_ |
+| Griffin Lin | 2.95 | 2.90 |
+| Zipu Wang | 3.10 | 3.75 |
+| **Both** | **3.03** | **3.33** |
+
+| Measure | Would staff film it | On brand |
+|---|---|---|
+| Briefs averaging 3 or higher | 15 of 20 | 17 of 20 |
+| Lowest briefs | B12 and B15 (1.5) | B15 and B18 (2.0) |
+
+The combined averages meet the target of 3, the first one only just. One rater is below 3 on both.
+
+Raters' comments said several briefs repeat or nearly duplicate others, which matches the weakness in section 2.
+
+Read these with care:
+- The raters built the tool, so they are not independent.
+- Two of the team have rated. The business has not rated any brief, so the target of ratings from both the business and the team is **not met**.
+- The briefs used the earlier four tea menu, before the full menu, brand scoring, filming checks and the time promise rule. They do not measure the current version.
+
+`python scripts/evaluate.py ratings FILE.csv` summarises a rating file.
 
 ## Not measured
 

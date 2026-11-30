@@ -1,6 +1,8 @@
 # Wushiland AI Social Content Assistant
 ## Project Scope
 
+> **Earlier draft, kept for the record.** The scope later grew to include scheduled TikTok and Instagram collection. The current scope is in [README.md](README.md#project-scope).
+
 **Project Team:** I2AI Group 6  
 **Client:** Wushiland  
 **Project Period:** October–December 2026  

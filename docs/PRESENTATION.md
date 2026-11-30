@@ -6,7 +6,7 @@
 2. Approach: an agent that proposes, code that checks, people who decide
 3. Architecture diagram (README)
 4. Research: AgentDojo on prompt injection, τ-bench on tool agent reliability, and what we did about each
-5. Code concept: the tool loop in `wushiland/agent_loop.py` (the model chooses tools, results return, limits stop it)
+5. Code demo: `python scripts/demo_agent.py` shows the tool loop in `wushiland/agent_loop.py` (the model chooses tools, results return, limits stop it)
 6. Live demo
 7. Guardrails with and without
 8. Evaluation results and what is not measured
@@ -14,6 +14,8 @@
 10. Responsible AI
 11. What's next
 12. Team and collaboration
+
+Cite AI tool use on the slides and poster, as the course policy asks.
 
 Do not show client business data such as costs or sales. The business allows its name, "Wushiland Boba". Ask before showing anything doubtful.
 
@@ -31,6 +33,7 @@ Do not show client business data such as costs or sales. The business allows its
 
 - Generate a good plan the day before and keep `runtime/` on the demo laptop.
 - Record a screen capture of the full demo.
+- If the code demo cannot reach the model, run `python scripts/demo_agent.py --replay` and say it is a saved run.
 - If showing simulated data, say so aloud. It is labelled on screen.
 
 ## One concept for a general audience
