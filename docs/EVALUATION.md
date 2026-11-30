@@ -149,7 +149,9 @@ Before changing anything, we counted 57 agent drafts made with the full 55 drink
 | Videos that leave the shop | 0 of 57 |
 | Drafts mentioning a lid or cap | 2 of 57 |
 
-Changes made on November 30: code now requires a different drink category in each brief, rotates five categories by week and sends back drinks planned in the previous three weeks (a staff request switches these off). A rule rejects lids on drinks without foam. The preparation order is supplied to the model, cold drinks may be shown with ice, the routine format now goes outdoors and at least one explainer is asked for instead of two.
+A first fix rotated five drink categories by week. In a four week test it gave 17 briefs instead of 20 and could leave out popular drinks, so it was replaced.
+
+Changes made on November 30: code draws a weekly shortlist of eight menu drinks, with popular drinks (crown on the menu) three times as likely, at most two per category, at least one fruit tea or yakult, and none planned in the previous three weeks. The model picks from it, and code sends back other or repeated drinks (a staff request switches this off). A rule rejects lids on drinks without foam. The preparation order is supplied to the model, cold drinks may be shown with ice, the routine format now ends on campus and at least one explainer is asked for instead of two.
 
 **After:** not yet measured with the real model.
 

@@ -48,9 +48,8 @@ class AgentPlanner:
             }
             if self.recent_ideas:
                 task["recent_ideas_do_not_repeat"] = self.recent_ideas
-            if "variety" in evidence:
-                task["one_drink_from_each_category"] = evidence["variety"]["categories"]
-                task["recently_planned_drinks_avoid"] = evidence["variety"]["recent_drinks"]
+            if "drink_shortlist" in evidence:
+                task["this_weeks_drinks"] = evidence["drink_shortlist"]
             self.messages.append({"role": "user", "content": json.dumps(task)})
         else:
             self.messages.append({"role": "user", "content": self.feedback_blocks(feedback, used_formats)})

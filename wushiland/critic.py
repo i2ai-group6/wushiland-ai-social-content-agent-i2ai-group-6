@@ -13,11 +13,12 @@ PROMPT = """You score short video drafts for brand fit, 1 to 5, using only the r
 business, unfilmable by the staff described, not delivering what its hook promises, close to a
 copy of another draft, or relying on facts that were not supplied.
 The menu choices and categories supplied with the drafts are confirmed facts, so do not mark them as assumed.
-The preparation order and sealing supplied with the menu choices are confirmed. Score 2 or lower a
-draft that contradicts them, such as a lid on a drink without foam.
+The preparation order and sealing supplied with the menu choices are confirmed. Score 2 or lower only
+when a draft clearly contradicts them, such as a lid on a drink without foam or sugar added after the
+tea. A draft may show only some of the steps.
 Recipes beyond that are not supplied, so staff making a drink their usual way is correct: do not mark it down.
-A routine draft must start in the shop and end somewhere else outdoors or on campus: score it 2 or
-lower if it stays inside.
+A routine draft starts in the shop and ends on campus. A campus walkway, bench or other general campus
+spot is a good enough destination. Score it 2 or lower if it never leaves the shop.
 Also score 2 or lower a draft whose opening idea repeats another draft's, such as a second sweetness choice.
 Check every number, time or count in a hook against the script. If the video does not deliver it,
 score the draft 2 or lower.

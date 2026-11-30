@@ -62,7 +62,7 @@ The last step is the goal, not a measured result.
 | Weekly plan of up to five briefs: hook, concept, script, shots, posting time, reasons, sources | `wushiland/agent.py` |
 | Agent that chooses its own tools and revises rejected drafts | `wushiland/agent_loop.py`, `wushiland/tools.py` |
 | Calendar with university dates [3, 4], game days [5] and holidays | `wushiland/data/` |
-| Variety rules: a different drink category in each brief, categories rotated by week, recent drinks avoided | `wushiland/agent.py` |
+| Weekly drink shortlist: a weighted draw that favours popular drinks, includes others, and leaves out drinks planned in the last three weeks | `wushiland/agent.py` |
 | Optional National Weather Service forecast [6], otherwise labelled simulated weather | `wushiland/weather.py` |
 | TikTok and Instagram collection through Apify [8], with spending limits | `wushiland/ingest/apify.py` |
 | Staff confirmation of video formats before a trend can be adopted | `wushiland/reviews.py` |

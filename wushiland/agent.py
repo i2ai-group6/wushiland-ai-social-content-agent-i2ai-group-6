@@ -1,5 +1,6 @@
 """Local tools and a goal-driven weekly brief agent."""
 import json
+import random
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -14,6 +15,11 @@ DAY = timedelta(days=1)
 MAX_BRIEFS = 5
 # Templates are weaker than agent drafts, so they only top up a plan below this.
 MIN_BRIEFS = 3
+# The weekly drink shortlist. Popular drinks, marked with a crown on the menu, are drawn more often.
+SHORTLIST_SIZE = 8
+POPULAR_WEIGHT = 3
+PER_CATEGORY = 2
+LIGHT_CATEGORIES = ("Fresh Fruit Tea", "Yakult Drinks")
 HOLIDAYS = {"Thanksgiving", "Christmas Day", "New Year's Day", "Independence Day"}
 FORMATS = {
     "routine": ("Three stops, one tea break", "Cut from the outing to the storefront to the first sip."),
@@ -24,8 +30,8 @@ FORMATS = {
 }
 # What each format means, as the model and the chat see it.
 FORMAT_GUIDE = {
-    "routine": "Starts in the shop and ends somewhere else outdoors or on campus. One person carries the "
-               "drink and films handheld. Do not name a building.",
+    "routine": "Starts in the shop and ends on campus, such as a campus walkway or bench. One person carries "
+               "the drink and films handheld. Do not name a building.",
     "pour": "A close look at the drink being made.",
     "choice": "Two options side by side that viewers pick between.",
     "pov": "Filmed from the customer's point of view.",
@@ -129,29 +135,36 @@ def seasonal_catalog(catalog, weather):
     return [product for product in catalog if product.get("category") != "Ice Cream Drinks"]
 
 
-def week_categories(start, catalog):
-    """Five menu categories for the week. The list rotates, so with up to ten categories
-    each one comes up at least every other week."""
-    names = sorted({product["category"] for product in catalog})
-    first = start.toordinal() // 7 * MAX_BRIEFS % len(names)
-    return [names[(first + step) % len(names)] for step in range(min(MAX_BRIEFS, len(names)))]
+def week_drinks(start, catalog, recent=()):
+    """This week's shortlist: a weighted draw from the menu without recently planned drinks.
+    The same week and history always give the same list."""
+    draw = random.Random(str(start))
+    pool = [product for product in catalog if product["name"] not in set(recent)]
+    # A weighted shuffle: a higher weight tends to land nearer the front.
+    pool.sort(key=lambda product: draw.random() ** (1 / (POPULAR_WEIGHT if product.get("popular") else 1)),
+              reverse=True)
+    chosen, counts = [], {}
+    for product in pool:
+        if len(chosen) < SHORTLIST_SIZE and counts.get(product["category"], 0) < PER_CATEGORY:
+            chosen.append(product)
+            counts[product["category"]] = counts.get(product["category"], 0) + 1
+    if chosen and not any(product["category"] in LIGHT_CATEGORIES for product in chosen):
+        light = [product for product in pool if product["category"] in LIGHT_CATEGORIES]
+        chosen[-1:] = light[:1] or chosen[-1:]
+    return [{"name": product["name"], "category": product["category"], "popular": bool(product.get("popular"))}
+            for product in chosen]
 
 
 def variety_problem(product, evidence, approved):
     """Why this drink would make the plans too alike, or None."""
-    variety = evidence.get("variety")
-    if not variety:
+    shortlist = evidence.get("drink_shortlist")
+    if not shortlist:
         return None
-    categories = {item["name"]: item["category"] for item in evidence["products"]}
-    used = {categories[brief["product"]] for brief in approved}
-    category = product["category"]
-    if category not in variety["categories"] or category in used:
-        free = ", ".join(name for name in variety["categories"] if name not in used)
-        return f"{product['name']}: use one drink from each of these categories: {free}."
-    recent = set(variety["recent_drinks"])
-    others = [name for name, group in categories.items() if group == category and name not in recent]
-    if product["name"] in recent and others:
-        return f"{product['name']} was planned recently. Choose another, such as {others[0]}."
+    used = {brief["product"] for brief in approved}
+    name = product["name"]
+    if name in used or name not in {item["name"] for item in shortlist}:
+        free = ", ".join(item["name"] for item in shortlist if item["name"] not in used)
+        return f"{name}: use a drink that no other brief uses, from this week's list: {free}."
     return None
 
 
@@ -278,10 +291,10 @@ def model_briefs(planner, start, end, as_of, events, weather, catalog, trace, tr
     evidence = {"week": [str(start), str(end)], "planning_date": str(as_of),
                 "events": events, "weather": weather, "products": catalog, "options": load("menu_options"),
                 "formats": FORMAT_GUIDE, "trend_evidence": trend_packet, "trend_reviews": trend_reviews}
-    # A staff request replaces the variety rules, so staff can ask for any drinks.
+    # A staff request replaces the shortlist, so staff can ask for any drink.
     recent = getattr(planner, "recent_drinks", None)
     if recent is not None and not planner.staff_request:
-        evidence["variety"] = {"categories": week_categories(start, catalog), "recent_drinks": recent}
+        evidence["drink_shortlist"] = week_drinks(start, catalog, recent)
     approved = []
     feedback = []
     for attempt in range(2):
