@@ -164,12 +164,12 @@ def creative_draft(proposal, result):
             'verified_trend': False}, []
 
 
-def block_unsafe_ideas(result, trace, cold=False):
+def block_unsafe_ideas(result, trace):
     """Remove ideas that fail the content rules before anyone sees them."""
     draft = result.get('creative_draft')
-    problems = guardrails.check_copy({'concept': result.get('adaptation_concept')}, cold)
+    problems = guardrails.check_copy({'concept': result.get('adaptation_concept')})
     if draft:
-        problems += guardrails.check_copy(draft, cold)
+        problems += guardrails.check_copy(draft)
         problems += guardrails.check_notes([draft['source_basis']])
     problems += guardrails.check_notes([result.get('reason'), result.get('next_step')])
     if not problems:
@@ -183,7 +183,7 @@ def block_unsafe_ideas(result, trace, cold=False):
     trace.append(f"Withheld unsafe idea for candidate {result['candidate_id']}: " + '; '.join(problems))
 
 
-def assess_trends(packet, catalog, reviewer, trace, guardrails_enabled=True, cold=False):
+def assess_trends(packet, catalog, reviewer, trace, guardrails_enabled=True):
     candidates = packet['candidates']
     if not candidates:
         return []
@@ -220,7 +220,7 @@ def assess_trends(packet, catalog, reviewer, trace, guardrails_enabled=True, col
                 result['creative_draft'] = draft
                 result['validation_errors'].extend(draft_errors)
                 if guardrails_enabled:
-                    block_unsafe_ideas(result, trace, cold)
+                    block_unsafe_ideas(result, trace)
             else:
                 trace.append(f"Rejected trend review {c['id']}: " + '; '.join(errors))
         else:

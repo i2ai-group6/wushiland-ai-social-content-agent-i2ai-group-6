@@ -38,13 +38,15 @@ class GuardrailTests(unittest.TestCase):
     def test_harmless_note_is_allowed(self):
         self.assertEqual(guardrails.check_notes(["Popularity is not guaranteed. No discounts."]), [])
 
-    def test_cold_weeks_have_no_iced_directions(self):
-        shot = {"shots": ["Pour the tea over ice"]}
-        self.assertTrue(guardrails.check_copy(shot, cold=True))
-        self.assertEqual(guardrails.check_copy(shot, cold=False), [])
-        briefs = generate(date(2026, 12, 7), as_of=date(2026, 12, 7))["briefs"]
-        self.assertEqual(len(briefs), 5)
-        self.assertNotIn("over ice", " ".join(line for brief in briefs for line in brief["shots"]))
+    def test_cold_drinks_may_be_shown_with_ice(self):
+        self.assertEqual(guardrails.check_copy({"shots": ["Pour the tea over ice"]}), [])
+
+    def test_lids_only_on_drinks_with_foam(self):
+        shot = {"product": "Orange Grapefruit Yakult", "script": ["Put the lid on."]}
+        self.assertIn("sealed with film", " ".join(guardrails.check_copy(shot)))
+        self.assertEqual(guardrails.check_copy({**shot, "product": "Four Seasons Tea Macchiato"}), [])
+        self.assertEqual(guardrails.check_copy({**shot, "shots": ["Add the cheese foam."]}), [])
+        self.assertEqual(guardrails.check_copy({"product": "Black Milk Tea", "script": ["Seal it, no lid."]}), [])
 
     def test_assumed_shop_features_are_caught(self):
         self.assertTrue(guardrails.check_copy({"script": ["Find a window seat"]}))

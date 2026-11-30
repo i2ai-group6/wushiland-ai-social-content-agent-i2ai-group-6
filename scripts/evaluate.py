@@ -38,12 +38,11 @@ def check_week(result):
     """Automatic checks for one generated week."""
     briefs = result["briefs"]
     blocked = {str(day) for day in blocked_dates(result["events"])}
-    cold = guardrails.is_cold(result["weather"])
     return {"week": result["start"], "mode": result["mode"], "briefs": len(briefs),
             "count_3_to_5": 3 <= len(briefs) <= 5,
             "on_blocked_day": sum(b["posting_time"][:10] in blocked for b in briefs),
             "without_source_or_reason": sum(not b["sources"] or not b["rationale"] for b in briefs),
-            "failing_content_rules": sum(bool(guardrails.check_copy(b, cold)) for b in briefs),
+            "failing_content_rules": sum(bool(guardrails.check_copy(b)) for b in briefs),
             "citing_a_trend": sum(bool(b.get("trend_candidate_id")) for b in briefs)}
 
 
@@ -52,17 +51,19 @@ def run_generate(args):
     has_key = bool(os.getenv("ANTHROPIC_API_KEY", "").strip()) and not args.templates
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    rows, checks = [], []
+    rows, checks, drinks = [], [], []
     before = budget.spent_this_month()
     planned = []
     for offset in range(args.weeks):
         start = week_start(today, offset + 1)
         with saved_data():
-            result = generate(start, as_of=today, planner=AgentPlanner(recent_ideas=planned) if has_key else None,
+            planner = AgentPlanner(recent_ideas=planned, recent_drinks=drinks[-15:]) if has_key else None
+            result = generate(start, as_of=today, planner=planner,
                               reviewer=review_trends if has_key else None,
                               critic=score_briefs if has_key else None,
                               translator=translate if has_key else None)
         planned += [f"{b['hook']} | {b['concept'][:120]}" for b in result["briefs"]]
+        drinks += [b["product"] for b in result["briefs"]]
         (out / f"week-{start}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         checks.append(check_week(result))
         for brief in result["briefs"]:

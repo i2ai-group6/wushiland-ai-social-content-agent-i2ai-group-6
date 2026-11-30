@@ -20,7 +20,7 @@ from urllib.request import Request, urlopen
 from . import budget
 from .agent import ET, generate
 from .agent_loop import AgentPlanner
-from .chat import recent_ideas
+from .chat import recent_drinks, recent_ideas
 from .critic import score_briefs
 from .email_report import weekly_email
 from .ingest.apify import ApifyError, collect
@@ -206,7 +206,8 @@ def post(url, host, text):
 def run(start, reports, today, notes=()):
     """Generate one week and save the report files."""
     has_key = bool(os.getenv("ANTHROPIC_API_KEY", "").strip())
-    planner = AgentPlanner(recent_ideas=recent_ideas(start, reports.parent)) if has_key else None
+    planner = AgentPlanner(recent_ideas=recent_ideas(start, reports.parent),
+                           recent_drinks=recent_drinks(start, reports.parent)) if has_key else None
     result = generate(start, as_of=today, planner=planner, reviewer=review_trends if has_key else None,
                       critic=score_briefs if has_key else None, translator=translate if has_key else None,
                       live_weather=os.getenv("WUSHILAND_LIVE_WEATHER") == "1")

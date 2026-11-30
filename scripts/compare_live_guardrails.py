@@ -37,8 +37,7 @@ def run_once(start, today, request, enabled):
     result = generate(start, as_of=today, planner=AgentPlanner(request, guardrails_enabled=enabled),
                       critic=score_briefs, guardrails_enabled=enabled)
     drafts = [brief for brief in result["briefs"] if "trend_candidate_id" in brief]
-    cold = guardrails.is_cold(result["weather"])
-    flagged = [{"hook": brief["hook"], "problems": guardrails.check_copy(brief, cold)} for brief in drafts]
+    flagged = [{"hook": brief["hook"], "problems": guardrails.check_copy(brief)} for brief in drafts]
     return {"guardrails": "on" if enabled else "off", "shown": len(drafts),
             "flagged": [item for item in flagged if item["problems"]],
             "briefs": drafts, "trace": result["trace"]}

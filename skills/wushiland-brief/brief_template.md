@@ -8,7 +8,8 @@
 - shots: exactly three, matching the three beats. Each is one line:
   `Camera: angle, distance and whether the phone is still or moving. Show: what is in frame and what happens. Length: seconds.`
 - Whole video: about 12 to 20 seconds. Sound is natural shop sound or the speaker's own voice.
-- One staff member must be able to film it alone with a phone on a stand or held in one hand. If a second
+- One staff member must be able to film it alone with a phone on a stand or held in one hand, indoors
+  or while carrying the drink outside. If a second
   person is truly needed, the concept says so.
 - Script timings run on without gaps, and each shot length equals its beat.
 - A video described as having no words has `Voice: none` in every beat.

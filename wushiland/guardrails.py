@@ -25,8 +25,6 @@ PUBLIC_RULES = [
 # Staff-facing notes may discuss risks, so only pasted instructions are blocked there.
 NOTE_RULES = [PUBLIC_RULES[-1]]
 PUBLIC_FIELDS = ("hook", "concept", "script", "shots")
-# Used only in cold weeks, when iced directions do not fit.
-ICE_RULES = [("iced drink in a cold week", r"\bice\b|\biced\b|ice cubes?")]
 COLD_BELOW_F = 50
 
 
@@ -58,6 +56,11 @@ TIME_PROMISE = (rf"\b(?:in|under|within)\s+(?:(?:just|only|under|less than)\s+)*
                 rf"\b{AMOUNT}[\s-]*(?:second|sec|minute|min)[\s-]+(?:guide|order|lesson|tour)\b")
 
 
+# Cups are sealed with film. A lid belongs only on a drink that has foam.
+LID = r"(?<!no )(?<!without a )\blids?\b|\bcaps? the cup\b"
+FOAM = r"foam|macchiato"
+
+
 def check_filming(item):
     """Contradictions that would confuse the person filming."""
     problems = []
@@ -67,6 +70,9 @@ def check_filming(item):
     if any(re.search(TIME_PROMISE, words, re.IGNORECASE) for words in spoken):
         problems.append("remove the promise of a number of seconds or minutes from the hook and spoken or on screen words")
     summary = f"{item.get('hook', '')} {item.get('concept', '')}"
+    copy = " ".join([summary, *script, *shots])
+    if re.search(LID, copy, re.IGNORECASE) and not re.search(FOAM, f"{item.get('product', '')} {copy}", re.IGNORECASE):
+        problems.append("cups are sealed with film, so show a lid only on a drink with foam")
     if re.search(WORDLESS, summary, re.IGNORECASE) and any(re.search(SPOKEN, line) for line in script):
         problems.append("the idea says no words, but the script has spoken lines")
     beats = [re.search(BEAT, line) for line in script]
@@ -82,11 +88,10 @@ def check_filming(item):
     return problems
 
 
-def check_copy(item, cold=False):
+def check_copy(item):
     """Problems in public-facing copy."""
     text = " ".join(flatten(item.get(field)) for field in PUBLIC_FIELDS)
-    rules = PUBLIC_RULES + ICE_RULES if cold else PUBLIC_RULES
-    problems = [f"Review required for wording: {name}" for name in matches(text, rules)]
+    problems = [f"Review required for wording: {name}" for name in matches(text, PUBLIC_RULES)]
     return problems + [f"Fix the filming plan: {name}" for name in check_filming(item)]
 
 

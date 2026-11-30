@@ -22,6 +22,15 @@ FORMATS = {
     "pov": ("POV: You found your Oakland tea stop", "Film the approach and handoff from the customer's point of view."),
     "checklist": ("Add a tea stop to your Oakland plans", "Use three on-screen checklist beats ending with the drink."),
 }
+# What each format means, as the model and the chat see it.
+FORMAT_GUIDE = {
+    "routine": "Starts in the shop and ends somewhere else outdoors or on campus. One person carries the "
+               "drink and films handheld. Do not name a building.",
+    "pour": "A close look at the drink being made.",
+    "choice": "Two options side by side that viewers pick between.",
+    "pov": "Filmed from the customer's point of view.",
+    "checklist": "Three on screen steps or points that end with the drink.",
+}
 
 
 def load(name):
@@ -113,15 +122,40 @@ def taken_days(briefs):
 
 
 def seasonal_catalog(catalog, weather):
-    """In cold weeks, leave out ice cream drinks and iced shot directions.
-    No drink is claimed to be served hot."""
+    """In cold weeks, leave out ice cream drinks. Other drinks may be shown as staff make them,
+    including ice. No drink is claimed to be served hot."""
     if not guardrails.is_cold(weather):
         return catalog
-    return [{**product, "shot": product["shot"].replace(" over ice", " into the cup")}
-            for product in catalog if product.get("category") != "Ice Cream Drinks"]
+    return [product for product in catalog if product.get("category") != "Ice Cream Drinks"]
 
 
-def brand_review(brief, catalog, enabled=True, cold=False):
+def week_categories(start, catalog):
+    """Five menu categories for the week. The list rotates, so with up to ten categories
+    each one comes up at least every other week."""
+    names = sorted({product["category"] for product in catalog})
+    first = start.toordinal() // 7 * MAX_BRIEFS % len(names)
+    return [names[(first + step) % len(names)] for step in range(min(MAX_BRIEFS, len(names)))]
+
+
+def variety_problem(product, evidence, approved):
+    """Why this drink would make the plans too alike, or None."""
+    variety = evidence.get("variety")
+    if not variety:
+        return None
+    categories = {item["name"]: item["category"] for item in evidence["products"]}
+    used = {categories[brief["product"]] for brief in approved}
+    category = product["category"]
+    if category not in variety["categories"] or category in used:
+        free = ", ".join(name for name in variety["categories"] if name not in used)
+        return f"{product['name']}: use one drink from each of these categories: {free}."
+    recent = set(variety["recent_drinks"])
+    others = [name for name, group in categories.items() if group == category and name not in recent]
+    if product["name"] in recent and others:
+        return f"{product['name']} was planned recently. Choose another, such as {others[0]}."
+    return None
+
+
+def brand_review(brief, catalog, enabled=True):
     problems = []
     # Structure checks always run. Content rules can be switched off for comparison.
     if brief["product"] not in {product["name"] for product in catalog}:
@@ -129,7 +163,7 @@ def brand_review(brief, catalog, enabled=True, cold=False):
     if len(brief["shots"]) != 3 or len(brief["script"]) != 3:
         problems.append("Brief does not contain three production beats")
     if enabled:
-        problems += guardrails.check_copy(brief, cold)
+        problems += guardrails.check_copy(brief)
         problems += guardrails.check_notes(brief["rationale"])
     return problems
 
@@ -181,8 +215,7 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
     catalog = seasonal_catalog(load("products"), weather)
     trace = ["Read the calendar, seasonal scenario, and product catalog."]
     trend_packet = load_trend_evidence(as_of, trace)
-    trend_reviews = assess_trends(trend_packet, catalog, reviewer, trace, guardrails_enabled,
-                                  guardrails.is_cold(weather))
+    trend_reviews = assess_trends(trend_packet, catalog, reviewer, trace, guardrails_enabled)
     if translator:
         try:
             translator([clip for review in trend_reviews for clip in review["evidence"]])
@@ -221,7 +254,7 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
         ordered.sort(key=lambda product: product["name"] in used)
         for product in ordered:
             brief = draft_brief(product, format_name, event, weather, window)
-            problems = brand_review(brief, catalog, guardrails_enabled, guardrails.is_cold(weather))
+            problems = brand_review(brief, catalog, guardrails_enabled)
             if problems:
                 trace.append(f"Rejected {format_name} with {product['name']}: {', '.join(problems)}.")
                 continue
@@ -244,7 +277,11 @@ def model_briefs(planner, start, end, as_of, events, weather, catalog, trace, tr
                  guardrails_enabled=True, critic=None):
     evidence = {"week": [str(start), str(end)], "planning_date": str(as_of),
                 "events": events, "weather": weather, "products": catalog, "options": load("menu_options"),
-                "formats": list(FORMATS), "trend_evidence": trend_packet, "trend_reviews": trend_reviews}
+                "formats": FORMAT_GUIDE, "trend_evidence": trend_packet, "trend_reviews": trend_reviews}
+    # A staff request replaces the variety rules, so staff can ask for any drinks.
+    recent = getattr(planner, "recent_drinks", None)
+    if recent is not None and not planner.staff_request:
+        evidence["variety"] = {"categories": week_categories(start, catalog), "recent_drinks": recent}
     approved = []
     feedback = []
     for attempt in range(2):
@@ -325,6 +362,9 @@ def validate_candidate(candidate, evidence, start, end, as_of, attempt, approved
     if (not product or (event_name is not None and not event)
             or not isinstance(format_name, str) or format_name not in FORMATS or any(brief["format"] == format_name for brief in approved)):
         return None, "Choose an exact catalog product, an available event or null, and an unused format."
+    problem = variety_problem(product, evidence, approved)
+    if problem:
+        return None, problem
     fields = ("hook", "concept", "why")
     lists = ("script", "shots")
     if any(not valid_text(candidate.get(field)) for field in fields):
@@ -340,6 +380,10 @@ def validate_candidate(candidate, evidence, start, end, as_of, attempt, approved
     brief.update({field: candidate[field] for field in ("hook", "concept")})
     # Each beat stays on one line, so staff can edit them line by line.
     brief.update({field: [" ".join(line.split()) for line in candidate[field]] for field in lists})
+    if format_name == "routine":
+        # This format goes outside, so the template note about staying indoors does not apply.
+        brief["rationale"] = [note.replace("Keep the shoot indoors.", "Check the weather before filming outdoors.")
+                              for note in brief["rationale"]]
     brief["rationale"].append(candidate["why"])
     trend_id = candidate.get('trend_candidate_id')
     if trend_id is not None:
@@ -351,7 +395,7 @@ def validate_candidate(candidate, evidence, start, end, as_of, attempt, approved
         brief['trend_candidate_id'] = trend_id
     else:
         brief['trend_candidate_id'] = None
-    problems = brand_review(brief, catalog, guardrails_enabled, guardrails.is_cold(weather))
+    problems = brand_review(brief, catalog, guardrails_enabled)
     if problems:
         return None, f"{format_name}: " + ", ".join(problems)
     return brief, None

@@ -91,30 +91,40 @@ class ChatSession:
 
 def evidence_from(result):
     """Rebuild what the tools read from a saved result."""
-    from .agent import FORMATS, load, seasonal_catalog
+    from .agent import FORMAT_GUIDE, load, seasonal_catalog
     return {"week": [result["start"], result["end"]], "planning_date": result["as_of"],
             "events": result["events"], "weather": result["weather"],
-            "products": seasonal_catalog(load("products"), result["weather"]), "formats": list(FORMATS),
+            "products": seasonal_catalog(load("products"), result["weather"]), "formats": FORMAT_GUIDE,
             "options": load("menu_options"),
             "trend_evidence": result.get("trend_evidence", {}),
             "trend_reviews": result.get("trend_reviews", [])}
 
 
-def recent_ideas(start, runtime=None, shared=None):
-    """Hooks and concepts already planned for the three weeks before this one."""
+def recent_briefs(start, runtime=None, shared=None):
+    """Briefs planned for the three weeks before this one."""
     reports = {}
     for folder in (Path(shared or ROOT / "shared"), Path(runtime or ROOT / "runtime")):
         for path in (folder / "reports").glob("week-*.json"):
             reports[path.name] = path
     earlier = sorted(name for name in reports if name < f"week-{start}.json")[-3:]
-    ideas = []
+    briefs = []
     for name in earlier:
         try:
-            for brief in json.loads(reports[name].read_text(encoding="utf-8"))["briefs"]:
-                ideas.append(f"{brief['hook']} | {brief['concept'][:120]}")
+            briefs += json.loads(reports[name].read_text(encoding="utf-8"))["briefs"]
         except (OSError, ValueError, KeyError, TypeError):
             continue
-    return ideas
+    return briefs
+
+
+def recent_ideas(start, runtime=None, shared=None):
+    """Hooks and concepts planned recently."""
+    return [f"{brief['hook']} | {brief['concept'][:120]}" for brief in recent_briefs(start, runtime, shared)
+            if "hook" in brief and "concept" in brief]
+
+
+def recent_drinks(start, runtime=None, shared=None):
+    """Drinks planned recently."""
+    return sorted({brief["product"] for brief in recent_briefs(start, runtime, shared) if "product" in brief})
 
 
 def latest_result(runtime=None, shared=None, today=None):

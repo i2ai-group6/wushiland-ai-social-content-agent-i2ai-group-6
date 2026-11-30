@@ -46,7 +46,8 @@ class LiveDemoTests(OfflineCase):
         output = io.StringIO()
         with patch("wushiland.llm.urlopen", claude), patch.object(demo_agent, "score_briefs", lambda drafts: {}), \
                 redirect_stdout(output):
-            self.assertEqual(demo_agent.main([]), 0)
+            # A staff request switches off the variety rules, so this stays about the content rules.
+            self.assertEqual(demo_agent.main(["--request", "Milk tea only."]), 0)
         left_out = output.getvalue().split("Still rejected after the last round, so left out:")[1]
         self.assertIn("price or offer", left_out)
 

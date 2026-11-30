@@ -21,7 +21,7 @@ class MenuTests(unittest.TestCase):
     def test_cold_weeks_leave_out_ice_cream_drinks(self):
         catalog = seasonal_catalog(load("products"), {"fahrenheit": 30})
         for product in catalog:
-            self.assertEqual(guardrails.check_copy({"hook": product["name"], "shots": [product["shot"]]}, True),
+            self.assertEqual(guardrails.check_copy({"hook": product["name"], "shots": [product["shot"]]}),
                              [], product["name"])
         self.assertLess(len(catalog), len(load("products")))
 

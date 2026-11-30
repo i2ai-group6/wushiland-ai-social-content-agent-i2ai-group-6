@@ -69,7 +69,7 @@ def approve(runtime, result, brief, edits, reviewer):
     final = {**brief, **edits}
     if len(final["script"]) != 3 or len(final["shots"]) != 3:
         raise ValueError("Keep exactly three script lines and three shots.")
-    problems = guardrails.check_copy(final, guardrails.is_cold(result["weather"]))
+    problems = guardrails.check_copy(final)
     if problems:
         raise ValueError(" ".join(problems))
     record = {"week": result["start"], "format": brief["format"], "approved_by": reviewer.strip()[:80],

@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from wushiland.agent import ET, generate  # noqa: E402
 from wushiland.agent_loop import AgentPlanner  # noqa: E402
-from wushiland.chat import latest_result  # noqa: E402
+from wushiland.chat import latest_result, recent_drinks, recent_ideas  # noqa: E402
 from wushiland.critic import score_briefs  # noqa: E402
 from wushiland.snapshot import saved_data  # noqa: E402
 from wushiland.weekly import week_start  # noqa: E402
@@ -79,7 +79,8 @@ def main(argv=None):
     print(f"Goal: up to five video briefs for the week of {start}. The model decides which tools to call.\n",
           flush=True)
     with saved_data():
-        result = generate(start, as_of=today, planner=ShownPlanner(args.request), critic=score_briefs)
+        planner = ShownPlanner(args.request, recent_ideas=recent_ideas(start), recent_drinks=recent_drinks(start))
+        result = generate(start, as_of=today, planner=planner, critic=score_briefs)
     if result["mode"] == "Templates":
         print("TEMPLATE FALLBACK. The agent did not produce these briefs.")
         print("\n".join(result["trace"]))

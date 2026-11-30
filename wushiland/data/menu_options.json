@@ -1,6 +1,13 @@
 {
   "source": "Wushiland Boba menu screens shared with the team on 2026-11-27",
   "note": "Choices printed on the menu. A drink includes a topping only when its name says so.",
+  "preparation": {
+    "source": "Summarised from the business, November 30, 2026",
+    "usual_order": ["take a cup", "add toppings", "add ice if the drink is cold", "add sugar",
+                    "dispense tea from the countertop canister", "add foam or ice cream if used", "seal the cup"],
+    "sealing": "Cups are sealed with plastic film. A lid is used only when foam is added on top.",
+    "differences": "Fresh fruit drinks, lattes and hot drinks are made differently. Show staff making them their usual way."
+  },
   "sweetness_percent": [
     100,
     70,

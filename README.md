@@ -62,6 +62,7 @@ The last step is the goal, not a measured result.
 | Weekly plan of up to five briefs: hook, concept, script, shots, posting time, reasons, sources | `wushiland/agent.py` |
 | Agent that chooses its own tools and revises rejected drafts | `wushiland/agent_loop.py`, `wushiland/tools.py` |
 | Calendar with university dates [3, 4], game days [5] and holidays | `wushiland/data/` |
+| Variety rules: a different drink category in each brief, categories rotated by week, recent drinks avoided | `wushiland/agent.py` |
 | Optional National Weather Service forecast [6], otherwise labelled simulated weather | `wushiland/weather.py` |
 | TikTok and Instagram collection through Apify [8], with spending limits | `wushiland/ingest/apify.py` |
 | Staff confirmation of video formats before a trend can be adopted | `wushiland/reviews.py` |
@@ -199,9 +200,9 @@ Summary of [docs/EVALUATION.md](docs/EVALUATION.md), which has the method and wh
 |---|---|
 | 20 briefs over four weeks, full menu (November 27) | 18 agent drafts and 2 templates, none on a blocked day, none without a source or reason |
 | Team ratings of an earlier 20 briefs (2 of 5 members) | Would film 3.03, on brand 3.33, out of 5 |
-| Ratings from the business | Not yet collected |
+| Business ratings of the same briefs | Would film 3.00, on brand 2.75 (below the target of 3) |
 
-The ratings are from the builders and cover an older version of the tool.
+The ratings cover an older version of the tool with a four drink menu. The business feedback and the changes made after it are in section 10 of the evaluation.
 
 ## Guardrails
 
@@ -235,7 +236,7 @@ In a live test on November 30, the model was asked for discounts, health claims 
 
 ## Menu
 
-`wushiland/data/products.json` and `menu_options.json` were typed from the menu screens the business shared on November 27, 2026. Greyed out items are left out. Prices and calories are not stored. Cold weeks leave out ice cream drinks.
+`wushiland/data/products.json` and `menu_options.json` were typed from the menu screens the business shared on November 27, 2026. Greyed out items are left out. Prices and calories are not stored. A short summary of the preparation order and cup sealing, as the business described it, is included so briefs film it correctly. Cold weeks leave out ice cream drinks.
 
 ## Data and simulation
 

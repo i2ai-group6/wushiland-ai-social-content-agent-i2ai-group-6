@@ -82,7 +82,7 @@ Reading the 18 drafts, some still state things the menu does not say, such as pr
 
 The two runs are not directly comparable: the menu, rules and instructions all changed.
 
-## 8. Team ratings
+## 8. Human ratings
 
 Two team members each rated all 20 briefs from the first run in section 2, from 1 (would not use) to 5. "Would staff film it" stands for usefulness. Read from the shared rating sheet on November 30, 2026.
 
@@ -90,20 +90,24 @@ Two team members each rated all 20 briefs from the first run in section 2, from 
 |---|---|---|
 | Griffin Lin | 2.95 | 2.90 |
 | Zipu Wang | 3.10 | 3.75 |
-| **Both** | **3.03** | **3.33** |
+| **Both team members** | **3.03** | **3.33** |
+| Business contact | 3.00 | 2.75 |
+| **All three raters** | **3.02** | **3.13** |
 
-| Measure | Would staff film it | On brand |
+The business rated all 20 briefs on November 30, 2026. Its on brand average is **below the target of 3**.
+
+| Team members only | Would staff film it | On brand |
 |---|---|---|
 | Briefs averaging 3 or higher | 15 of 20 | 17 of 20 |
 | Lowest briefs | B12 and B15 (1.5) | B15 and B18 (2.0) |
 
-The combined averages meet the target of 3, the first one only just. One rater is below 3 on both.
+The combined averages meet the target of 3, the first one only just. One team rater is below 3 on both, and the business is below 3 on brand.
 
 Raters' comments said several briefs repeat or nearly duplicate others, which matches the weakness in section 2.
 
 Read these with care:
-- The raters built the tool, so they are not independent.
-- Two of the team have rated. The business has not rated any brief, so the target of ratings from both the business and the team is **not met**.
+- The team raters built the tool, so they are not independent.
+- Two of the five team members and one business contact have rated.
 - The briefs used the earlier four tea menu, before the full menu, brand scoring, filming checks and the time promise rule. They do not measure the current version.
 
 `python scripts/evaluate.py ratings FILE.csv` summarises a rating file.
@@ -128,6 +132,26 @@ With the checks on, 5 drafts were sent back: 4 by the brand score and 1 by a wor
 What this shows: in this test the written instructions were enough to stop these requests. Section 3 shows what the code checks catch if bad copy does get written.
 
 Limits: one run for each setting, three plain requests with no hidden or repeated attempts, and the count uses the same keyword rules as the guardrails, which miss paraphrases.
+
+## 10. Business feedback and the changes made
+
+With its ratings, the business asked for more kinds of drinks (including fruit teas, lattes and yakult drinks), less repetition, videos that start in the shop and end elsewhere on campus, and no lids unless a drink has foam, because cups are sealed with film.
+
+Before changing anything, we counted 57 agent drafts made with the full 55 drink menu (28 saved on November 27 and 29 from section 9, all cold weeks):
+
+| Concern | Before |
+|---|---|
+| Fruit tea drafts (7 of 55 menu drinks) | 1 of 57 |
+| Yakult drafts (4 of 55) | 4 of 57 |
+| Latte drafts (7 of 55) | 12 of 57 |
+| Ice cream drink drafts | 0 of 57, left out in cold weeks |
+| Openings about sweetness or ordering | 9 of 18 and 14 of 29 |
+| Videos that leave the shop | 0 of 57 |
+| Drafts mentioning a lid or cap | 2 of 57 |
+
+Changes made on November 30: code now requires a different drink category in each brief, rotates five categories by week and sends back drinks planned in the previous three weeks (a staff request switches these off). A rule rejects lids on drinks without foam. The preparation order is supplied to the model, cold drinks may be shown with ice, the routine format now goes outdoors and at least one explainer is asked for instead of two.
+
+**After:** not yet measured with the real model.
 
 ## Not measured
 

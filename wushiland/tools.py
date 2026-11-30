@@ -99,7 +99,7 @@ def check_brand_and_safety(arguments, evidence, posting_dates, guardrails_enable
     found. An empty list does not guarantee approval."""
     if not guardrails_enabled:
         return {"problems": [], "note": "Content guardrails are switched off for this run."}
-    problems = guardrails.check_copy(arguments, guardrails.is_cold(evidence["weather"]))
+    problems = guardrails.check_copy(arguments)
     if arguments["product"] not in {product["name"] for product in evidence["products"]}:
         problems.append("Product is missing from catalog")
     return {"problems": problems}

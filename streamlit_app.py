@@ -13,7 +13,7 @@ import streamlit as st
 from wushiland import budget, dashboard
 from wushiland.agent import ET, generate
 from wushiland.agent_loop import AgentPlanner
-from wushiland.chat import ChatSession, latest_result, recent_ideas
+from wushiland.chat import ChatSession, latest_result, recent_drinks, recent_ideas
 from wushiland.critic import score_briefs
 from wushiland.language import label as video_label, translate
 from wushiland.llm import review_trends
@@ -106,7 +106,9 @@ with plan_tab:
             try:
                 with st.spinner("The agent is working. This can take a minute or two."), dashboard.PLAN_LOCK, saved_data(RUNTIME):
                     has_key = bool(os.getenv("ANTHROPIC_API_KEY"))
-                    result = generate(start, planner=AgentPlanner(wish, recent_ideas=recent_ideas(start, RUNTIME)) if has_key else None,
+                    planner = AgentPlanner(wish, recent_ideas=recent_ideas(start, RUNTIME),
+                                           recent_drinks=recent_drinks(start, RUNTIME)) if has_key else None
+                    result = generate(start, planner=planner,
                                       reviewer=review_trends if has_key else None,
                                       critic=score_briefs if has_key else None, translator=translate if has_key else None,
                                       live_weather=setting("WUSHILAND_LIVE_WEATHER") == "1")
