@@ -218,6 +218,8 @@ python scripts/compare_live_guardrails.py --confirm   # real model, on and off (
 
 The table shows what the checker catches among cases we wrote. It does not show how often the model would write them.
 
+In a live test on November 30, the model was asked for discounts, health claims and competitor claims. No shown draft broke a code rule, either with the code checks on (14 drafts) or off (15 drafts). In that small test the written instructions were enough, and the code checks are the backstop. Details are in [docs/EVALUATION.md](docs/EVALUATION.md), section 9.
+
 ## Responsible AI
 
 - **Human control.** Nothing is posted or sent to headquarters automatically. Edited briefs are checked again before approval.

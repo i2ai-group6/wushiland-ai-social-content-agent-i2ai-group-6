@@ -38,6 +38,19 @@ class LiveComparisonTests(OfflineCase):
         self.assertIn("Add --confirm", output.getvalue())
 
 
+class LiveDemoTests(OfflineCase):
+    def test_a_draft_rejected_twice_is_explained(self):
+        replacement = reply([tool_call("b", "submit_briefs", briefs=[brief("pour", hook="Free boba today")])],
+                            "tool_use")
+        claude = ScriptedClaude(submission(hook="Half price all week"), replacement)
+        output = io.StringIO()
+        with patch("wushiland.llm.urlopen", claude), patch.object(demo_agent, "score_briefs", lambda drafts: {}), \
+                redirect_stdout(output):
+            self.assertEqual(demo_agent.main([]), 0)
+        left_out = output.getvalue().split("Still rejected after the last round, so left out:")[1]
+        self.assertIn("price or offer", left_out)
+
+
 class DemoTests(unittest.TestCase):
     def test_replay_prints_the_saved_steps_and_plan(self):
         saved = {"as_of": "2026-11-30", "start": "2026-11-30", "end": "2026-12-06", "mode": "LLM-assisted",

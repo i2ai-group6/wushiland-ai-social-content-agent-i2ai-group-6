@@ -8,6 +8,7 @@ The loop shown here is in wushiland/agent_loop.py. This script saves nothing.
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -34,6 +35,15 @@ class ShownPlanner(AgentPlanner):
             print("Code and the brand score sent drafts back:")
             print("\n".join(f"  {reason}" for reason in feedback) + "\n", flush=True)
         return super().__call__(evidence, feedback, used_formats)
+
+
+def final_rejections(trace):
+    """Drafts still rejected after the last round. The agent gets no further revision for these."""
+    rounds = [index for index, line in enumerate(trace) if line.startswith("Model round ")]
+    if not rounds:
+        return []
+    count = int(re.search(r"(\d+) rejected", trace[rounds[-1]])[1])
+    return trace[rounds[-1] + 1:][:count]
 
 
 def show_plan(result):
@@ -73,6 +83,10 @@ def main(argv=None):
     if result["mode"] == "Templates":
         print("TEMPLATE FALLBACK. The agent did not produce these briefs.")
         print("\n".join(result["trace"]))
+    left_out = final_rejections(result["trace"])
+    if left_out:
+        print("Still rejected after the last round, so left out:")
+        print("\n".join(f"  {reason}" for reason in left_out) + "\n")
     show_plan(result)
     return 0
 
