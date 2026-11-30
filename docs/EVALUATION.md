@@ -153,7 +153,20 @@ Earlier fixes rotated drink categories, then drew a short weighted list and forc
 
 Changes made on November 30: each week the model chooses from every popular drink (crown on the menu) plus three others drawn by lot, without drinks planned in the previous two weeks. It picks the best fit, no category is forced, and code sends back unlisted or repeated drinks (a staff request switches this off). A rule rejects lids on drinks without foam. The preparation order is supplied to the model, cold drinks may be shown with ice, the routine format now ends on campus and at least one explainer is asked for instead of two.
 
-**After:** not yet measured with the real model.
+**After**, one four week run on November 30 with Claude Sonnet 5.5 (December 7 to January 3, estimated cost about $0.87). The week counts differ from the earlier sample, so compare them loosely.
+
+| Concern | After |
+|---|---|
+| Agent briefs | 18 (weeks of 4, 5, 5 and 4), no templates |
+| Different drinks | 18 of 18, 17 of them popular |
+| Fruit tea drafts | 2 of 18, in two weeks |
+| Yakult drafts | 2 of 18 |
+| Latte drafts | 3 of 18 |
+| Videos that end on a campus walkway or bench | One in each of the four weeks |
+| Drafts mentioning a lid | 1, on a foam drink |
+| Briefs failing content rules or on a blocked day | 0 |
+
+**Still repetitive:** every week has a two cup or sweetness style choice, a three choices checklist and a similar walk outside. Some drafts also need a second person or add words such as "made fresh" that were not supplied. This is a single run, and neither the business nor the team has rated these drafts.
 
 ## Not measured
 
