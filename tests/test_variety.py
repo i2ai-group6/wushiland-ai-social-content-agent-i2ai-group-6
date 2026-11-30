@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from support import ScriptedClaude, brief, reply, tool_call
 from test_agent import DAY, OfflineCase
 
-from wushiland.agent import LIGHT_CATEGORIES, load, seasonal_catalog, week_drinks
+from wushiland.agent import load, seasonal_catalog, week_drinks
 from wushiland.agent_loop import AgentPlanner
 from wushiland.chat import recent_drinks
 
@@ -21,41 +21,33 @@ def plan(products):
 
 
 class ShortlistTests(unittest.TestCase):
-    def test_every_week_gets_a_mixed_list_of_real_drinks(self):
+    def test_every_popular_drink_is_offered_with_a_few_others(self):
         for catalog in (load("products"), seasonal_catalog(load("products"), COLD)):
-            names = {product["name"] for product in catalog}
+            popular = {product["name"] for product in catalog if product.get("popular")}
+            offered_others = set()
             for week in range(30):
                 start = date(2026, 12, 7) + timedelta(weeks=week)
                 picked = week_drinks(start, catalog)
-                self.assertEqual(len({item["name"] for item in picked}), 8)
-                self.assertTrue({item["name"] for item in picked} <= names)
-                categories = [item["category"] for item in picked]
-                self.assertLessEqual(max(categories.count(c) for c in categories), 2)
-                self.assertTrue(set(categories) & set(LIGHT_CATEGORIES))
+                names = {item["name"] for item in picked}
+                self.assertEqual(len(names), len(popular) + 3)
+                self.assertTrue(popular <= names)
                 self.assertEqual(picked, week_drinks(start, catalog))
-
-    def test_popular_drinks_lead_but_others_appear(self):
-        catalog = seasonal_catalog(load("products"), COLD)
-        picked = [item for week in range(100)
-                  for item in week_drinks(date(2027, 1, 4) + timedelta(weeks=week), catalog)]
-        share = sum(item["popular"] for item in picked) / len(picked)
-        popular_in_menu = sum(bool(product.get("popular")) for product in catalog) / len(catalog)
-        self.assertGreater(share, popular_in_menu + 0.1)
-        self.assertLess(share, 0.85)
+                offered_others |= names - popular
+            self.assertGreater(len(offered_others), 20)
 
     def test_recent_drinks_are_left_out(self):
         catalog = load("products")
-        start = date(2026, 12, 7)
-        recent = [item["name"] for item in week_drinks(start, catalog)]
-        self.assertFalse(set(recent) & {item["name"] for item in week_drinks(start, catalog, recent)})
+        recent = ["Black Milk Tea", "Matcha Latte"]
+        names = {item["name"] for item in week_drinks(date(2026, 12, 7), catalog, recent)}
+        self.assertFalse(set(recent) & names)
 
-    def test_recent_drinks_come_from_the_last_three_weeks(self):
+    def test_recent_drinks_come_from_the_last_two_weeks(self):
         with TemporaryDirectory() as folder:
             reports = Path(folder) / "reports"
             reports.mkdir()
             for number, week in enumerate(("2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30", "2026-12-07")):
                 (reports / f"week-{week}.json").write_text(json.dumps({"briefs": [{"product": f"Drink {number}"}]}))
-            self.assertEqual(recent_drinks(date(2026, 12, 7), folder, folder), ["Drink 1", "Drink 2", "Drink 3"])
+            self.assertEqual(recent_drinks(date(2026, 12, 7), folder, folder), ["Drink 2", "Drink 3"])
 
 
 class VarietyRuleTests(OfflineCase):

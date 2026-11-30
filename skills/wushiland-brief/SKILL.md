@@ -8,7 +8,7 @@ description: Plan weekly short-video briefs for a Pittsburgh tea shop. Use when 
 1. Learn the week: calendar, season and menu.
 2. Look at trend evidence before mentioning any trend.
 3. Give each brief a different format and drink. When the task lists this week's drinks, choose from
-   them, prefer popular ones that suit the week, and include a fruit tea or Yakult drink.
+   them the ones that best suit the week and the video idea.
    Make at least one brief explain a drink or an ordering choice (sweetness, ice, topping) to a
    first-time customer, using only what the menu tool returns.
    Open each brief on a different idea.

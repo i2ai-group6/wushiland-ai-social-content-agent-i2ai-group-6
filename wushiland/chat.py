@@ -100,13 +100,13 @@ def evidence_from(result):
             "trend_reviews": result.get("trend_reviews", [])}
 
 
-def recent_briefs(start, runtime=None, shared=None):
-    """Briefs planned for the three weeks before this one."""
+def recent_briefs(start, runtime=None, shared=None, weeks=3):
+    """Briefs planned for the weeks just before this one."""
     reports = {}
     for folder in (Path(shared or ROOT / "shared"), Path(runtime or ROOT / "runtime")):
         for path in (folder / "reports").glob("week-*.json"):
             reports[path.name] = path
-    earlier = sorted(name for name in reports if name < f"week-{start}.json")[-3:]
+    earlier = sorted(name for name in reports if name < f"week-{start}.json")[-weeks:]
     briefs = []
     for name in earlier:
         try:
@@ -123,8 +123,9 @@ def recent_ideas(start, runtime=None, shared=None):
 
 
 def recent_drinks(start, runtime=None, shared=None):
-    """Drinks planned recently."""
-    return sorted({brief["product"] for brief in recent_briefs(start, runtime, shared) if "product" in brief})
+    """Drinks planned in the last two weeks."""
+    return sorted({brief["product"] for brief in recent_briefs(start, runtime, shared, weeks=2)
+                   if "product" in brief})
 
 
 def latest_result(runtime=None, shared=None, today=None):

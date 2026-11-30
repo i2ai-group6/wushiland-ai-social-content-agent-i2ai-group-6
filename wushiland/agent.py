@@ -15,11 +15,8 @@ DAY = timedelta(days=1)
 MAX_BRIEFS = 5
 # Templates are weaker than agent drafts, so they only top up a plan below this.
 MIN_BRIEFS = 3
-# The weekly drink shortlist. Popular drinks, marked with a crown on the menu, are drawn more often.
-SHORTLIST_SIZE = 8
-POPULAR_WEIGHT = 3
-PER_CATEGORY = 2
-LIGHT_CATEGORIES = ("Fresh Fruit Tea", "Yakult Drinks")
+# Each week also offers a few drinks that the menu does not mark as popular.
+OTHER_DRINKS = 3
 HOLIDAYS = {"Thanksgiving", "Christmas Day", "New Year's Day", "Independence Day"}
 FORMATS = {
     "routine": ("Three stops, one tea break", "Cut from the outing to the storefront to the first sip."),
@@ -136,21 +133,16 @@ def seasonal_catalog(catalog, weather):
 
 
 def week_drinks(start, catalog, recent=()):
-    """This week's shortlist: a weighted draw from the menu without recently planned drinks.
-    The same week and history always give the same list."""
+    """The drinks the agent may choose from this week: every popular drink (a crown on the menu)
+    and a few others drawn by lot, without recently planned drinks. The same week and history
+    always give the same list."""
     draw = random.Random(str(start))
     pool = [product for product in catalog if product["name"] not in set(recent)]
-    # A weighted shuffle: a higher weight tends to land nearer the front.
-    pool.sort(key=lambda product: draw.random() ** (1 / (POPULAR_WEIGHT if product.get("popular") else 1)),
-              reverse=True)
-    chosen, counts = [], {}
-    for product in pool:
-        if len(chosen) < SHORTLIST_SIZE and counts.get(product["category"], 0) < PER_CATEGORY:
-            chosen.append(product)
-            counts[product["category"]] = counts.get(product["category"], 0) + 1
-    if chosen and not any(product["category"] in LIGHT_CATEGORIES for product in chosen):
-        light = [product for product in pool if product["category"] in LIGHT_CATEGORIES]
-        chosen[-1:] = light[:1] or chosen[-1:]
+    popular = [product for product in pool if product.get("popular")]
+    others = [product for product in pool if not product.get("popular")]
+    chosen = popular + draw.sample(others, min(OTHER_DRINKS, len(others)))
+    # Mixed order, so no category always comes first.
+    draw.shuffle(chosen)
     return [{"name": product["name"], "category": product["category"], "popular": bool(product.get("popular"))}
             for product in chosen]
 

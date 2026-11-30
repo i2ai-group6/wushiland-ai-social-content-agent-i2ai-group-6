@@ -57,7 +57,7 @@ def run_generate(args):
     for offset in range(args.weeks):
         start = week_start(today, offset + 1)
         with saved_data():
-            planner = AgentPlanner(recent_ideas=planned, recent_drinks=drinks[-15:]) if has_key else None
+            planner = AgentPlanner(recent_ideas=planned, recent_drinks=drinks[-10:]) if has_key else None
             result = generate(start, as_of=today, planner=planner,
                               reviewer=review_trends if has_key else None,
                               critic=score_briefs if has_key else None,
