@@ -8,10 +8,10 @@
   ],
   "alerts": [],
   "last_run": {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "status": "loaded",
     "qualifying": 2,
-    "new": 1,
+    "new": 0,
     "warming_up": true
   }
 }

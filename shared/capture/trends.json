@@ -1,6 +1,6 @@
 {
   "mode": "live",
-  "generated_at": "2026-11-28T02:57:04.434145+00:00",
+  "generated_at": "2026-12-01T03:19:07.784401+00:00",
   "source_kind": "apify",
   "discovery_method": "Apify search of a few tea-related terms on TikTok and Instagram",
   "sampling_limitations": [
@@ -224,35 +224,6 @@
       "platform": "tiktok",
       "provider": "apify",
       "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@coolaivideos03/video/7710639300680961313/",
-      "creator": "coolaivideos03",
-      "title": "Mom, everyone in the school keeps drinking  my boba tea.....\n\n#madewithcantina #aistory #fruitstory ",
-      "description": "Mom, everyone in the school keeps drinking  my boba tea.....\n\n#madewithcantina #aistory #fruitstory #fruitdrama #brainrot",
-      "published_at": "2026-11-21T14:58:35+00:00",
-      "observed_at": "2026-11-28T01:36:43.262781+00:00",
-      "duration_seconds": 52.917,
-      "metrics": {
-        "plays": 121902.0,
-        "likes": 2756.0,
-        "comments": 98.0,
-        "shares": 150.0,
-        "saves": 908.0
-      },
-      "hashtags": [
-        "aistory",
-        "brainrot",
-        "fruitdrama",
-        "fruitstory",
-        "madewithcantina"
-      ],
-      "music_id": "7530843825554590469",
-      "language": "en",
-      "country": "GB"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
       "source_url": "https://www.tiktok.com/@infamous.boba/video/7712269566784703758/",
       "creator": "infamous.boba",
       "title": "Making random things😋 #infamousboba #boba #bobalove #trending #Foodie ",
@@ -275,35 +246,6 @@
         "trending"
       ],
       "music_id": "7685314610840389673",
-      "language": "en",
-      "country": "US"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@coolbobatearanter/video/7711093768945962253/",
-      "creator": "coolbobatearanter",
-      "title": "i hope i don’t get cancelled for this shit😰 #boba #rant #long #asmr #christmas ",
-      "description": "i hope i don’t get cancelled for this shit😰 #boba #rant #long #asmr #christmas ",
-      "published_at": "2026-11-22T20:22:25+00:00",
-      "observed_at": "2026-11-28T02:57:04.434145+00:00",
-      "duration_seconds": 11.434,
-      "metrics": {
-        "plays": 219058.0,
-        "likes": 422.0,
-        "comments": 42.0,
-        "shares": 19.0,
-        "saves": 107.0
-      },
-      "hashtags": [
-        "asmr",
-        "boba",
-        "christmas",
-        "long",
-        "rant"
-      ],
-      "music_id": "7390487074740882209",
       "language": "en",
       "country": "US"
     },
@@ -392,35 +334,6 @@
       "platform": "tiktok",
       "provider": "apify",
       "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@sofia_loves_skz/video/7711117572875324685/",
-      "creator": "sofia_loves_skz",
-      "title": "I love my boba💞 #xybca #boba #jungwon #fypシ #viral ",
-      "description": "I love my boba💞 #xybca #boba #jungwon #fypシ #viral ",
-      "published_at": "2026-11-22T21:54:50+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 15.0,
-      "metrics": {
-        "plays": 137.0,
-        "likes": 30.0,
-        "comments": 4.0,
-        "shares": 27.0,
-        "saves": 0.0
-      },
-      "hashtags": [
-        "boba",
-        "fypシ",
-        "jungwon",
-        "viral",
-        "xybca"
-      ],
-      "music_id": "7711117619499207455",
-      "language": "en",
-      "country": "US"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
       "source_url": "https://www.tiktok.com/@ghalia.61/video/7712841632835538196/",
       "creator": "ghalia.61",
       "title": "November 25 a special day\\ud83c\\udf70\n#Vlog #فلوق #جدة \n@The Boba Bar ",
@@ -448,42 +361,19 @@
       "platform": "tiktok",
       "provider": "apify",
       "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@pinkiepieloverlol/video/7711177246593109261/",
-      "creator": "pinkiepieloverlol",
-      "title": "Visit west side boba yall",
-      "description": "Visit west side boba yall",
-      "published_at": "2026-11-23T01:46:22+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 8.939,
-      "metrics": {
-        "plays": 3538.0,
-        "likes": 193.0,
-        "comments": 2.0,
-        "shares": 19.0,
-        "saves": 28.0
-      },
-      "hashtags": [],
-      "music_id": "6548490466554287119",
-      "language": "en",
-      "country": "US"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
       "source_url": "https://www.tiktok.com/@mochichi.official/video/7712357659134922015/",
       "creator": "mochichi.official",
       "title": "The REAL bubble tea is here! 🧋 A double treat for your hands and ears! 💗 #BubbleTea #StressBallASMR ",
       "description": "The REAL bubble tea is here! 🧋 A double treat for your hands and ears! 💗 #BubbleTea #StressBallASMR #SatisfyingASMR #CrunchyASMR #OddlySatisfying#BlackFriday#blackfridayshopping#blackfridayshoppingdeals#blackfridaysale",
       "published_at": "2026-11-26T06:06:51+00:00",
-      "observed_at": "2026-11-28T02:57:04.434145+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
       "duration_seconds": 22.134,
       "metrics": {
-        "plays": 231527.0,
-        "likes": 8045.0,
-        "comments": 53.0,
-        "shares": 1436.0,
-        "saves": 1444.0
+        "plays": 286359.0,
+        "likes": 9690.0,
+        "comments": 67.0,
+        "shares": 1869.0,
+        "saves": 1717.0
       },
       "hashtags": [
         "blackfriday",
@@ -532,63 +422,6 @@
       "platform": "tiktok",
       "provider": "apify",
       "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@bobatguy/video/7710472359261555981/",
-      "creator": "bobatguy",
-      "title": "Save this video, so you won’t lose it again😁 #creatorsearchinsights #boba #Recipe #bobashop ",
-      "description": "Save this video, so you won’t lose it again😁 #creatorsearchinsights #boba #Recipe #bobashop ",
-      "published_at": "2026-11-21T04:10:52+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 60.139,
-      "metrics": {
-        "plays": 16964.0,
-        "likes": 782.0,
-        "comments": 7.0,
-        "shares": 72.0,
-        "saves": 254.0
-      },
-      "hashtags": [
-        "boba",
-        "bobashop",
-        "creatorsearchinsights",
-        "recipe"
-      ],
-      "music_id": "7616268122510739507",
-      "language": "en",
-      "country": "US"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@bobatguy/video/7710811463853559053/",
-      "creator": "bobatguy",
-      "title": "Who likes matcha boba 🍵🧋 #creatorsearchinsights #matchaboba #boba #matcha #bobashop ",
-      "description": "Who likes matcha boba 🍵🧋 #creatorsearchinsights #matchaboba #boba #matcha #bobashop ",
-      "published_at": "2026-11-22T02:06:56+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 11.679,
-      "metrics": {
-        "plays": 5903.0,
-        "likes": 135.0,
-        "comments": 4.0,
-        "shares": 9.0,
-        "saves": 10.0
-      },
-      "hashtags": [
-        "boba",
-        "bobashop",
-        "creatorsearchinsights",
-        "matcha",
-        "matchaboba"
-      ],
-      "music_id": "7679660897397803009",
-      "language": "en",
-      "country": "US"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
       "source_url": "https://www.tiktok.com/@eduardoshow05/video/7712829840294038802/",
       "creator": "eduardoshow05",
       "title": "\\\n\n\n: #Siguatepeque #NavidadEnSiguatepeque #BKindBobaAndTea #Honduras #TurismoHonduras ",
@@ -613,35 +446,6 @@
       "music_id": "7712829922465614599",
       "language": "es",
       "country": "HN"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@greenmoonwitch/video/7711375266911636767/",
-      "creator": "greenmoonwitch",
-      "title": "Bubble tea, my favorite thing\n#witchcraft #witch #witchesoftiktok #witchyvibes #365daysofbeingawitch",
-      "description": "Bubble tea, my favorite thing\n#witchcraft #witch #witchesoftiktok #witchyvibes #365daysofbeingawitch",
-      "published_at": "2026-11-23T14:34:56+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 15.304,
-      "metrics": {
-        "plays": 130.0,
-        "likes": 9.0,
-        "comments": 1.0,
-        "shares": 0.0,
-        "saves": 5.0
-      },
-      "hashtags": [
-        "365daysofbeingawitch",
-        "witch",
-        "witchcraft",
-        "witchesoftiktok",
-        "witchyvibes"
-      ],
-      "music_id": "7711375380518538015",
-      "language": "en",
-      "country": "US"
     },
     {
       "platform": "tiktok",
@@ -698,35 +502,6 @@
       "platform": "tiktok",
       "provider": "apify",
       "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@ochabubbletea16/video/7709731086921633030/",
-      "creator": "ochabubbletea16",
-      "title": "လိုက်ဖက်တဲ့အတွဲစပ်ဆိုတာ UBE နဲ့ Matcha အရောဆိုတာ သိကြလား 🤭💜 #Ocha #OchaBubbleTea #UBE_Matcha #Murasa",
-      "description": "လိုက်ဖက်တဲ့အတွဲစပ်ဆိုတာ UBE နဲ့ Matcha အရောဆိုတာ သိကြလား 🤭💜 #Ocha #OchaBubbleTea #UBE_Matcha #Murasaki_Harmony #fyp ",
-      "published_at": "2026-11-23T12:30:00+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 23.8,
-      "metrics": {
-        "plays": 30512.0,
-        "likes": 1924.0,
-        "comments": 22.0,
-        "shares": 368.0,
-        "saves": 140.0
-      },
-      "hashtags": [
-        "fyp",
-        "murasaki_harmony",
-        "ocha",
-        "ochabubbletea",
-        "ube_matcha"
-      ],
-      "music_id": "7709731119059225362",
-      "language": "my",
-      "country": "MM"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
       "source_url": "https://www.tiktok.com/@bujizantea666/video/7712364240346074382/",
       "creator": "bujizantea666",
       "title": "Have you ever seen popcorn bubble tea? #bubbletea #bobamilktearecipes #bobashop#tearawmaterials",
@@ -773,35 +548,6 @@
       "music_id": "7712025476726410006",
       "language": "un",
       "country": "SE"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@bubbleteahouse.scz/video/7711017536787123464/",
-      "creator": "bubbleteahouse.scz",
-      "title": "El sabor de nuestra tierra en un solo vaso 🌴✨ Achachairú fresco, el toque cremoso de la leche conden",
-      "description": "El sabor de nuestra tierra en un solo vaso 🌴✨ Achachairú fresco, el toque cremoso de la leche condensada y explosiones de maracuyá. ¿Te animas a probarlo? 🤤🧋#BubbleTeahouse #Achachairu #SantaCruzBolivia #BobaTea #PoppingBoba     ",
-      "published_at": "2026-11-22T15:26:23+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 10.027,
-      "metrics": {
-        "plays": 25553.0,
-        "likes": 2217.0,
-        "comments": 6.0,
-        "shares": 219.0,
-        "saves": 238.0
-      },
-      "hashtags": [
-        "achachairu",
-        "bobatea",
-        "bubbleteahouse",
-        "poppingboba",
-        "santacruzbolivia"
-      ],
-      "music_id": "7711017571852143381",
-      "language": "es",
-      "country": "BO"
     },
     {
       "platform": "tiktok",
@@ -857,34 +603,6 @@
       "music_id": "7038423565703596826",
       "language": "un",
       "country": "MY"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@bubbleblissandtreats/video/7710695394237402375/",
-      "creator": "bubbleblissandtreats",
-      "title": "POV: You said “surprise me” \\ud83d\\ude2d\\ud83c\\udf53\\ud83e\\uddcb\nWe understood the assignment \\ud83d",
-      "description": "POV: You said “surprise me” \\ud83d\\ude2d\\ud83c\\udf53\\ud83e\\uddcb\nWe understood the assignment \\ud83d\\ude2d\\ud83d\\udc97\n\n#bubbletea #boba #strawberryboba #tiktoknigeria ",
-      "published_at": "2026-11-21T18:36:19+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 7.134,
-      "metrics": {
-        "plays": 5352.0,
-        "likes": 900.0,
-        "comments": 3.0,
-        "shares": 3.0,
-        "saves": 17.0
-      },
-      "hashtags": [
-        "boba",
-        "bubbletea",
-        "strawberryboba",
-        "tiktoknigeria"
-      ],
-      "music_id": "7710695428471835444",
-      "language": "en",
-      "country": "NG"
     },
     {
       "platform": "tiktok",
@@ -951,14 +669,14 @@
       "title": "#letsgetbubbletea #bubbletea #funny #dontletthisflop ",
       "description": "#letsgetbubbletea #bubbletea #funny #dontletthisflop ",
       "published_at": "2026-11-26T22:12:54+00:00",
-      "observed_at": "2026-11-28T02:57:04.434145+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
       "duration_seconds": 40.843,
       "metrics": {
-        "plays": 261833.0,
-        "likes": 40838.0,
-        "comments": 776.0,
-        "shares": 8317.0,
-        "saves": 3519.0
+        "plays": 388652.0,
+        "likes": 63014.0,
+        "comments": 1019.0,
+        "shares": 12297.0,
+        "saves": 5200.0
       },
       "hashtags": [
         "bubbletea",
@@ -969,90 +687,6 @@
       "music_id": "7712611792387640077",
       "language": "un",
       "country": "US"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@doublehonlineshop0/video/7711321029674585396/",
-      "creator": "doublehonlineshop0",
-      "title": "#h2bubbletea #缅甸🇲🇲当阳တန့်ယန်းမြို့ #trending #fyp ",
-      "description": "#h2bubbletea #缅甸🇲🇲当阳တန့်ယန်းမြို့ #trending #fyp ",
-      "published_at": "2026-11-23T11:04:08+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 17.634,
-      "metrics": {
-        "plays": 14719.0,
-        "likes": 1100.0,
-        "comments": 20.0,
-        "shares": 257.0,
-        "saves": 75.0
-      },
-      "hashtags": [
-        "fyp",
-        "h2bubbletea",
-        "trending",
-        "缅甸"
-      ],
-      "music_id": "7556271440757476103",
-      "language": "un",
-      "country": "MM"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@basanti.adhikary/video/7710775068263058702/",
-      "creator": "basanti.adhikary",
-      "title": "Milk Tea ☕️ #tea #milktea #viral #foryoupage #tiktokchef ",
-      "description": "Milk Tea ☕️ #tea #milktea #viral #foryoupage #tiktokchef ",
-      "published_at": "2026-11-21T23:45:51+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 43.42,
-      "metrics": {
-        "plays": 3183.0,
-        "likes": 94.0,
-        "comments": 11.0,
-        "shares": 13.0,
-        "saves": 5.0
-      },
-      "hashtags": [
-        "foryoupage",
-        "milktea",
-        "tea",
-        "tiktokchef",
-        "viral"
-      ],
-      "music_id": "7696207275711187734",
-      "language": "en",
-      "country": "US"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@minmin_by_lita/video/7711228969164508436/",
-      "creator": "minmin_by_lita",
-      "title": "#milktea#fulltopping#តាខ្មៅ ",
-      "description": "#milktea#fulltopping#តាខ្មៅ ",
-      "published_at": "2026-11-23T05:06:50+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 15.067,
-      "metrics": {
-        "plays": 24212.0,
-        "likes": 806.0,
-        "comments": 32.0,
-        "shares": 120.0,
-        "saves": 32.0
-      },
-      "hashtags": [
-        "fulltopping",
-        "milktea",
-        "ត"
-      ],
-      "music_id": "7635149587681921800",
-      "language": "un",
-      "country": "KH"
     },
     {
       "platform": "tiktok",
@@ -1087,48 +721,19 @@
       "platform": "tiktok",
       "provider": "apify",
       "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@floral.milk.tea.d/video/7711221186008468742/",
-      "creator": "floral.milk.tea.d",
-      "title": "#floralmilkteaanddessert #viral #fyp #milktea #drink ",
-      "description": "#floralmilkteaanddessert #viral #fyp #milktea #drink ",
-      "published_at": "2026-11-23T04:36:42+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 17.6,
-      "metrics": {
-        "plays": 361713.0,
-        "likes": 33792.0,
-        "comments": 136.0,
-        "shares": 9180.0,
-        "saves": 1651.0
-      },
-      "hashtags": [
-        "drink",
-        "floralmilkteaanddessert",
-        "fyp",
-        "milktea",
-        "viral"
-      ],
-      "music_id": "7709730163076582145",
-      "language": "un",
-      "country": "KH"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
       "source_url": "https://www.tiktok.com/@sierraactually/video/7712268009494039838/",
       "creator": "sierraactually",
       "title": "Trying out @Chào TeaHouse ! I love milk tea and boba so I was really eager to try this place out! Th",
       "description": "Trying out @Chào TeaHouse ! I love milk tea and boba so I was really eager to try this place out! Their homemade milk tea is so flavorful and satisfying, for all my lactose sensitive girls I didn’t have any reaction! The osmanthus tea was wonderful as well, definitely a bit on the sweeter side and overall so refreshing. If you want to place an order reach out to them! \n\n#slcfoodie #slccoffee #slc #slcboba ",
       "published_at": "2026-11-26T00:18:53+00:00",
-      "observed_at": "2026-11-28T01:36:43.262781+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
       "duration_seconds": 84.034,
       "metrics": {
-        "plays": 342.0,
-        "likes": 18.0,
+        "plays": 378.0,
+        "likes": 19.0,
         "comments": 2.0,
         "shares": 15.0,
-        "saves": 3.0
+        "saves": 4.0
       },
       "hashtags": [
         "slc",
@@ -1137,83 +742,6 @@
         "slcfoodie"
       ],
       "music_id": "7634394594621835302",
-      "language": "en",
-      "country": "US"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@mo.mo.fooddrink.ns/video/7710946816073764117/",
-      "creator": "mo.mo.fooddrink.ns",
-      "title": "#longlongmilktea🧋 #milkintea #trending#fyp#tiktok",
-      "description": "#longlongmilktea🧋 #milkintea #trending#fyp#tiktok",
-      "published_at": "2026-11-22T10:51:57+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 46.834,
-      "metrics": {
-        "plays": 34627.0,
-        "likes": 1058.0,
-        "comments": 8.0,
-        "shares": 217.0,
-        "saves": 35.0
-      },
-      "hashtags": [
-        "fyp",
-        "longlongmilktea",
-        "milkintea",
-        "tiktok",
-        "trending"
-      ],
-      "music_id": "7550194305437715221",
-      "language": "un",
-      "country": "MM"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@mynameis5w0rd/video/7711106150565039391/",
-      "creator": "mynameis5w0rd",
-      "title": "More Thai milk tea please. 🦇#mbv ",
-      "description": "More Thai milk tea please. 🦇#mbv ",
-      "published_at": "2026-11-22T21:10:25+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 8.7,
-      "metrics": {
-        "plays": 377.0,
-        "likes": 37.0,
-        "comments": 6.0,
-        "shares": 1.0,
-        "saves": 0.0
-      },
-      "hashtags": [
-        "mbv"
-      ],
-      "music_id": "6800870237135735558",
-      "language": "en",
-      "country": "US"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@anniesoupy/video/7711112881470852382/",
-      "creator": "anniesoupy",
-      "title": "Replying to @Daoniam recipe for 2 servings!! ",
-      "description": "Replying to @Daoniam recipe for 2 servings!! ",
-      "published_at": "2026-11-22T21:36:35+00:00",
-      "observed_at": "2026-11-28T01:36:43.262781+00:00",
-      "duration_seconds": 27.867,
-      "metrics": {
-        "plays": 11255.0,
-        "likes": 881.0,
-        "comments": 15.0,
-        "shares": 43.0,
-        "saves": 199.0
-      },
-      "hashtags": [],
-      "music_id": "7711112910433110815",
       "language": "en",
       "country": "US"
     },
@@ -1245,34 +773,6 @@
       "music_id": "7709427649886915349",
       "language": "en",
       "country": "AU"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@smileycupboba/video/7711447950366379294/",
-      "creator": "smileycupboba",
-      "title": "Order a classic milk teas between today ( November 23rd and November 25th and only pay $5 for a medi",
-      "description": "Order a classic milk teas between today ( November 23rd and November 25th and only pay $5 for a medium classic milk teas) boba not included in purchase. Brown sugar drizzle and other toppings additional cost #thankagivingdeal #classic #smileycupboba #viralditiktok ",
-      "published_at": "2026-11-23T19:16:52+00:00",
-      "observed_at": "2026-11-28T01:36:43.262781+00:00",
-      "duration_seconds": 8.034,
-      "metrics": {
-        "plays": 359.0,
-        "likes": 11.0,
-        "comments": 0.0,
-        "shares": 2.0,
-        "saves": 1.0
-      },
-      "hashtags": [
-        "classic",
-        "smileycupboba",
-        "thankagivingdeal",
-        "viralditiktok"
-      ],
-      "music_id": "7711207594627140365",
-      "language": "en",
-      "country": "US"
     },
     {
       "platform": "tiktok",
@@ -1311,14 +811,14 @@
       "title": "Hopefully it will come. #milktea #asmr #barista #coffee #matcha ",
       "description": "Hopefully it will come. #milktea #asmr #barista #coffee #matcha ",
       "published_at": "2026-11-25T03:53:39+00:00",
-      "observed_at": "2026-11-28T01:36:43.262781+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
       "duration_seconds": 127.687,
       "metrics": {
-        "plays": 37900.0,
-        "likes": 2189.0,
+        "plays": 42659.0,
+        "likes": 2422.0,
         "comments": 12.0,
-        "shares": 119.0,
-        "saves": 150.0
+        "shares": 128.0,
+        "saves": 155.0
       },
       "hashtags": [
         "asmr",
@@ -1386,35 +886,6 @@
       "platform": "tiktok",
       "provider": "apify",
       "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@jenna..flowers/video/7710782880519179533/",
-      "creator": "jenna..flowers",
-      "title": "this tasted so creamy and delicious 🧋🤎 #foryou #fyp #dunkin #drinkidea #milktea ",
-      "description": "this tasted so creamy and delicious 🧋🤎 #foryou #fyp #dunkin #drinkidea #milktea ",
-      "published_at": "2026-11-22T00:16:09+00:00",
-      "observed_at": "2026-11-27T20:04:03.711420+00:00",
-      "duration_seconds": 61.867,
-      "metrics": {
-        "plays": 92398.0,
-        "likes": 9664.0,
-        "comments": 56.0,
-        "shares": 737.0,
-        "saves": 2965.0
-      },
-      "hashtags": [
-        "drinkidea",
-        "dunkin",
-        "foryou",
-        "fyp",
-        "milktea"
-      ],
-      "music_id": "6732337302426617858",
-      "language": "en",
-      "country": "US"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
       "source_url": "https://www.tiktok.com/@double07.drew/video/7712937544974863637/",
       "creator": "double07.drew",
       "title": "I passed through @streetbobaofficial new location at Dansoman to have my lunch and it was amazing \\u",
@@ -1449,14 +920,14 @@
       "title": "#shabellow10 #boba ",
       "description": "#shabellow10 #boba ",
       "published_at": "2026-11-27T23:03:56+00:00",
-      "observed_at": "2026-11-28T02:57:04.434145+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
       "duration_seconds": 40.734,
       "metrics": {
-        "plays": 56213.0,
-        "likes": 4867.0,
-        "comments": 159.0,
-        "shares": 833.0,
-        "saves": 520.0
+        "plays": 715257.0,
+        "likes": 77287.0,
+        "comments": 880.0,
+        "shares": 10538.0,
+        "saves": 6812.0
       },
       "hashtags": [
         "boba",
@@ -1702,11 +1173,11 @@
       "title": "Anything for you! #bobatea #milktea #bubbletea #fyp #zerooneice",
       "description": "Anything for you! #bobatea #milktea #bubbletea #fyp #zerooneice",
       "published_at": "2026-11-26T06:32:36+00:00",
-      "observed_at": "2026-11-28T02:57:04.434145+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
       "duration_seconds": 18.134,
       "metrics": {
-        "plays": 7510.0,
-        "likes": 123.0,
+        "plays": 7603.0,
+        "likes": 125.0,
         "comments": 14.0,
         "shares": 2.0,
         "saves": 33.0
@@ -1750,64 +1221,6 @@
       "music_id": "7224239257694227227",
       "language": "en",
       "country": "ES"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@dr_juice1/video/7711125116356234517/",
-      "creator": "dr_juice1",
-      "title": "#cotedivoire🇨🇮 #yopougon🇨🇮🎶 #tiktokabidjan🇨🇮 #abidjan225🇨🇮 #bubbletea @Petit Paris ",
-      "description": "#cotedivoire🇨🇮 #yopougon🇨🇮🎶 #tiktokabidjan🇨🇮 #abidjan225🇨🇮 #bubbletea @Petit Paris ",
-      "published_at": "2026-11-22T22:23:53+00:00",
-      "observed_at": "2026-11-28T01:36:43.262781+00:00",
-      "duration_seconds": 25.067,
-      "metrics": {
-        "plays": 40938.0,
-        "likes": 2335.0,
-        "comments": 46.0,
-        "shares": 105.0,
-        "saves": 162.0
-      },
-      "hashtags": [
-        "abidjan225",
-        "bubbletea",
-        "cotedivoire",
-        "tiktokabidjan",
-        "yopougon"
-      ],
-      "music_id": "7679513664696732424",
-      "language": "un",
-      "country": "CI"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@kayz_boba/video/7711477749000506654/",
-      "creator": "kayz_boba",
-      "title": "in the end we got to one of our most popular drinks\\ud83d\\ude05\n✨a brown sugar fresh milk with tapio",
-      "description": "in the end we got to one of our most popular drinks\\ud83d\\ude05\n✨a brown sugar fresh milk with tapioca pearls and maple cold foam!\\ud83e\\uddcb✨\n\n#funny #bubbletea #bobashop #cafe #upstateny ",
-      "published_at": "2026-11-23T21:12:26+00:00",
-      "observed_at": "2026-11-28T01:36:43.262781+00:00",
-      "duration_seconds": 98.067,
-      "metrics": {
-        "plays": 1138.0,
-        "likes": 96.0,
-        "comments": 3.0,
-        "shares": 0.0,
-        "saves": 1.0
-      },
-      "hashtags": [
-        "bobashop",
-        "bubbletea",
-        "cafe",
-        "funny",
-        "upstateny"
-      ],
-      "music_id": "7711477793233750798",
-      "language": "en",
-      "country": "US"
     },
     {
       "platform": "tiktok",
@@ -1866,34 +1279,6 @@
       "music_id": "7335818503062473474",
       "language": "en",
       "country": "US"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@maxingoutstats/video/7711266233814928661/",
-      "creator": "maxingoutstats",
-      "title": "The BEST boba order, feel free to try and change my mind…\n\n#boba #bubbletea #pearls #gongcha",
-      "description": "The BEST boba order, feel free to try and change my mind…\n\n#boba #bubbletea #pearls #gongcha",
-      "published_at": "2026-11-23T07:31:28+00:00",
-      "observed_at": "2026-11-28T01:36:43.262781+00:00",
-      "duration_seconds": 37.406,
-      "metrics": {
-        "plays": 48639.0,
-        "likes": 2285.0,
-        "comments": 22.0,
-        "shares": 275.0,
-        "saves": 365.0
-      },
-      "hashtags": [
-        "boba",
-        "bubbletea",
-        "gongcha",
-        "pearls"
-      ],
-      "music_id": "7711266308733668104",
-      "language": "en",
-      "country": "AU"
     },
     {
       "platform": "tiktok",
@@ -2033,33 +1418,6 @@
       "music_id": "6873518662561564674",
       "language": "id",
       "country": "ID"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@jasmintea_/video/7710747648071879950/",
-      "creator": "jasmintea_",
-      "title": "this boba was alr 15% sweet but if it was more i would add 2 shots of espresso bc it would even out ",
-      "description": "this boba was alr 15% sweet but if it was more i would add 2 shots of espresso bc it would even out the bitterness still! also play w ratios depending on how much leftover you have #milktea #morningdrink #morningtea ",
-      "published_at": "2026-11-21T21:59:23+00:00",
-      "observed_at": "2026-11-28T01:36:43.262781+00:00",
-      "duration_seconds": 28.467,
-      "metrics": {
-        "plays": 22710.0,
-        "likes": 586.0,
-        "comments": 23.0,
-        "shares": 68.0,
-        "saves": 32.0
-      },
-      "hashtags": [
-        "milktea",
-        "morningdrink",
-        "morningtea"
-      ],
-      "music_id": "7690674087311477535",
-      "language": "en",
-      "country": "US"
     },
     {
       "platform": "tiktok",
@@ -2316,58 +1674,6 @@
       "platform": "tiktok",
       "provider": "apify",
       "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@bbere_807/video/7711208930147372302/",
-      "creator": "bbere_807",
-      "title": "And he was getting that “ponte las pilas” talk😭",
-      "description": "And he was getting that “ponte las pilas” talk😭",
-      "published_at": "2026-11-23T03:49:22+00:00",
-      "observed_at": "2026-11-28T02:57:04.434145+00:00",
-      "duration_seconds": 8.767,
-      "metrics": {
-        "plays": 803840.0,
-        "likes": 142615.0,
-        "comments": 268.0,
-        "shares": 9047.0,
-        "saves": 6261.0
-      },
-      "hashtags": [],
-      "music_id": "7601137889958709249",
-      "language": "en",
-      "country": "US"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@little_loloo7/video/7711423828169100558/",
-      "creator": "little_loloo7",
-      "title": "Peace, love, boba #bobatea #fyp #viral #justgirlythings #funday ",
-      "description": "Peace, love, boba #bobatea #fyp #viral #justgirlythings #funday ",
-      "published_at": "2026-11-23T17:43:34+00:00",
-      "observed_at": "2026-11-28T02:57:04.434145+00:00",
-      "duration_seconds": 15.022,
-      "metrics": {
-        "plays": 309.0,
-        "likes": 8.0,
-        "comments": 1.0,
-        "shares": 0.0,
-        "saves": 2.0
-      },
-      "hashtags": [
-        "bobatea",
-        "funday",
-        "fyp",
-        "justgirlythings",
-        "viral"
-      ],
-      "music_id": "7424397908848167712",
-      "language": "en",
-      "country": "US"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
       "source_url": "https://www.tiktok.com/@jolin_london_2026/video/7712560463342554390/",
       "creator": "jolin_london_2026",
       "title": "Ad | £2 bubble tea is BACK in London?! \\ud83e\\uddcb\\ud83d\\udd25\n\n@Aunteajenny_UK is celebrating its ",
@@ -2392,35 +1698,6 @@
       "music_id": "7712560534138194710",
       "language": "en",
       "country": "GB"
-    },
-    {
-      "platform": "tiktok",
-      "provider": "apify",
-      "is_fixture": false,
-      "source_url": "https://www.tiktok.com/@mondeanimal28/video/7710521748969590048/",
-      "creator": "mondeanimal28",
-      "title": "Au sud de la Chine, un thé aux perles qui a 300 ans d'histoire \\ud83e\\uddcb✨\n\nPas de poudre en sache",
-      "description": "Au sud de la Chine, un thé aux perles qui a 300 ans d'histoire \\ud83e\\uddcb✨\n\nPas de poudre en sachet. Pas de machine.\nUne racine de manioc pilée, moulue à la meule, filtrée, lavée, séchée, puis roulée à la main, une par une...\nPuis plongée dans l'eau chaude, refroidie, et versée dans un thé au lait caramélisé.\n\nSi tu regardes ça depuis la France, tu vas être surpris. Tout commence avec une simple racine.\n\nTu boirais ce bubble tea fait maison ? Dis-le en commentaire \\ud83d\\udc47\n\n#chine #bubbletea #theaulait #perles #manioc      ",
-      "published_at": "2026-11-21T07:22:34+00:00",
-      "observed_at": "2026-11-28T02:57:04.434145+00:00",
-      "duration_seconds": 142.802,
-      "metrics": {
-        "plays": 52080.0,
-        "likes": 2127.0,
-        "comments": 32.0,
-        "shares": 45.0,
-        "saves": 242.0
-      },
-      "hashtags": [
-        "bubbletea",
-        "chine",
-        "manioc",
-        "perles",
-        "theaulait"
-      ],
-      "music_id": "7710521806808959777",
-      "language": "fr",
-      "country": "TG"
     },
     {
       "platform": "tiktok",
@@ -2557,6 +1834,1094 @@
       "music_id": null,
       "language": null,
       "country": null
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@bubbleology/video/7712107671700196630/",
+      "creator": "bubbleology",
+      "title": "send this to your tapioca-obsessed bestie 😭 #milktea #tapioca #bubbleology #bubbletea #boba ",
+      "description": "send this to your tapioca-obsessed bestie 😭 #milktea #tapioca #bubbleology #bubbletea #boba ",
+      "published_at": "2026-11-25T13:56:39+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 12.4,
+      "metrics": {
+        "plays": 1840.0,
+        "likes": 85.0,
+        "comments": 5.0,
+        "shares": 19.0,
+        "saves": 8.0
+      },
+      "hashtags": [
+        "boba",
+        "bubbleology",
+        "bubbletea",
+        "milktea",
+        "tapioca"
+      ],
+      "music_id": "7712107698753489686",
+      "language": "en",
+      "country": "GB"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@stoney_choi/video/7713145735750896916/",
+      "creator": "stoney_choi",
+      "title": "Boba #mukbang #tiktokfood #challenge ",
+      "description": "Boba #mukbang #tiktokfood #challenge ",
+      "published_at": "2026-11-28T09:04:53+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 60.034,
+      "metrics": {
+        "plays": 4760013.0,
+        "likes": 181297.0,
+        "comments": 694.0,
+        "shares": 5874.0,
+        "saves": 8564.0
+      },
+      "hashtags": [
+        "challenge",
+        "mukbang",
+        "tiktokfood"
+      ],
+      "music_id": "6839757506265237505",
+      "language": "pt",
+      "country": "KR"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@its.missmochi/video/7714145396636912909/",
+      "creator": "its.missmochi",
+      "title": "my current little boba craving fix \\ud83e\\udd0esuch an easy way for me such an easy way to have boba",
+      "description": "my current little boba craving fix \\ud83e\\udd0esuch an easy way for me such an easy way to have boba at home without all the sugar\n\n-brown sugar milk tea protein, ice, cold water (or milkk), and a little brown sugar syrup on top\n\n@Boba Tea Protein dc EVA \\ud83e\\uddcb",
+      "published_at": "2026-12-01T01:44:16+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 31.509,
+      "metrics": {
+        "plays": 361.0,
+        "likes": 27.0,
+        "comments": 0.0,
+        "shares": 2.0,
+        "saves": 3.0
+      },
+      "hashtags": [],
+      "music_id": "7714145437132851999",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@itsbobatimehq/video/7712168031341792525/",
+      "creator": "itsbobatimehq",
+      "title": "why not?.. \\ud83d\\ude14\\ud83d\\udc94\n#ItsBobaTime #bobaholic #meme",
+      "description": "why not?.. \\ud83d\\ude14\\ud83d\\udc94\n#ItsBobaTime #bobaholic #meme",
+      "published_at": "2026-11-29T02:00:00+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 9.259,
+      "metrics": {
+        "plays": 319.0,
+        "likes": 17.0,
+        "comments": 1.0,
+        "shares": 0.0,
+        "saves": 1.0
+      },
+      "hashtags": [
+        "bobaholic",
+        "itsbobatime",
+        "meme"
+      ],
+      "music_id": "7712168061385591583",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@liza3003/video/7714011182968950049/",
+      "creator": "liza3003",
+      "title": "#boba #spunlayo #skibidi ",
+      "description": "#boba #spunlayo #skibidi ",
+      "published_at": "2026-11-30T17:03:13+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 15.046,
+      "metrics": {
+        "plays": 22449.0,
+        "likes": 5445.0,
+        "comments": 36.0,
+        "shares": 174.0,
+        "saves": 549.0
+      },
+      "hashtags": [
+        "boba",
+        "skibidi",
+        "spunlayo"
+      ],
+      "music_id": "7690690136106928928",
+      "language": "un",
+      "country": "DE"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@_8540954/video/7713775796703218958/",
+      "creator": "_8540954",
+      "title": "#𝓭𝓻𝓪𝓯𝓽 #𝓫𝓸𝓫𝓪 #𝓼𝓲𝓹𝓽𝓮𝓪𝓫𝓸𝓫𝓪 #𝓯𝔂𝓹 #𝓿𝓲𝓻𝓪𝓵 @SIP TEA BOBA ",
+      "description": "#𝓭𝓻𝓪𝓯𝓽 #𝓫𝓸𝓫𝓪 #𝓼𝓲𝓹𝓽𝓮𝓪𝓫𝓸𝓫𝓪 #𝓯𝔂𝓹 #𝓿𝓲𝓻𝓪𝓵 @SIP TEA BOBA ",
+      "published_at": "2026-11-30T01:50:10+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 7.267,
+      "metrics": {
+        "plays": 20.0,
+        "likes": 2.0,
+        "comments": 3.0,
+        "shares": 0.0,
+        "saves": 1.0
+      },
+      "hashtags": [
+        "𝓫𝓸𝓫𝓪",
+        "𝓭𝓻𝓪𝓯𝓽",
+        "𝓯𝔂𝓹",
+        "𝓼𝓲𝓹𝓽𝓮𝓪𝓫𝓸𝓫𝓪",
+        "𝓿𝓲𝓻𝓪𝓵"
+      ],
+      "music_id": "7708943448224598815",
+      "language": "un",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@everythingmaddie_/video/7713856485092003103/",
+      "creator": "everythingmaddie_",
+      "title": "I’m obsessed with all the Christmas decor!! Your sign to try new places✨ this boba shop was called B",
+      "description": "I’m obsessed with all the Christmas decor!! Your sign to try new places✨ this boba shop was called BC Bubble Tea in San Antonio!\\ud83d\\udc97 I got the strawberry milk tea and it was definitely 10/10\\ud83c\\udf80\n\n#sanantonio #boba #christmas #fyp",
+      "published_at": "2026-11-30T07:03:31+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 25.262,
+      "metrics": {
+        "plays": 318.0,
+        "likes": 33.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "saves": 3.0
+      },
+      "hashtags": [
+        "boba",
+        "christmas",
+        "fyp",
+        "sanantonio"
+      ],
+      "music_id": "7685314689185630234",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@angelbatress/video/7713354677106035999/",
+      "creator": "angelbatress",
+      "title": "Boba Review at Truboba Cafe #fyp #boba #review ",
+      "description": "Boba Review at Truboba Cafe #fyp #boba #review ",
+      "published_at": "2026-11-28T22:35:48+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 56.467,
+      "metrics": {
+        "plays": 5978.0,
+        "likes": 497.0,
+        "comments": 7.0,
+        "shares": 6.0,
+        "saves": 11.0
+      },
+      "hashtags": [
+        "boba",
+        "fyp",
+        "review"
+      ],
+      "music_id": "7713354689126894367",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@aiden_dang/video/7713098233848859935/",
+      "creator": "aiden_dang",
+      "title": "get it like heytea, hey you #heytea #boba #fyp #viral #losangeles ",
+      "description": "get it like heytea, hey you #heytea #boba #fyp #viral #losangeles ",
+      "published_at": "2026-11-28T06:00:41+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 12.375,
+      "metrics": {
+        "plays": 2247.0,
+        "likes": 367.0,
+        "comments": 10.0,
+        "shares": 35.0,
+        "saves": 16.0
+      },
+      "hashtags": [
+        "boba",
+        "fyp",
+        "heytea",
+        "losangeles",
+        "viral"
+      ],
+      "music_id": "7647403910231280402",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@patrickta/video/7711799817969732894/",
+      "creator": "patrickta",
+      "title": "Boba Milk Tea 🧋@ingoodcompanycafe ",
+      "description": "Boba Milk Tea 🧋@ingoodcompanycafe ",
+      "published_at": "2026-11-24T18:02:22+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 87.434,
+      "metrics": {
+        "plays": 32825.0,
+        "likes": 1474.0,
+        "comments": 31.0,
+        "shares": 214.0,
+        "saves": 68.0
+      },
+      "hashtags": [],
+      "music_id": "7711799878631967519",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@roselicubanchiick/video/7714112470922661134/",
+      "creator": "roselicubanchiick",
+      "title": "Mom I’m gonna go get some boba #lit #bobashop #teen #son ",
+      "description": "Mom I’m gonna go get some boba #lit #bobashop #teen #son ",
+      "published_at": "2026-11-30T23:36:21+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 31.042,
+      "metrics": {
+        "plays": 254.0,
+        "likes": 20.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "saves": 0.0
+      },
+      "hashtags": [
+        "bobashop",
+        "lit",
+        "son",
+        "teen"
+      ],
+      "music_id": "7714112487973194510",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@coco_beater/video/7713333275405585694/",
+      "creator": "coco_beater",
+      "title": "I want boba i haven’t had it in a while ",
+      "description": "I want boba i haven’t had it in a while ",
+      "published_at": "2026-11-28T21:12:49+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 10.234,
+      "metrics": {
+        "plays": 5189.0,
+        "likes": 261.0,
+        "comments": 3.0,
+        "shares": 13.0,
+        "saves": 35.0
+      },
+      "hashtags": [],
+      "music_id": "7712405546338470687",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@korea_mart31/video/7713373500257340690/",
+      "creator": "korea_mart31",
+      "title": "\\ud83e\\uddcb\\ud83c\\uddf0\\ud83c\\uddf7\\ud83d\\udc9c✨️Bubble Tea, también conocido como té de burbujas o",
+      "description": "\\ud83e\\uddcb\\ud83c\\uddf0\\ud83c\\uddf7\\ud83d\\udc9c✨️Bubble Tea, también conocido como té de burbujas o boba, es una bebida originaria de Taiwán disponible en #KoreaMart \n\\ud83d\\udccdAv Orion Sur 515, Magisterio 2000 I Cd judicial planta alta a un lado de farmacia Delta.\n#Koreamart \n#bubbletea \n#CdJudicial \n#ramenlovers ",
+      "published_at": "2026-11-28T23:48:47+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 15.267,
+      "metrics": {
+        "plays": 93.0,
+        "likes": 5.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "saves": 1.0
+      },
+      "hashtags": [
+        "bubbletea",
+        "cdjudicial",
+        "koreamart",
+        "ramenlovers"
+      ],
+      "music_id": "7631564574001596432",
+      "language": "es",
+      "country": "MX"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@lowkey.jj/video/7713770946045218055/",
+      "creator": "lowkey.jj",
+      "title": "Yes son let’s get bubble tea #boba #funny #relatable #fyp #viralvideo ",
+      "description": "Yes son let’s get bubble tea #boba #funny #relatable #fyp #viralvideo ",
+      "published_at": "2026-11-30T01:31:07+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 41.367,
+      "metrics": {
+        "plays": 56216.0,
+        "likes": 8076.0,
+        "comments": 110.0,
+        "shares": 2161.0,
+        "saves": 602.0
+      },
+      "hashtags": [
+        "boba",
+        "funny",
+        "fyp",
+        "relatable",
+        "viralvideo"
+      ],
+      "music_id": "7713771022751386386",
+      "language": "en",
+      "country": "CA"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@fvsionz/video/7712867466841427230/",
+      "creator": "fvsionz",
+      "title": "this will always be in the playlist. #fyp #fvsionz #bubbletea #anime #jerseyclub ",
+      "description": "this will always be in the playlist. #fyp #fvsionz #bubbletea #anime #jerseyclub ",
+      "published_at": "2026-11-27T15:05:20+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 74.034,
+      "metrics": {
+        "plays": 39631.0,
+        "likes": 9548.0,
+        "comments": 108.0,
+        "shares": 333.0,
+        "saves": 2040.0
+      },
+      "hashtags": [
+        "anime",
+        "bubbletea",
+        "fvsionz",
+        "fyp",
+        "jerseyclub"
+      ],
+      "music_id": "7712867557535533855",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@kaitoteanj/video/7713368820861111565/",
+      "creator": "kaitoteanj",
+      "title": "i’m next let’s go \\ud83d\\ude4f\\ud83d\\ude2d\n\n#kaitobubbletea #musteatinmycity #asianfood #parttime #b",
+      "description": "i’m next let’s go \\ud83d\\ude4f\\ud83d\\ude2d\n\n#kaitobubbletea #musteatinmycity #asianfood #parttime #blowup ",
+      "published_at": "2026-11-28T23:30:39+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 6.849,
+      "metrics": {
+        "plays": 1467.0,
+        "likes": 53.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "saves": 1.0
+      },
+      "hashtags": [
+        "asianfood",
+        "blowup",
+        "kaitobubbletea",
+        "musteatinmycity",
+        "parttime"
+      ],
+      "music_id": "7713368814016826143",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@leinadennev/video/7713369169986718990/",
+      "creator": "leinadennev",
+      "title": "@Dyan Tai #letsgetbubbletea #hyperpop #music #fypシ゚viral #viralvideo ",
+      "description": "@Dyan Tai #letsgetbubbletea #hyperpop #music #fypシ゚viral #viralvideo ",
+      "published_at": "2026-11-28T23:32:18+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 17.3,
+      "metrics": {
+        "plays": 2995.0,
+        "likes": 191.0,
+        "comments": 11.0,
+        "shares": 29.0,
+        "saves": 28.0
+      },
+      "hashtags": [
+        "fypシ",
+        "hyperpop",
+        "letsgetbubbletea",
+        "music",
+        "viralvideo"
+      ],
+      "music_id": "6817504698497501185",
+      "language": "un",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@ohhhrainbow/video/7712316360105135380/",
+      "creator": "ohhhrainbow",
+      "title": "Come see us on 111 Charles St, Launceston TAS 7250#yummyboba#bubbletea#funpeople#fruitydrinks ",
+      "description": "Come see us on 111 Charles St, Launceston TAS 7250#yummyboba#bubbletea#funpeople#fruitydrinks ",
+      "published_at": "2026-11-26T03:26:31+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 5.867,
+      "metrics": {
+        "plays": 3706.0,
+        "likes": 146.0,
+        "comments": 3.0,
+        "shares": 17.0,
+        "saves": 3.0
+      },
+      "hashtags": [
+        "bubbletea",
+        "fruitydrinks",
+        "funpeople",
+        "yummyboba"
+      ],
+      "music_id": "7287227803228015406",
+      "language": "en",
+      "country": "AU"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@bubbletea.kumanovo/video/7711826214855413012/",
+      "creator": "bubbletea.kumanovo",
+      "title": "What? #fyp #viral #viralvideo #trending #bubbletea ",
+      "description": "What? #fyp #viral #viralvideo #trending #bubbletea ",
+      "published_at": "2026-11-24T19:44:35+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 5.502,
+      "metrics": {
+        "plays": 4690.0,
+        "likes": 106.0,
+        "comments": 27.0,
+        "shares": 53.0,
+        "saves": 7.0
+      },
+      "hashtags": [
+        "bubbletea",
+        "fyp",
+        "trending",
+        "viral",
+        "viralvideo"
+      ],
+      "music_id": "7287227803228015406",
+      "language": "en",
+      "country": "MK"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@kungfutea.pleasantprarie/video/7712974766289767694/",
+      "creator": "kungfutea.pleasantprarie",
+      "title": "#blackfriday #kungfutea #boba #bubbletea ",
+      "description": "#blackfriday #kungfutea #boba #bubbletea ",
+      "published_at": "2026-11-27T22:01:42+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 5.434,
+      "metrics": {
+        "plays": 1296.0,
+        "likes": 65.0,
+        "comments": 0.0,
+        "shares": 1.0,
+        "saves": 4.0
+      },
+      "hashtags": [
+        "blackfriday",
+        "boba",
+        "bubbletea",
+        "kungfutea"
+      ],
+      "music_id": "7708677039351532320",
+      "language": "un",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@soloz0697/video/7712981426680892679/",
+      "creator": "soloz0697",
+      "title": "I asked my mom what lgbt she said yes son let’s get bubble tea #bubble #tea #yes #son ",
+      "description": "I asked my mom what lgbt she said yes son let’s get bubble tea #bubble #tea #yes #son ",
+      "published_at": "2026-11-27T22:27:19+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 8.968,
+      "metrics": {
+        "plays": 101374.0,
+        "likes": 11739.0,
+        "comments": 155.0,
+        "shares": 3140.0,
+        "saves": 1097.0
+      },
+      "hashtags": [
+        "bubble",
+        "son",
+        "tea",
+        "yes"
+      ],
+      "music_id": "7671077464386325279",
+      "language": "en",
+      "country": "CA"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@so_valerie/video/7713353595424558366/",
+      "creator": "so_valerie",
+      "title": "#bubbletea #gongcha #meme #funny #fyp @0 ",
+      "description": "#bubbletea #gongcha #meme #funny #fyp @0 ",
+      "published_at": "2026-11-28T22:31:35+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 41.367,
+      "metrics": {
+        "plays": 399.0,
+        "likes": 37.0,
+        "comments": 4.0,
+        "shares": 1.0,
+        "saves": 5.0
+      },
+      "hashtags": [
+        "bubbletea",
+        "funny",
+        "fyp",
+        "gongcha",
+        "meme"
+      ],
+      "music_id": "7713353602101742367",
+      "language": "un",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@laelynn.rose/video/7713333149215886612/",
+      "creator": "laelynn.rose",
+      "title": "so freaking cute #snoopy #coconut #milktea #dontletthisflop #blowthisup ",
+      "description": "so freaking cute #snoopy #coconut #milktea #dontletthisflop #blowthisup ",
+      "published_at": "2026-11-28T21:12:12+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 5.015,
+      "metrics": {
+        "plays": 114453.0,
+        "likes": 25149.0,
+        "comments": 37.0,
+        "shares": 8716.0,
+        "saves": 1952.0
+      },
+      "hashtags": [
+        "blowthisup",
+        "coconut",
+        "dontletthisflop",
+        "milktea",
+        "snoopy"
+      ],
+      "music_id": "7228305826505837358",
+      "language": "en",
+      "country": "CA"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@lukeywukey1/video/7713734043031915790/",
+      "creator": "lukeywukey1",
+      "title": "TeaByDo#irvine#aegyo#tea#TeaByDo#milktea",
+      "description": "TeaByDo#irvine#aegyo#tea#TeaByDo#milktea",
+      "published_at": "2026-11-29T23:08:15+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 13.5,
+      "metrics": {
+        "plays": 543.0,
+        "likes": 24.0,
+        "comments": 2.0,
+        "shares": 0.0,
+        "saves": 2.0
+      },
+      "hashtags": [
+        "aegyo",
+        "irvine",
+        "milktea",
+        "tea",
+        "teabydo"
+      ],
+      "music_id": "7356372123146783531",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@isaac100128/video/7713643813486497042/",
+      "creator": "isaac100128",
+      "title": "#chagee #peachoolongmilktea #peach ",
+      "description": "#chagee #peachoolongmilktea #peach ",
+      "published_at": "2026-11-29T17:17:45+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 9.705,
+      "metrics": {
+        "plays": 16604.0,
+        "likes": 2239.0,
+        "comments": 8.0,
+        "shares": 348.0,
+        "saves": 75.0
+      },
+      "hashtags": [
+        "chagee",
+        "peach",
+        "peachoolongmilktea"
+      ],
+      "music_id": "7705872382745561886",
+      "language": "un",
+      "country": "SG"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@yins.tea/video/7712579044893658398/",
+      "creator": "yins.tea",
+      "title": "#fyp #viraldance #milktea #bobaristalife #pdx ",
+      "description": "#fyp #viraldance #milktea #bobaristalife #pdx ",
+      "published_at": "2026-11-26T20:25:56+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 15.0,
+      "metrics": {
+        "plays": 1687.0,
+        "likes": 95.0,
+        "comments": 2.0,
+        "shares": 7.0,
+        "saves": 3.0
+      },
+      "hashtags": [
+        "bobaristalife",
+        "fyp",
+        "milktea",
+        "pdx",
+        "viraldance"
+      ],
+      "music_id": "7712579056323119903",
+      "language": "un",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@zirina_zifovna/video/7713916893450472717/",
+      "creator": "zirina_zifovna",
+      "title": "New Tea, New Mood, Tea Review: First Sip Test #teatasting #newtea #milktea #TikTokShop #creatorsearc",
+      "description": "New Tea, New Mood, Tea Review: First Sip Test #teatasting #newtea #milktea #TikTokShop #creatorsearchinsights ",
+      "published_at": "2026-11-30T10:57:32+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 16.812,
+      "metrics": {
+        "plays": 43.0,
+        "likes": 3.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "saves": 1.0
+      },
+      "hashtags": [
+        "creatorsearchinsights",
+        "milktea",
+        "newtea",
+        "teatasting",
+        "tiktokshop"
+      ],
+      "music_id": "7712861651210439442",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@lily._op_/video/7713855743723638029/",
+      "creator": "lily._op_",
+      "title": "Follow me #leicha #milktea #diydrink #creativedrinks #chinesetea",
+      "description": "Follow me #leicha #milktea #diydrink #creativedrinks #chinesetea",
+      "published_at": "2026-11-30T07:00:11+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 131.543,
+      "metrics": {
+        "plays": 226.0,
+        "likes": 7.0,
+        "comments": 1.0,
+        "shares": 0.0,
+        "saves": 1.0
+      },
+      "hashtags": [
+        "chinesetea",
+        "creativedrinks",
+        "diydrink",
+        "leicha",
+        "milktea"
+      ],
+      "music_id": "7713855737117641503",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@dianeuhhh/video/7713658287501151501/",
+      "creator": "dianeuhhh",
+      "title": "molly tea DUPE #fyp #drinkoftheweek #jasminetea \n\n\\ud83d\\udccdmym modern tea\n\\ud83e\\uded6 jasmine fr",
+      "description": "molly tea DUPE #fyp #drinkoftheweek #jasminetea \n\n\\ud83d\\udccdmym modern tea\n\\ud83e\\uded6 jasmine fresh milk tea",
+      "published_at": "2026-11-29T18:14:08+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 178.235,
+      "metrics": {
+        "plays": 284.0,
+        "likes": 16.0,
+        "comments": 1.0,
+        "shares": 0.0,
+        "saves": 1.0
+      },
+      "hashtags": [
+        "drinkoftheweek",
+        "fyp",
+        "jasminetea"
+      ],
+      "music_id": "7713658389003291405",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@uhootea8/video/7713862219129212191/",
+      "creator": "uhootea8",
+      "title": "Simple and versatile new drink recommendation for milk tea shops: Lime Milk Foam\n#NewDrinkRecommenda",
+      "description": "Simple and versatile new drink recommendation for milk tea shops: Lime Milk Foam\n#NewDrinkRecommendation #MilkFoam #MilkTeaRecipe #MilkTeaTutorial #beveragetraining ",
+      "published_at": "2026-11-30T07:25:20+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 112.803,
+      "metrics": {
+        "plays": 102.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "saves": 1.0
+      },
+      "hashtags": [
+        "beveragetraining",
+        "milkfoam",
+        "milktearecipe",
+        "milkteatutorial",
+        "newdrinkrecommendation"
+      ],
+      "music_id": "7713862285966773023",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@vylovestravel/video/7713833329937681716/",
+      "creator": "vylovestravel",
+      "title": "I took on the ultimate side quest to rank the best milk tea brands in Hanoi \\ud83e\\uddcb\\ud83c\\uddfb",
+      "description": "I took on the ultimate side quest to rank the best milk tea brands in Hanoi \\ud83e\\uddcb\\ud83c\\uddfb\\ud83c\\uddf3 so you tourists don't complain abt no Molly Tea in Vietnam anymore \\ud83e\\udd23\n\nThe places mentioned in this video are all saved in my Hanoi food map (300+ places and always getting updated). Comment \\\n and I'll send it to you ☺️\n\n1. Mầm Trà Pha Máy Đậm Vị\n2. Melicha\n3. Bông Biêng\n4. Phê La\n5. Sense Tea\n6. Phúc Long\n7. Liu Ni Tea\n8. Katinat (dont recommend \\ud83e\\udd23)\n\nWhats ur fave milk tea brand in Vietnam? \\ud83c\\uddfb\\ud83c\\uddf3\\ud83e\\uddcb \n\n#vietnam #hanoi #milktea #bubbetea #vietnamesefood ",
+      "published_at": "2026-11-30T05:33:09+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 98.918,
+      "metrics": {
+        "plays": 340.0,
+        "likes": 14.0,
+        "comments": 1.0,
+        "shares": 6.0,
+        "saves": 4.0
+      },
+      "hashtags": [
+        "bubbetea",
+        "hanoi",
+        "milktea",
+        "vietnam",
+        "vietnamesefood"
+      ],
+      "music_id": "7713833409230932743",
+      "language": "en",
+      "country": "AU"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@besnybobawa/video/7713856445489483039/",
+      "creator": "besnybobawa",
+      "title": "It’s just so gas🔥 Come make your next drink a Tiger milk tea and we promise you’ll love it! #spokane",
+      "description": "It’s just so gas🔥 Come make your next drink a Tiger milk tea and we promise you’ll love it! #spokanewashington #refreshingdrink #bobatea #fyp",
+      "published_at": "2026-11-30T07:03:12+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 8.869,
+      "metrics": {
+        "plays": 731.0,
+        "likes": 38.0,
+        "comments": 1.0,
+        "shares": 1.0,
+        "saves": 3.0
+      },
+      "hashtags": [
+        "bobatea",
+        "fyp",
+        "refreshingdrink",
+        "spokanewashington"
+      ],
+      "music_id": "6704950036351944706",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@offishirley_/video/7713586361059544341/",
+      "creator": "offishirley_",
+      "title": "Milkteaholic #fyp #milktea ",
+      "description": "Milkteaholic #fyp #milktea ",
+      "published_at": "2026-11-29T13:34:45+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 9.821,
+      "metrics": {
+        "plays": 876.0,
+        "likes": 98.0,
+        "comments": 5.0,
+        "shares": 3.0,
+        "saves": 10.0
+      },
+      "hashtags": [
+        "fyp",
+        "milktea"
+      ],
+      "music_id": "7613177458254531336",
+      "language": "tl",
+      "country": "KR"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@dion_todolist/video/7713516722506059016/",
+      "creator": "dion_todolist",
+      "title": "Baked Apple Milk Tea Vlog\n20대 집순이 구운 사과 밀크티 vlog\n\n#Vlog #WeekendVibes #bakedappletea ",
+      "description": "Baked Apple Milk Tea Vlog\n20대 집순이 구운 사과 밀크티 vlog\n\n#Vlog #WeekendVibes #bakedappletea ",
+      "published_at": "2026-11-29T09:04:38+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 49.7,
+      "metrics": {
+        "plays": 5192.0,
+        "likes": 670.0,
+        "comments": 6.0,
+        "shares": 13.0,
+        "saves": 68.0
+      },
+      "hashtags": [
+        "bakedappletea",
+        "vlog",
+        "weekendvibes"
+      ],
+      "music_id": "7707099396475029542",
+      "language": "ko",
+      "country": "KR"
+    },
+    {
+      "platform": "tiktok",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.tiktok.com/@foodmaxx.winchest/video/7713635469396937998/",
+      "creator": "foodmaxx.winchest",
+      "title": "\\ud83e\\uddcb Boba lovers, we’ve got something for you!\nDiscover our delicious selection of Taiwanese",
+      "description": "\\ud83e\\uddcb Boba lovers, we’ve got something for you!\nDiscover our delicious selection of Taiwanese-style Bubble Milk Tea and Gummy Boba Lattes. Creamy, refreshing, and filled with chewy boba pearls!\nEnjoy a variety of irresistible flavors: Strawberry \\ud83c\\udf53, Honeydew \\ud83c\\udf48, Taro \\ud83d\\udc9c, Matcha \\ud83c\\udf75, Thai Tea \\ud83e\\udde1, Coffee ☕, Brown Sugar \\ud83e\\udd0e, and Original Milk Tea.\nStop by Foodmaxx International and discover your new favorite flavor!\n#BobaTea #BubbleTea #MilkTea #TaiwaneseDrinks #foodmaxxwinchster ",
+      "published_at": "2026-11-29T16:45:38+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": 38.219,
+      "metrics": {
+        "plays": 257.0,
+        "likes": 8.0,
+        "comments": 1.0,
+        "shares": 0.0,
+        "saves": 0.0
+      },
+      "hashtags": [
+        "bobatea",
+        "bubbletea",
+        "foodmaxxwinchster",
+        "milktea",
+        "taiwanesedrinks"
+      ],
+      "music_id": "7494685395759925249",
+      "language": "en",
+      "country": "US"
+    },
+    {
+      "platform": "instagram",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.instagram.com/reel/DfPGTwiS8GH/",
+      "creator": "yuvrajdewan",
+      "title": "🥤 Sprite Popping Boba\n\nIngredients\n\n* 2 cups Sprite (480 ml / 480 g)\n* ½ tbsp + ½ tsp sodium alginat",
+      "description": "🥤 Sprite Popping Boba\n\nIngredients\n\n* 2 cups Sprite (480 ml / 480 g)\n* ½ tbsp + ½ tsp sodium alginate (≈6.8 g)\n* 2½ tbsp calcium lactate (≈28 g)\n* 4 cups warm water (960 ml / 960 g)\n\nMethod\n\n1. In a blender, combine the Sprite and sodium alginate until the alginate is completely dissolved. Let the mixture rest for 15 minutes so any air bubbles can rise and disappear.\n2. In a large bowl, dissolve the calcium lactate completely in the warm water.\n3. Using a dropper, squeeze bottle, or a small rounded measuring spoon, gently release droplets of the Sprite mixture into the calcium bath.\n4. Let the pearls sit in the calcium bath for 1–2 minutes, gently swirling the bath occasionally to prevent them from sticking together.\n5. Remove the popping boba with a slotted spoon or strainer, rinse twice in cold water, and store them in fresh Sprite until ready to serve.\n\nNote: For the clearest flavor and best texture, let the Sprite go mostly flat before blending with the sodium alginate. Excess carbonation can create bubbles that make the pearls less uniform.\n#spriteboba #bobatea #boba #chefyuvrajdewan #explore",
+      "published_at": "2026-11-02T10:32:39+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": null,
+      "metrics": {
+        "plays": null,
+        "likes": 42687.0,
+        "comments": 126.0,
+        "shares": 26792.0
+      },
+      "hashtags": [
+        "boba",
+        "bobatea",
+        "chefyuvrajdewan",
+        "explore",
+        "spriteboba"
+      ],
+      "music_id": null,
+      "language": null,
+      "country": null
+    },
+    {
+      "platform": "instagram",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.instagram.com/reel/DfuJAispyVH/",
+      "creator": "mumurecipes",
+      "title": "When life gives you goats… just open a bubble tea shop 😭💀🐐🧋\n\n#BobaTea #GoatComedy #FunnyAI #AIVideos",
+      "description": "When life gives you goats… just open a bubble tea shop 😭💀🐐🧋\n\n#BobaTea #GoatComedy #FunnyAI #AIVideos #WTFReels #FunnyAnimals #BubbleTea #AIReels #ViralVideos #unexpectedcomedy",
+      "published_at": "2026-11-14T11:52:22+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": null,
+      "metrics": {
+        "plays": null,
+        "likes": 2490.0,
+        "comments": 33.0,
+        "shares": 24880.0
+      },
+      "hashtags": [
+        "aireels",
+        "aivideos",
+        "bobatea",
+        "bubbletea",
+        "funnyai",
+        "funnyanimals",
+        "goatcomedy",
+        "unexpectedcomedy",
+        "viralvideos",
+        "wtfreels"
+      ],
+      "music_id": null,
+      "language": null,
+      "country": null
+    },
+    {
+      "platform": "instagram",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.instagram.com/reel/DfYTQH3IwXk/",
+      "creator": "paprikatopalms",
+      "title": "Milktea is one of my favorite discovery in the Philippines. Love it soo much 😁#milkteatime #milktea ",
+      "description": "Milktea is one of my favorite discovery in the Philippines. Love it soo much 😁#milkteatime #milktea #ayalamalls",
+      "published_at": "2026-11-10T23:27:50+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": null,
+      "metrics": {
+        "plays": null,
+        "likes": 119.0,
+        "comments": 7.0,
+        "shares": 3.0
+      },
+      "hashtags": [
+        "ayalamalls",
+        "milktea",
+        "milkteatime"
+      ],
+      "music_id": null,
+      "language": null,
+      "country": null
+    },
+    {
+      "platform": "instagram",
+      "provider": "apify",
+      "is_fixture": false,
+      "source_url": "https://www.instagram.com/reel/DgCLq5ehVmi/",
+      "creator": "lulus.b.b",
+      "title": ".\nHello mama\nchipi chipi chapa chapa\nLet your baby learn to say their first word\n\n#hello #mama #chip",
+      "description": ".\nHello mama\nchipi chipi chapa chapa\nLet your baby learn to say their first word\n\n#hello #mama #chipi #hellomama #milktea",
+      "published_at": "2026-11-22T06:40:15+00:00",
+      "observed_at": "2026-12-01T03:19:07.784401+00:00",
+      "duration_seconds": null,
+      "metrics": {
+        "plays": null,
+        "likes": 399.0,
+        "comments": 8.0,
+        "shares": 128.0
+      },
+      "hashtags": [
+        "chipi",
+        "hello",
+        "hellomama",
+        "mama",
+        "milktea"
+      ],
+      "music_id": null,
+      "language": null,
+      "country": null
     }
   ],
   "candidates": [
@@ -2566,12 +2931,13 @@
       "kind": "hashtag",
       "label": "vlog",
       "evidence_status": "recent_multi_creator_candidate",
-      "distinct_creators": 4,
-      "total_sample_plays": 193725.0,
+      "distinct_creators": 5,
+      "total_sample_plays": 198917.0,
       "evidence_urls": [
         "https://www.tiktok.com/@magic_compass/video/7712451928990534920/",
         "https://www.tiktok.com/@ghalia.61/video/7712841632835538196/",
         "https://www.tiktok.com/@shayej__/video/7712683592735804693/",
+        "https://www.tiktok.com/@dion_todolist/video/7713516722506059016/",
         "https://www.tiktok.com/@double07.drew/video/7712937544974863637/"
       ],
       "content_format": null,
@@ -2600,37 +2966,18 @@
       "commercial_audio_rights": "not_verified"
     },
     {
-      "id": "18ccb48fbf5dff01",
-      "platform": "tiktok",
-      "kind": "hashtag",
-      "label": "bobatea",
-      "evidence_status": "watchlist_insufficient_evidence",
-      "distinct_creators": 4,
-      "total_sample_plays": 35927.0,
-      "evidence_urls": [
-        "https://www.tiktok.com/@bubbleteahouse.scz/video/7711017536787123464/",
-        "https://www.tiktok.com/@zerooneicee/video/7712364254141238558/",
-        "https://www.tiktok.com/@bobatguy/video/7712714728392510734/",
-        "https://www.tiktok.com/@little_loloo7/video/7711423828169100558/"
-      ],
-      "content_format": null,
-      "content_format_requires_video_review": true,
-      "platform_wide_trend_verified": false,
-      "growth_verified_in_sample": false,
-      "commercial_audio_rights": "not_verified"
-    },
-    {
       "id": "3292e8aff95aad09",
       "platform": "tiktok",
       "kind": "hashtag",
       "label": "blackfriday",
       "evidence_status": "watchlist_insufficient_evidence",
-      "distinct_creators": 3,
-      "total_sample_plays": 237859.0,
+      "distinct_creators": 4,
+      "total_sample_plays": 293987.0,
       "evidence_urls": [
         "https://www.tiktok.com/@mochichi.official/video/7712357659134922015/",
         "https://www.tiktok.com/@square_bubbles/video/7712261146513902870/",
         "https://www.tiktok.com/@kungfutea/video/7712635528369196319/",
+        "https://www.tiktok.com/@kungfutea.pleasantprarie/video/7712974766289767694/",
         "https://www.tiktok.com/@kungfutea/video/7712874557102771487/"
       ],
       "content_format": null,
@@ -2640,18 +2987,75 @@
       "commercial_audio_rights": "not_verified"
     },
     {
-      "id": "57517a09d7a05b15",
+      "id": "1cbcda5096c3dd1e",
       "platform": "tiktok",
       "kind": "hashtag",
-      "label": "bobashop",
+      "label": "viralvideo",
+      "evidence_status": "watchlist_insufficient_evidence",
+      "distinct_creators": 4,
+      "total_sample_plays": 84688.0,
+      "evidence_urls": [
+        "https://www.tiktok.com/@lowkey.jj/video/7713770946045218055/",
+        "https://www.tiktok.com/@d_rella72/video/7712711856325971207/",
+        "https://www.tiktok.com/@bubbletea.kumanovo/video/7711826214855413012/",
+        "https://www.tiktok.com/@leinadennev/video/7713369169986718990/"
+      ],
+      "content_format": null,
+      "content_format_requires_video_review": true,
+      "platform_wide_trend_verified": false,
+      "growth_verified_in_sample": false,
+      "commercial_audio_rights": "not_verified"
+    },
+    {
+      "id": "18ccb48fbf5dff01",
+      "platform": "tiktok",
+      "kind": "hashtag",
+      "label": "bobatea",
+      "evidence_status": "watchlist_insufficient_evidence",
+      "distinct_creators": 4,
+      "total_sample_plays": 11146.0,
+      "evidence_urls": [
+        "https://www.tiktok.com/@zerooneicee/video/7712364254141238558/",
+        "https://www.tiktok.com/@bobatguy/video/7712714728392510734/",
+        "https://www.tiktok.com/@besnybobawa/video/7713856445489483039/",
+        "https://www.tiktok.com/@foodmaxx.winchest/video/7713635469396937998/"
+      ],
+      "content_format": null,
+      "content_format_requires_video_review": true,
+      "platform_wide_trend_verified": false,
+      "growth_verified_in_sample": false,
+      "commercial_audio_rights": "not_verified"
+    },
+    {
+      "id": "0ce8940bf2a58f3d",
+      "platform": "tiktok",
+      "kind": "hashtag",
+      "label": "relatable",
       "evidence_status": "watchlist_insufficient_evidence",
       "distinct_creators": 3,
-      "total_sample_plays": 25239.0,
+      "total_sample_plays": 80707.0,
       "evidence_urls": [
-        "https://www.tiktok.com/@bobatguy/video/7710472359261555981/",
-        "https://www.tiktok.com/@bobatguy/video/7710811463853559053/",
-        "https://www.tiktok.com/@bujizantea666/video/7712364240346074382/",
-        "https://www.tiktok.com/@kayz_boba/video/7711477749000506654/"
+        "https://www.tiktok.com/@lowkey.jj/video/7713770946045218055/",
+        "https://www.tiktok.com/@adlz_0/video/7712352694245133569/",
+        "https://www.tiktok.com/@welcometoemp4/video/7712072460274863361/"
+      ],
+      "content_format": null,
+      "content_format_requires_video_review": true,
+      "platform_wide_trend_verified": false,
+      "growth_verified_in_sample": false,
+      "commercial_audio_rights": "not_verified"
+    },
+    {
+      "id": "94b84a649f5288cd",
+      "platform": "tiktok",
+      "kind": "hashtag",
+      "label": "dontletthisflop",
+      "evidence_status": "watchlist_insufficient_evidence",
+      "distinct_creators": 2,
+      "total_sample_plays": 503105.0,
+      "evidence_urls": [
+        "https://www.tiktok.com/@nathanonline6/video/7712606578477780238/",
+        "https://www.tiktok.com/@laelynn.rose/video/7713333149215886612/"
       ],
       "content_format": null,
       "content_format_requires_video_review": true,
@@ -2696,6 +3100,24 @@
       "commercial_audio_rights": "not_verified"
     },
     {
+      "id": "89ea0b53c61c4d80",
+      "platform": "tiktok",
+      "kind": "hashtag",
+      "label": "letsgetbubbletea",
+      "evidence_status": "watchlist_insufficient_evidence",
+      "distinct_creators": 2,
+      "total_sample_plays": 391647.0,
+      "evidence_urls": [
+        "https://www.tiktok.com/@nathanonline6/video/7712606578477780238/",
+        "https://www.tiktok.com/@leinadennev/video/7713369169986718990/"
+      ],
+      "content_format": null,
+      "content_format_requires_video_review": true,
+      "platform_wide_trend_verified": false,
+      "growth_verified_in_sample": false,
+      "commercial_audio_rights": "not_verified"
+    },
+    {
       "id": "333b960334966b75",
       "platform": "instagram",
       "kind": "hashtag",
@@ -2714,18 +3136,16 @@
       "commercial_audio_rights": "not_verified"
     },
     {
-      "id": "73e3a74f3a857ba0",
-      "platform": "tiktok",
+      "id": "3c54fb7beaa281c6",
+      "platform": "instagram",
       "kind": "hashtag",
-      "label": "asmr",
+      "label": "explore",
       "evidence_status": "watchlist_insufficient_evidence",
       "distinct_creators": 2,
-      "total_sample_plays": 312667.0,
+      "total_sample_plays": 287539.0,
       "evidence_urls": [
-        "https://www.tiktok.com/@coolbobatearanter/video/7711093768945962253/",
-        "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
-        "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/",
-        "https://www.tiktok.com/@miu.lis0/video/7712695264405949726/"
+        "https://www.instagram.com/reel/DfOZnIriPCq/",
+        "https://www.instagram.com/reel/DfPGTwiS8GH/"
       ],
       "content_format": null,
       "content_format_requires_video_review": true,
@@ -2734,16 +3154,16 @@
       "commercial_audio_rights": "not_verified"
     },
     {
-      "id": "e42ea1143674d961",
+      "id": "a0cc68ce5c3ba19f",
       "platform": "tiktok",
       "kind": "hashtag",
-      "label": "rant",
+      "label": "tea",
       "evidence_status": "watchlist_insufficient_evidence",
       "distinct_creators": 2,
-      "total_sample_plays": 246214.0,
+      "total_sample_plays": 101917.0,
       "evidence_urls": [
-        "https://www.tiktok.com/@coolbobatearanter/video/7711093768945962253/",
-        "https://www.tiktok.com/@bubbleteacup5/video/7712449214143368469/"
+        "https://www.tiktok.com/@soloz0697/video/7712981426680892679/",
+        "https://www.tiktok.com/@lukeywukey1/video/7713734043031915790/"
       ],
       "content_format": null,
       "content_format_requires_video_review": true,
@@ -2752,72 +3172,16 @@
       "commercial_audio_rights": "not_verified"
     },
     {
-      "id": "9891c2213789a23b",
+      "id": "6513798d60c4449b",
       "platform": "tiktok",
       "kind": "hashtag",
-      "label": "christmas",
+      "label": "son",
       "evidence_status": "watchlist_insufficient_evidence",
       "distinct_creators": 2,
-      "total_sample_plays": 229371.0,
+      "total_sample_plays": 101628.0,
       "evidence_urls": [
-        "https://www.tiktok.com/@coolbobatearanter/video/7711093768945962253/",
-        "https://www.tiktok.com/@floral.milk.tea.d/video/7712036986969771272/"
-      ],
-      "content_format": null,
-      "content_format_requires_video_review": true,
-      "platform_wide_trend_verified": false,
-      "growth_verified_in_sample": false,
-      "commercial_audio_rights": "not_verified"
-    },
-    {
-      "id": "c209ac3c93460c2e",
-      "platform": "tiktok",
-      "kind": "hashtag",
-      "label": "matcha",
-      "evidence_status": "watchlist_insufficient_evidence",
-      "distinct_creators": 2,
-      "total_sample_plays": 99512.0,
-      "evidence_urls": [
-        "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
-        "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/",
-        "https://www.tiktok.com/@miu.lis0/video/7712695264405949726/",
-        "https://www.tiktok.com/@bobatguy/video/7710811463853559053/"
-      ],
-      "content_format": null,
-      "content_format_requires_video_review": true,
-      "platform_wide_trend_verified": false,
-      "growth_verified_in_sample": false,
-      "commercial_audio_rights": "not_verified"
-    },
-    {
-      "id": "956e26e8eaaa1122",
-      "platform": "tiktok",
-      "kind": "hashtag",
-      "label": "fulltopping",
-      "evidence_status": "watchlist_insufficient_evidence",
-      "distinct_creators": 2,
-      "total_sample_plays": 25212.0,
-      "evidence_urls": [
-        "https://www.tiktok.com/@minmin_by_lita/video/7711228969164508436/",
-        "https://www.tiktok.com/@meowmilktea98/video/7712366831779990790/"
-      ],
-      "content_format": null,
-      "content_format_requires_video_review": true,
-      "platform_wide_trend_verified": false,
-      "growth_verified_in_sample": false,
-      "commercial_audio_rights": "not_verified"
-    },
-    {
-      "id": "0ce8940bf2a58f3d",
-      "platform": "tiktok",
-      "kind": "hashtag",
-      "label": "relatable",
-      "evidence_status": "watchlist_insufficient_evidence",
-      "distinct_creators": 2,
-      "total_sample_plays": 24491.0,
-      "evidence_urls": [
-        "https://www.tiktok.com/@adlz_0/video/7712352694245133569/",
-        "https://www.tiktok.com/@welcometoemp4/video/7712072460274863361/"
+        "https://www.tiktok.com/@soloz0697/video/7712981426680892679/",
+        "https://www.tiktok.com/@roselicubanchiick/video/7714112470922661134/"
       ],
       "content_format": null,
       "content_format_requires_video_review": true,
@@ -2836,6 +3200,79 @@
       "evidence_urls": [
         "https://www.tiktok.com/@worthyourvisit/video/7712736811348512021/",
         "https://www.tiktok.com/@tastywonderlust/video/7711946635017735445/"
+      ],
+      "content_format": null,
+      "content_format_requires_video_review": true,
+      "platform_wide_trend_verified": false,
+      "growth_verified_in_sample": false,
+      "commercial_audio_rights": "not_verified"
+    },
+    {
+      "id": "9891c2213789a23b",
+      "platform": "tiktok",
+      "kind": "hashtag",
+      "label": "christmas",
+      "evidence_status": "watchlist_insufficient_evidence",
+      "distinct_creators": 2,
+      "total_sample_plays": 10631.0,
+      "evidence_urls": [
+        "https://www.tiktok.com/@floral.milk.tea.d/video/7712036986969771272/",
+        "https://www.tiktok.com/@everythingmaddie_/video/7713856485092003103/"
+      ],
+      "content_format": null,
+      "content_format_requires_video_review": true,
+      "platform_wide_trend_verified": false,
+      "growth_verified_in_sample": false,
+      "commercial_audio_rights": "not_verified"
+    },
+    {
+      "id": "87774ca89d445e8e",
+      "platform": "tiktok",
+      "kind": "audio_id",
+      "label": "7287227803228015406",
+      "evidence_status": "watchlist_insufficient_evidence",
+      "distinct_creators": 2,
+      "total_sample_plays": 8396.0,
+      "evidence_urls": [
+        "https://www.tiktok.com/@bubbletea.kumanovo/video/7711826214855413012/",
+        "https://www.tiktok.com/@ohhhrainbow/video/7712316360105135380/"
+      ],
+      "content_format": null,
+      "content_format_requires_video_review": true,
+      "platform_wide_trend_verified": false,
+      "growth_verified_in_sample": false,
+      "commercial_audio_rights": "not_verified"
+    },
+    {
+      "id": "8164300d438de59f",
+      "platform": "tiktok",
+      "kind": "hashtag",
+      "label": "kungfutea",
+      "evidence_status": "watchlist_insufficient_evidence",
+      "distinct_creators": 2,
+      "total_sample_plays": 3626.0,
+      "evidence_urls": [
+        "https://www.tiktok.com/@kungfutea/video/7712635528369196319/",
+        "https://www.tiktok.com/@kungfutea.pleasantprarie/video/7712974766289767694/",
+        "https://www.tiktok.com/@kungfutea/video/7712874557102771487/"
+      ],
+      "content_format": null,
+      "content_format_requires_video_review": true,
+      "platform_wide_trend_verified": false,
+      "growth_verified_in_sample": false,
+      "commercial_audio_rights": "not_verified"
+    },
+    {
+      "id": "2937357ec08468e3",
+      "platform": "tiktok",
+      "kind": "hashtag",
+      "label": "creatorsearchinsights",
+      "evidence_status": "watchlist_insufficient_evidence",
+      "distinct_creators": 2,
+      "total_sample_plays": 2598.0,
+      "evidence_urls": [
+        "https://www.tiktok.com/@bobatguy/video/7712714728392510734/",
+        "https://www.tiktok.com/@zirina_zifovna/video/7713916893450472717/"
       ],
       "content_format": null,
       "content_format_requires_video_review": true,
@@ -2880,16 +3317,53 @@
       "commercial_audio_rights": "not_verified"
     },
     {
-      "id": "37a7e8c5553dfd6c",
+      "id": "57517a09d7a05b15",
       "platform": "tiktok",
       "kind": "hashtag",
-      "label": "floralmilkteaanddessert",
+      "label": "bobashop",
+      "evidence_status": "watchlist_insufficient_evidence",
+      "distinct_creators": 2,
+      "total_sample_plays": 1488.0,
+      "evidence_urls": [
+        "https://www.tiktok.com/@bujizantea666/video/7712364240346074382/",
+        "https://www.tiktok.com/@roselicubanchiick/video/7714112470922661134/"
+      ],
+      "content_format": null,
+      "content_format_requires_video_review": true,
+      "platform_wide_trend_verified": false,
+      "growth_verified_in_sample": false,
+      "commercial_audio_rights": "not_verified"
+    },
+    {
+      "id": "cf9ab0cbc20b1a61",
+      "platform": "instagram",
+      "kind": "hashtag",
+      "label": "bobatea",
+      "evidence_status": "watchlist_insufficient_evidence",
+      "distinct_creators": 2,
+      "total_sample_plays": null,
+      "evidence_urls": [
+        "https://www.instagram.com/reel/DfPGTwiS8GH/",
+        "https://www.instagram.com/reel/DfuJAispyVH/"
+      ],
+      "content_format": null,
+      "content_format_requires_video_review": true,
+      "platform_wide_trend_verified": false,
+      "growth_verified_in_sample": false,
+      "commercial_audio_rights": "not_verified"
+    },
+    {
+      "id": "73e3a74f3a857ba0",
+      "platform": "tiktok",
+      "kind": "hashtag",
+      "label": "asmr",
       "evidence_status": "watchlist_insufficient_evidence",
       "distinct_creators": 1,
-      "total_sample_plays": 372026.0,
+      "total_sample_plays": 98368.0,
       "evidence_urls": [
-        "https://www.tiktok.com/@floral.milk.tea.d/video/7711221186008468742/",
-        "https://www.tiktok.com/@floral.milk.tea.d/video/7712036986969771272/"
+        "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
+        "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/",
+        "https://www.tiktok.com/@miu.lis0/video/7712695264405949726/"
       ],
       "content_format": null,
       "content_format_requires_video_review": true,
@@ -2904,7 +3378,7 @@
       "label": "barista",
       "evidence_status": "watchlist_insufficient_evidence",
       "distinct_creators": 1,
-      "total_sample_plays": 93609.0,
+      "total_sample_plays": 98368.0,
       "evidence_urls": [
         "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
         "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/",
@@ -2923,7 +3397,7 @@
       "label": "coffee",
       "evidence_status": "watchlist_insufficient_evidence",
       "distinct_creators": 1,
-      "total_sample_plays": 93609.0,
+      "total_sample_plays": 98368.0,
       "evidence_urls": [
         "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
         "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/",
@@ -2936,35 +3410,17 @@
       "commercial_audio_rights": "not_verified"
     },
     {
-      "id": "2937357ec08468e3",
+      "id": "c209ac3c93460c2e",
       "platform": "tiktok",
       "kind": "hashtag",
-      "label": "creatorsearchinsights",
+      "label": "matcha",
       "evidence_status": "watchlist_insufficient_evidence",
       "distinct_creators": 1,
-      "total_sample_plays": 25422.0,
+      "total_sample_plays": 98368.0,
       "evidence_urls": [
-        "https://www.tiktok.com/@bobatguy/video/7710472359261555981/",
-        "https://www.tiktok.com/@bobatguy/video/7710811463853559053/",
-        "https://www.tiktok.com/@bobatguy/video/7712714728392510734/"
-      ],
-      "content_format": null,
-      "content_format_requires_video_review": true,
-      "platform_wide_trend_verified": false,
-      "growth_verified_in_sample": false,
-      "commercial_audio_rights": "not_verified"
-    },
-    {
-      "id": "8164300d438de59f",
-      "platform": "tiktok",
-      "kind": "hashtag",
-      "label": "kungfutea",
-      "evidence_status": "watchlist_insufficient_evidence",
-      "distinct_creators": 1,
-      "total_sample_plays": 2330.0,
-      "evidence_urls": [
-        "https://www.tiktok.com/@kungfutea/video/7712635528369196319/",
-        "https://www.tiktok.com/@kungfutea/video/7712874557102771487/"
+        "https://www.tiktok.com/@miu.lis0/video/7711952251002146078/",
+        "https://www.tiktok.com/@miu.lis0/video/7712325646847954206/",
+        "https://www.tiktok.com/@miu.lis0/video/7712695264405949726/"
       ],
       "content_format": null,
       "content_format_requires_video_review": true,
