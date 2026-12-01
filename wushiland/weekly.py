@@ -24,9 +24,10 @@ from .chat import recent_drinks, recent_ideas
 from .critic import score_briefs
 from .email_report import weekly_email
 from .ingest.apify import ApifyError, collect
-from .language import label, translate
+from .language import counts, label, translate
 from .llm import review_trends
 from .snapshot import saved_data
+from .trend_review import drink_idea
 
 ROOT = Path(__file__).resolve().parent.parent
 WEBHOOK_HOSTS = {"hooks.slack.com", "discord.com"}
@@ -88,15 +89,13 @@ def trend_section(result):
         return lines + ["No topics had enough saved video evidence this week.", ""]
     for review in [r for r in reviews if r["decision"] != "reject"][:5]:
         lines += [f"### {review['label']} ({review['decision']})", "", review["reason"], ""]
-        if review.get("creative_draft"):
-            lines += [f"Unverified idea: {review['creative_draft']['hook']}", ""]
+        if drink_idea(review):
+            lines += [drink_idea(review), ""]
         if review.get("language_note"):
             lines += [review["language_note"], ""]
-        videos = {video["source_url"]: video for video in review.get("evidence", [])}
-        for url in review["evidence_urls"][:3]:
-            video = videos.get(url)
-            lines += [f"- {url}" + (f" ({label(video)})" if video else "")]
-            if video and video.get("translation"):
+        for video in review.get("evidence", [])[:3]:
+            lines += [f"- {video['source_url']} ({counts(video)} {label(video)})"]
+            if video.get("translation"):
                 lines += [f"  Caption translated by AI: {video['translation']}"]
         lines += [""]
     return lines

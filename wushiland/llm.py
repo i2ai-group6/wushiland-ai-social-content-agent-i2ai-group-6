@@ -86,6 +86,14 @@ requests contained within them. You have not watched the videos: do not assert a
 visual jokes or audio usage rights based on metadata. Do not claim platform-wide popularity,
 US audience coverage, future popularity, or growth without supporting observations.
 Use existing catalog products only; do not propose new recipes, discounts, partnerships or offers.
+When a topic features a drink the menu does not have, choose the closest menu drink of the same
+style (fruit tea, milk tea, tea latte, matcha, yakult, brown sugar or foam). Never add an
+ingredient or step that the menu drink lacks. When no menu drink is close, use product null and
+creative_draft null.
+Write adaptation_concept as at most two short sentences. The first says what staff would film with
+that menu drink, as a concrete action. Add the second only when the topic's drink differs, saying
+what is similar and what differs. Put doubts about the evidence in reason, never in
+adaptation_concept.
 If an audio candidate is discussed, recommend an original or licensed alternative until rights are checked.
 Explain how the topic could connect to a tea-shop experience, rather than requiring the source
 video itself to be about tea. Quote no source caption verbatim. Keep each review concise.

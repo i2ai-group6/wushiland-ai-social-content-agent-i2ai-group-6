@@ -8,6 +8,29 @@ from .reviews import load_reviews, reviewed_format
 from .evidence import public_video, timestamp
 
 ET = ZoneInfo('America/New_York')
+# Staff only see videos that people watched. Either number is enough.
+MIN_LIKES = 1000
+MIN_VIEWS = 10000
+
+
+def popular(video):
+    metrics = video['metrics']
+    return ((metrics.get('likes') or 0) >= MIN_LIKES
+            or max(metrics.get('plays') or 0, metrics.get('views') or 0) >= MIN_VIEWS)
+
+
+def best_first(video):
+    """English videos first, from the US before elsewhere, then the most liked."""
+    return language.rank(video), -(video['metrics'].get('likes') or 0)
+
+
+def drink_idea(review):
+    """The closest menu drink and how to use the topic with it, or an empty string."""
+    draft = review.get('creative_draft')
+    if not draft or not review.get('product'):
+        return ''
+    idea = review.get('adaptation_concept') or draft['hook']
+    return f"Closest menu drink: {review['product']}. Idea (unreviewed): {idea}"
 
 def simulated_allowed():
     return os.getenv('WUSHILAND_SAMPLE_DATA') == '1'
@@ -66,8 +89,10 @@ def load_trend_evidence(as_of, trace):
         clips = [evidence[u] for u in dict.fromkeys(u for u in urls if isinstance(u,str)) if u in evidence]
         if not clips:
             continue
-        # English videos posted from the US are the examples shown first.
-        clips.sort(key=language.rank)
+        # Only popular videos are shown. The evidence checks below still count every video.
+        shown = sorted(filter(popular, clips), key=best_first)[:4]
+        if not shown:
+            continue
         blockers = []
         if row.get('evidence_status') != 'recent_multi_creator_candidate':
             blockers.append('Insufficient multi-creator popularity evidence in the pipeline output.')
@@ -78,7 +103,7 @@ def load_trend_evidence(as_of, trace):
         if (as_of-exported.astimezone(ET).date()).days > 7 or any(s['days_old'] > 7 or s['observation_age_days'] > 7 for s in clips):
             blockers.append('Snapshot or video evidence is older than the seven-day current-trend window.')
         # Staff who watched the videos can confirm the format. Other checks still apply.
-        observed_format = reviewed_format(watched, [s['source_url'] for s in clips[:4]])
+        observed_format = reviewed_format(watched, [s['source_url'] for s in shown])
         if row.get('content_format_requires_video_review') is not False and not observed_format:
             blockers.append('Actual visual format has not been reviewed; metadata cannot prove the filming format.')
         label = row.get('label')
@@ -91,20 +116,25 @@ def load_trend_evidence(as_of, trace):
             'distinct_creators': row.get('distinct_creators'), 'total_sample_plays': row.get('total_sample_plays'),
             'platform_wide_trend_verified': False, 'growth_verified_in_sample': row.get('growth_verified_in_sample') is True,
             'commercial_audio_rights': row.get('commercial_audio_rights', 'not_verified'),
-            'language_note': language.note(clips[:4]),
-            'english_videos': sum(language.group(s) == 'english' for s in clips),
+            'language_note': language.note(shown),
+            'english_videos': sum(language.group(s) == 'english' for s in shown),
             'blockers': blockers, 'allowed_decisions': ['watch','reject'] if blockers else ['adapt','watch','reject'],
-            'evidence': clips[:4], 'evidence_urls': [s['source_url'] for s in clips[:4]]})
+            'evidence': shown, 'evidence_urls': [s['source_url'] for s in shown]})
     # Give the model diverse evidence rather than many tags on the same video.
-    candidates.sort(key=lambda c: (not c['blockers'], c['english_videos'] >= 2, c['distinct_creators'] or 0, c['total_sample_plays'] or 0), reverse=True)
-    selected, groups = [], set()
+    candidates.sort(key=lambda c: (c['english_videos'] > 0, not c['blockers'], c['english_videos'] >= 2, c['distinct_creators'] or 0, c['total_sample_plays'] or 0), reverse=True)
+    distinct, repeats, groups, used = [], [], set(), set()
     for c in candidates:
         fingerprint = tuple(sorted(c['evidence_urls']))
         if fingerprint in groups:
             continue
-        groups.add(fingerprint); selected.append(c)
-        if len(selected) == 8:
-            break
+        groups.add(fingerprint)
+        # A topic where half or more of the videos are already shown goes to the back.
+        if len(used.intersection(fingerprint)) * 2 >= len(fingerprint):
+            repeats.append(c)
+        else:
+            distinct.append(c)
+            used.update(fingerprint)
+    selected = (distinct + repeats)[:8]
     trace.append(f"Loaded complete trend evidence: {len(evidence)} videos; reviewing {len(selected)} diverse candidates from {len(data['candidates'])} groups.")
     return {'status': 'loaded' if selected else 'no_usable_evidence', 'snapshot_at': exported.isoformat(),
             'source_kind':data.get('source_kind','apify'),
@@ -211,6 +241,8 @@ def assess_trends(packet, catalog, reviewer, trace, guardrails_enabled=True):
             if not errors:
                 result.update({k: proposal[k] for k in (*text_fields,'decision','evidence_urls')})
                 result['product'] = proposal.get('product')
+                # Keep the display order, whatever order the model cited the links in.
+                result['evidence_urls'] = [u for u in c['evidence_urls'] if u in proposal['evidence_urls']]
                 result['review_mode'] = 'Model recommendation'
                 if result['decision'] == 'adapt' and (c['blockers'] or not result['product']):
                     result['decision'] = 'watch'

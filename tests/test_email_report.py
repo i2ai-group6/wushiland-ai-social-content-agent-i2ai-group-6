@@ -15,7 +15,10 @@ def sample(mode="LLM-assisted"):
              "sources": ["menu"], "staff_review": "Confirm filming consent before publishing."}
     review = {"label": "bobatea", "decision": "watch", "reason": "Long evidence paragraph",
               "language_note": "Warning: check that this suits local customers.", "evidence_urls": [VIDEO],
-              "evidence": [{"source_url": VIDEO, "language": "es", "country": "BO", "translation": "Hello"}]}
+              "product": "Matcha Latte", "adaptation_concept": "Similar matcha, without the fruit.",
+              "creative_draft": {"hook": "Green break"},
+              "evidence": [{"source_url": VIDEO, "language": "es", "country": "BO", "translation": "Hello",
+                            "metrics": {"likes": 1234, "plays": 56789}}]}
     skipped = {**review, "label": "rejected-topic", "decision": "reject"}
     return {"start": "2026-11-30", "end": "2026-12-06", "mode": mode, "briefs": [brief],
             "weather": {"condition": "cold", "fahrenheit": 40}, "trace": ["Technical step"],
@@ -30,7 +33,8 @@ class EmailReportTests(unittest.TestCase):
         for version in (text, html):
             for wanted in ("Mon Nov 30, 12:00 PM ET", "Line three", "Shot three", "SIMULATED", VIDEO,
                            "Posted from: Bolivia", "Caption translated by AI: Hello", "filming consent",
-                           "check that this suits local customers", "Nothing has been posted"):
+                           "check that this suits local customers", "Nothing has been posted", "1,234 likes, 56,789 views",
+                           "Closest menu drink: Matcha Latte. Idea (unreviewed): Similar matcha"):
                 self.assertIn(wanted, version)
             for unwanted in ("Private reasoning", "Technical step", "Long evidence paragraph",
                              "rejected-topic", "TEMPLATE FALLBACK", "##"):

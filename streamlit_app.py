@@ -15,10 +15,11 @@ from wushiland.agent import ET, generate
 from wushiland.agent_loop import AgentPlanner
 from wushiland.chat import ChatSession, latest_result, recent_drinks, recent_ideas
 from wushiland.critic import score_briefs
-from wushiland.language import label as video_label, translate
+from wushiland.language import counts as video_counts, label as video_label, translate
 from wushiland.llm import review_trends
 from wushiland.reviews import FORMATS, add_review, load_reviews
 from wushiland.snapshot import ROOT, saved_data
+from wushiland.trend_review import drink_idea
 from wushiland.weekly import build_report
 
 RUNTIME = Path(os.getenv("WUSHILAND_RUNTIME", str(ROOT / "runtime")))
@@ -180,13 +181,14 @@ with trend_tab:
             if item.get("language_note"):
                 st.warning(item["language_note"])
             st.text(item["reason"])
-            if item.get("creative_draft"):
+            if drink_idea(item):
                 draft = item["creative_draft"]
-                st.text("Unverified idea: " + draft["hook"] + "\n" + "\n".join("- " + s for s in draft["shots"]))
+                st.text(drink_idea(item) + "\nHook: " + draft["hook"] + "\n"
+                        + "\n".join("- " + s for s in draft["shots"]))
             for index, video in enumerate(item["evidence"]):
                 url = video["source_url"]
                 st.link_button(f"Watch video {index + 1}", url)
-                st.text(f"Plays: {video['metrics'].get('plays')}. Posted: {video['published_at'][:10]}."
+                st.text(f"{video_counts(video)} Posted: {video['published_at'][:10]}."
                         + (f" Reviewed as {watched[url]['format']}." if url in watched else ""))
                 st.text(video_label(video) + "\nCaption: " + video.get("caption", "")[:300])
                 if video.get("translation"):

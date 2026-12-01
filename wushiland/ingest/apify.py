@@ -18,8 +18,11 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "https://api.apify.com/v2"
-DEFAULT_TAGS = ("boba", "bubbletea", "milktea")
-DEFAULT_PER_TAG = 15
+# Kinds of drink on the menu. Five terms of 9 results keep the volume at 45 for each platform.
+DEFAULT_TAGS = ("bubbletea", "milktea", "fruittea", "matcha", "yakult")
+DEFAULT_PER_TAG = 9
+# These appear on nearly every tea video, so they never name a topic. Drink terms can.
+GENERAL_TAGS = {"boba", "bubbletea", "milktea"}
 DEFAULT_MONTHLY_CAP = 5.00
 # Instagram hashtag results are not sorted by date, so older reels are kept as inspiration.
 # The trend loader still blocks anything older than seven days from counting as current.
@@ -29,7 +32,8 @@ MAX_SECONDS = 180
 # Free plan list prices in US dollars, used for estimates only.
 # "cap" is the most Apify may charge for one run. TikTok requires at least 0.50.
 PLATFORMS = {
-    "tiktok": {"actor": "clockworks~tiktok-scraper", "per_item": 0.0037 + 0.0013 + 0.0013, "start": 0.006, "cap": 0.50},
+    # A result, plus the date filter, the US location and the sort order.
+    "tiktok": {"actor": "clockworks~tiktok-scraper", "per_item": 0.0037 + 0.0013 * 3, "start": 0.006, "cap": 0.50},
     "instagram": {"actor": "apify~instagram-hashtag-scraper", "per_item": 0.0026, "start": 0.0, "cap": 0.20},
 }
 
@@ -75,6 +79,7 @@ def actor_input(platform, tags, per_tag):
         return {"hashtags": list(tags), "resultsType": "reels", "resultsLimit": per_tag}
     # Paid extras such as downloads, transcripts and comments stay off.
     return {"searchQueries": list(tags), "searchSection": "/video", "videoSearchDateFilter": "PAST_WEEK",
+            "videoSearchSorting": "MOST_LIKED",
             "resultsPerPage": per_tag, "shouldDownloadVideos": False, "shouldDownloadCovers": False,
             "shouldDownloadSlideshowImages": False, "shouldDownloadAvatars": False,
             "shouldDownloadMusicCovers": False, "downloadSubtitlesOptions": "NEVER_DOWNLOAD_SUBTITLES",
@@ -278,7 +283,7 @@ def normalize_row(platform, row, observed):
             "country": str(country)[:5] if country else None}
 
 
-def build_candidates(evidence, searched):
+def build_candidates(evidence):
     """Group videos by shared hashtag or sound, separately for each platform."""
     groups = {}
     for video in evidence:
@@ -289,8 +294,8 @@ def build_candidates(evidence, searched):
             groups.setdefault((video["platform"], "audio_id", video["music_id"]), []).append(video)
     candidates = []
     for (platform, kind, label), videos in groups.items():
-        # The searched tags appear on nearly everything, so they say nothing about a trend.
-        if len(videos) < 2 or kind == "hashtag" and label in searched:
+        # General tea tags appear on nearly everything, so they say nothing about a trend.
+        if len(videos) < 2 or kind == "hashtag" and label in GENERAL_TAGS:
             continue
         creators = len({video["creator"].lower() for video in videos})
         plays = [video["metrics"]["plays"] for video in videos if video["metrics"]["plays"] is not None]
@@ -399,7 +404,7 @@ def collect(runtime, tags=DEFAULT_TAGS, per_tag=DEFAULT_PER_TAG, platforms=tuple
                                        "Includes recent videos from earlier searches.",
                                        "TikTok searches run from the US. Videos can still come from other countries or languages.",
                                        f"{removed} unavailable videos removed. Instagram availability is not checked."],
-              "evidence": videos, "candidates": build_candidates(videos, set(tags) | set(DEFAULT_TAGS)),
+              "evidence": videos, "candidates": build_candidates(videos),
               "collection_problems": problems}
     folder = runtime / ("capture-apify-" + observed.strftime("%Y%m%dT%H%M%SZ"))
     save(folder / "trends.json", bundle)

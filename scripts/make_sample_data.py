@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # name, creators, lowest plays, highest plays. The last topic is deliberately too weak.
 TOPICS = (("pick-between-two-cups", 4, 40000, 90000),
           ("slow-pour-closeup", 4, 30000, 70000),
-          ("one-creator-skit", 1, 500, 4000))
+          ("one-creator-skit", 1, 8000, 15000))
 
 
 def build(now, seed=7):

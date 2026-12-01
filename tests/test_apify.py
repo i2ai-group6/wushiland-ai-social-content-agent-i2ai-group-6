@@ -126,7 +126,17 @@ class ApifyTests(unittest.TestCase):
         client = FakeApify([tiktok(1)])
         apify.collect(self.folder, platforms=["tiktok"], client=client)
         searches = [call[3]["searchQueries"] for call in client.calls if call[0] == "POST"]
-        self.assertEqual(searches, [["boba"], ["bubbletea"], ["milktea"]])
+        self.assertEqual(searches, [["bubbletea"], ["milktea"], ["fruittea"], ["matcha"], ["yakult"]])
+
+    def test_drink_terms_can_be_topics_and_general_tea_words_cannot(self):
+        rows = [tiktok(i, text="Test only #matcha #boba #bubbletea") for i in range(3)]
+        _, bundle, _ = apify.collect(self.folder, platforms=["tiktok"], client=FakeApify(rows))
+        self.assertEqual([c["label"] for c in bundle["candidates"]], ["matcha"])
+
+    def test_search_asks_for_the_most_liked_of_the_past_week_at_the_same_volume(self):
+        search = apify.actor_input("tiktok", ["matcha"], apify.DEFAULT_PER_TAG)
+        self.assertEqual((search["videoSearchSorting"], search["videoSearchDateFilter"]), ("MOST_LIKED", "PAST_WEEK"))
+        self.assertEqual(len(apify.DEFAULT_TAGS) * apify.DEFAULT_PER_TAG, 45)
 
     def test_a_later_collection_keeps_earlier_videos(self):
         apify.collect(self.folder, platforms=["tiktok"], client=FakeApify([tiktok(1)]))

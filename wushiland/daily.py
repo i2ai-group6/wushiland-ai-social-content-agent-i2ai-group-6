@@ -120,7 +120,7 @@ def main(argv=None):
     try:
         if args.collect:
             try:
-                collect(args.runtime, per_tag=10)
+                collect(args.runtime, per_tag=6)
             except ApifyError as error:
                 print(f"Collection failed, checking saved data. {error}", file=sys.stderr)
         has_key = bool(os.getenv("ANTHROPIC_API_KEY", "").strip())

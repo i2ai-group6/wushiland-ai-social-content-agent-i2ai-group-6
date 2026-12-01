@@ -54,6 +54,14 @@ def label(video):
     return f"{names[group(video)]}. Posted from: {COUNTRIES.get(code, code or 'unknown')}."
 
 
+def counts(video):
+    """Likes and views as staff read them."""
+    metrics = video.get("metrics") or {}
+    likes, views = metrics.get("likes"), metrics.get("plays", metrics.get("views"))
+    return (("Likes hidden" if likes is None else f"{likes:,.0f} likes") + ", "
+            + ("views unknown." if views is None else f"{views:,.0f} views."))
+
+
 def note(videos):
     """A warning when some captions may not be English, or most videos are from outside the US."""
     total = len(videos)

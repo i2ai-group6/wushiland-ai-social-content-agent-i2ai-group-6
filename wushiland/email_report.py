@@ -5,7 +5,8 @@ The full report, with reasons, scores and sources, stays in the saved files and 
 from datetime import date, datetime
 from html import escape
 
-from .language import label
+from .language import counts, label
+from .trend_review import drink_idea
 
 APP_URL = "https://wushiland-boba-briefs.streamlit.app"
 NOT_POSTED = "Drafts for staff review. Nothing has been posted."
@@ -57,12 +58,10 @@ def topics(result):
         if review["decision"] == "reject":
             continue
         status = "reviewed by staff" if review["decision"] == "adapt" else "not yet reviewed"
-        videos = {video["source_url"]: video for video in review.get("evidence", [])}
-        links = []
-        for url in review["evidence_urls"][:3]:
-            video = videos.get(url, {})
-            links.append((url, label(video) if video else "", video.get("translation", "")))
-        found.append((f"{review['label']} ({status})", review.get("language_note", ""), links))
+        # The saved videos are already in display order.
+        links = [(video["source_url"], f"{counts(video)} {label(video)}", video.get("translation", ""))
+                 for video in review.get("evidence", [])[:3]]
+        found.append((f"{review['label']} ({status})", drink_idea(review), review.get("language_note", ""), links))
     return found[:MAX_TOPICS]
 
 
@@ -94,8 +93,8 @@ def plain(result, spent, cap, notes):
         lines += ["", check]
     if topics(result):
         lines += ["", "", "TOPICS TO CHECK", SAMPLE]
-        for name, note, links in topics(result):
-            lines += ["", name] + ([note] if note else [])
+        for name, idea, note, links in topics(result):
+            lines += ["", name] + [text for text in (idea, note) if text]
             for url, about, translation in links:
                 lines += [f"- {url}" + (f" ({about})" if about else "")]
                 if translation:
@@ -146,8 +145,10 @@ def formatted(result, spent, cap, notes):
               for check in dict.fromkeys(brief["staff_review"] for brief in briefs)]
     if topics(result):
         parts += [f'<h2 style="{heading}">Topics to check</h2>', paragraph(SAMPLE, small)]
-        for name, note, links in topics(result):
+        for name, idea, note, links in topics(result):
             parts.append(f'<p style="margin:16px 0 4px;"><b>{escape(name)}</b></p>')
+            if idea:
+                parts.append(paragraph(idea))
             if note:
                 parts.append(paragraph(note, small))
             items = []
