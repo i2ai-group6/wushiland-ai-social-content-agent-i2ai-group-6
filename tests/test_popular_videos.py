@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from wushiland.agent import load
+from wushiland.evidence import general_tag
 from wushiland.language import counts
 from wushiland.trend_review import assess_trends, drink_idea, load_trend_evidence
 
@@ -23,7 +24,7 @@ def video(name, likes, views, language="en", country="US"):
 
 
 def topic(name, videos):
-    return {"id": name, "label": name, "evidence_urls": [item["source_url"] for item in videos]}
+    return {"id": name, "label": name, "kind": "hashtag", "evidence_urls": [item["source_url"] for item in videos]}
 
 
 def load_packet(topics):
@@ -61,6 +62,15 @@ class PopularVideoTests(unittest.TestCase):
         shared = [video("one", 9000, 30000), video("two", 8000, 30000), video("three", 7000, 30000)]
         topics = [("matcha", shared), ("matchatok", shared[:2]), ("fruit", [video("four", 2000, 5000)])]
         self.assertEqual([c["label"] for c in load_packet(topics)["candidates"]], ["matcha", "fruit", "matchatok"])
+
+    def test_general_tags_never_name_a_topic(self):
+        for tag in ("viralvideo", "DontLetThisFlop", "fyppppp", "foryoupage", "creatorsearchinsights", "tea"):
+            self.assertTrue(general_tag(tag), tag)
+        for tag in ("matcha", "matchalatte", "fruittea", "yakult", "poppingboba"):
+            self.assertFalse(general_tag(tag), tag)
+        videos = [video("one", 9000, 30000)]
+        packet = load_packet([("dontletthisflop", videos), ("matcha", videos)])
+        self.assertEqual([c["label"] for c in packet["candidates"]], ["matcha"])
 
     def test_cited_links_keep_the_display_order(self):
         packet = load_packet([("a", [video("big", 8000, 30000), video("small", 2000, 5000)])])

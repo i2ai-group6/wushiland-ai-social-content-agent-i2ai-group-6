@@ -16,13 +16,13 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from ..evidence import general_tag
+
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "https://api.apify.com/v2"
 # Kinds of drink on the menu. Five terms of 9 results keep the volume at 45 for each platform.
 DEFAULT_TAGS = ("bubbletea", "milktea", "fruittea", "matcha", "yakult")
 DEFAULT_PER_TAG = 9
-# These appear on nearly every tea video, so they never name a topic. Drink terms can.
-GENERAL_TAGS = {"boba", "bubbletea", "milktea"}
 DEFAULT_MONTHLY_CAP = 5.00
 # Instagram hashtag results are not sorted by date, so older reels are kept as inspiration.
 # The trend loader still blocks anything older than seven days from counting as current.
@@ -36,12 +36,6 @@ PLATFORMS = {
     "tiktok": {"actor": "clockworks~tiktok-scraper", "per_item": 0.0037 + 0.0013 * 3, "start": 0.006, "cap": 0.50},
     "instagram": {"actor": "apify~instagram-hashtag-scraper", "per_item": 0.0026, "start": 0.0, "cap": 0.20},
 }
-
-
-# Tags that appear on all kinds of video, so they never name a topic.
-GENERIC = {"fyp", "foryou", "foryoupage", "viral", "trending", "trend", "tiktok", "xyzbca", "capcut", "video", "fy",
-           "fyp\u30b7", "meme", "memes", "funny", "humor", "music", "dance", "dances", "global", "4u", "party",
-           "tiktoktrend"}
 
 
 def date(value):
@@ -288,14 +282,13 @@ def build_candidates(evidence):
     groups = {}
     for video in evidence:
         for tag in video["hashtags"]:
-            if tag not in GENERIC and re.fullmatch(r"\w{2,80}", tag):
+            if not general_tag(tag) and re.fullmatch(r"\w{2,80}", tag):
                 groups.setdefault((video["platform"], "hashtag", tag), []).append(video)
         if video["music_id"]:
             groups.setdefault((video["platform"], "audio_id", video["music_id"]), []).append(video)
     candidates = []
     for (platform, kind, label), videos in groups.items():
-        # General tea tags appear on nearly everything, so they say nothing about a trend.
-        if len(videos) < 2 or kind == "hashtag" and label in GENERAL_TAGS:
+        if len(videos) < 2:
             continue
         creators = len({video["creator"].lower() for video in videos})
         plays = [video["metrics"]["plays"] for video in videos if video["metrics"]["plays"] is not None]

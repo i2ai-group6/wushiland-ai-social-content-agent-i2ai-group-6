@@ -5,7 +5,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from . import guardrails, language
 from .reviews import load_reviews, reviewed_format
-from .evidence import public_video, timestamp
+from .evidence import general_tag, public_video, timestamp
 
 ET = ZoneInfo('America/New_York')
 # Staff only see videos that people watched. Either number is enough.
@@ -85,6 +85,9 @@ def load_trend_evidence(as_of, trace):
         if not isinstance(row, dict) or not isinstance(row.get('id'),str) or row['id'] in seen:
             continue
         seen.add(row['id'])
+        # Saved collections may still hold topics named after a general tag.
+        if row.get('kind') == 'hashtag' and general_tag(row.get('label')):
+            continue
         urls = row.get('evidence_urls') if isinstance(row.get('evidence_urls'),list) else []
         clips = [evidence[u] for u in dict.fromkeys(u for u in urls if isinstance(u,str)) if u in evidence]
         if not clips:
