@@ -84,30 +84,33 @@ The two runs are not directly comparable: the menu, rules and instructions all c
 
 ## 8. Human ratings
 
-Two team members each rated all 20 briefs from the first run in section 2, from 1 (would not use) to 5. "Would staff film it" stands for usefulness. Read from the shared rating sheet on November 30, 2026.
+All five team members and the business contact each rated all 20 briefs from the first run in section 2, from 1 (would not use) to 5. "Would staff film it" stands for usefulness. Team scores were read from the team's shared rating sheet, one tab per member, on December 2, 2026. The business scores come from its own rating file, dated November 30, 2026. This file does not check who typed each score.
 
 | Rater | Would staff film it | On brand |
 |---|---|---|
 | Griffin Lin | 2.95 | 2.90 |
+| Jocelyn Wang | 3.25 | 4.05 |
+| Heather Nguyen | 3.55 | 3.45 |
 | Zipu Wang | 3.10 | 3.75 |
-| **Both team members** | **3.03** | **3.33** |
+| Chavakorn Arunkunarax | 2.90 | 3.30 |
+| **Five team members** | **3.15** | **3.49** |
 | Business contact | 3.00 | 2.75 |
-| **All three raters** | **3.02** | **3.13** |
+| **All six raters** | **3.13** | **3.37** |
 
 The business rated all 20 briefs on November 30, 2026. Its on brand average is **below the target of 3**.
 
 | Team members only | Would staff film it | On brand |
 |---|---|---|
-| Briefs averaging 3 or higher | 15 of 20 | 17 of 20 |
-| Lowest briefs | B12 and B15 (1.5) | B15 and B18 (2.0) |
+| Briefs averaging 3 or higher | 15 of 20 | 18 of 20 |
+| Lowest briefs | B10 (2.2) | B18 (2.4) |
 
-The combined averages meet the target of 3, the first one only just. One team rater is below 3 on both, and the business is below 3 on brand.
+The combined averages meet the target of 3, the first one only just. Two team raters are below 3 on at least one measure (Griffin on both, Chavakorn on would film), and the business is below 3 on brand.
 
 Raters' comments said several briefs repeat or nearly duplicate others, which matches the weakness in section 2.
 
 Read these with care:
 - The team raters built the tool, so they are not independent.
-- Two of the five team members and one business contact have rated.
+- Five team members and one business contact have rated.
 - The briefs used the earlier four tea menu, before the full menu, brand scoring, filming checks and the time promise rule. They do not measure the current version.
 
 `python scripts/evaluate.py ratings FILE.csv` summarises a rating file.

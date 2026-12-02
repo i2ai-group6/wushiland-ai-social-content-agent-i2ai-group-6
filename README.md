@@ -199,7 +199,7 @@ Summary of [docs/EVALUATION.md](docs/EVALUATION.md), which has the method and wh
 | Check | Result |
 |---|---|
 | 20 briefs over four weeks, full menu (November 27) | 18 agent drafts and 2 templates, none on a blocked day, none without a source or reason |
-| Team ratings of an earlier 20 briefs (2 of 5 members) | Would film 3.03, on brand 3.33, out of 5 |
+| Team ratings of an earlier 20 briefs (all 5 members) | Would film 3.15, on brand 3.49, out of 5 |
 | Business ratings of the same briefs | Would film 3.00, on brand 2.75 (below the target of 3) |
 
 The ratings cover an older version of the tool with a four drink menu. The business feedback and the changes made after it are in section 10 of the evaluation.
