@@ -297,11 +297,11 @@ We did not run AgentDojo against our agent, so we make no claim about its resist
 
 | Name | GitHub | Bio |
 |---|---|---|
-| Jocelyn Wang | [JocelynWang0414](https://github.com/JocelynWang0414) | _to be added_ |
-| Griffin Lin | [GriffinXL](https://github.com/GriffinXL) | _to be added_ |
-| Chavakorn Arunkunarax | [Chavakorn8448](https://github.com/Chavakorn8448) | _to be added_ |
-| Zipu Wang | [Zipu-Wang](https://github.com/Zipu-Wang) | _to be added_ |
-| Heather Nguyen | [heatheer-hub](https://github.com/heatheer-hub) | _to be added_ |
+| Jocelyn Wang | [JocelynWang0414](https://github.com/JocelynWang0414) | Carnegie Mellon student focused on LLM applications, RAG, MCP, AI agents, NLP and data pipelines. She built the first weekly brief prototype, defined the trend and context data schema, developed the trend retrieval workflow, and set up the project repository and board. |
+| Griffin Lin | [GriffinXL](https://github.com/GriffinXL) | Carnegie Mellon student with strengths in data analysis, machine learning and database management. He built the video data upload, validation and trend evidence levels, ran the first round of brief ratings, and designed the poster's business panel. |
+| Chavakorn Arunkunarax | [Chavakorn8448](https://github.com/Chavakorn8448) | Carnegie Mellon student who builds, trains and manages AI systems. He rebuilt the planning agent on Claude with custom tools, added Apify video collection with spending limits, scheduled reports and alerts, guardrails and their evaluation, and the code demo. |
+| Zipu Wang | [Zipu-Wang](https://github.com/Zipu-Wang) | Carnegie Mellon student specializing in machine learning engineering, data processing and pipeline construction, and the team's AI architect. He worked on the evaluation rubric and guardrail comparison, selected the research paper, and designed the poster's system workflow panel. |
+| Heather Nguyen | [heatheer-hub](https://github.com/heatheer-hub) | Carnegie Mellon student with a background in business strategy and finance (BBA, VinUniversity). She led client communication, wrote the scope and progress reports, built the cost-benefit pricing tiers, and prepared the live app demo. |
 
 Carnegie Mellon University, 95-891 Introduction to AI, Fall 2026. Intellectual property terms are to be confirmed with the course instructor. Project board: [GitHub project](https://github.com/users/JocelynWang0414/projects/1/views/1).
 
