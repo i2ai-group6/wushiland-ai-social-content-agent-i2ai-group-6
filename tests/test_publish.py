@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from wushiland import publish
 from wushiland.chat import latest_result
+from wushiland.ingest.apify import DEFAULT_TAGS
 from wushiland.snapshot import saved_data
 
 
@@ -43,6 +44,16 @@ class PublishTests(unittest.TestCase):
         write(self.shared / "apify" / "pending-instagram.json", {})
         publish.save(self.root / "empty", self.shared)
         self.assertFalse((self.shared / "apify" / "pending-instagram.json").exists())
+
+    def test_unfinished_runs_travel_for_every_search_term(self):
+        first, second = self.root / "first", self.root / "second"
+        names = [f"pending-tiktok-{term}.json" for term in DEFAULT_TAGS] + ["pending-instagram.json"]
+        for name in names:
+            write(first / "apify" / name, {"run_id": name, "month": "2026-12", "reserved": 0.5})
+        publish.save(first, self.shared)
+        publish.restore(second, self.shared)
+        for name in names:
+            self.assertEqual(json.loads((second / "apify" / name).read_text())["run_id"], name)
 
     def test_saving_needs_permission(self):
         os.environ.pop("WUSHILAND_ALLOW_PUBLISH", None)

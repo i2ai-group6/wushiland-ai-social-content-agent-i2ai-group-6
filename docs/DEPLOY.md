@@ -19,7 +19,7 @@ WUSHILAND_LIVE_WEATHER = "1"
 
 The hosted page never collects data itself. It reads the newest data that the scheduled jobs save in `shared/`. Files written by the page (approvals, video reviews) can be lost when it restarts, so download approvals.
 
-Never commit `.streamlit/secrets.toml` or `.env`.
+Commit `.streamlit/config.toml` and `static/`: the page's theme and pictures come from them. Never commit `.streamlit/secrets.toml` or `.env`.
 
 ## Automatic data on GitHub Actions
 

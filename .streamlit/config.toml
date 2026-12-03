@@ -1,0 +1,31 @@
+# Look and serving settings for the staff page. Secrets go in secrets.toml, which Git ignores.
+
+[server]
+# Serves static/ at app/static/, so photos are cached by the browser instead of resent.
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+# Matcha green, cream and sand, taken from the shop's own Matcha Series photos.
+primaryColor = "#35592B"
+backgroundColor = "#FBF9F4"
+secondaryBackgroundColor = "#F2EDE2"
+textColor = "#1E2A1C"
+linkColor = "#35592B"
+borderColor = "#E3DBC9"
+showWidgetBorder = true
+baseRadius = "0.75rem"
+buttonRadius = "full"
+greenColor = "#4A7A2E"
+yellowColor = "#A87400"
+redColor = "#B5403A"
+blueColor = "#3F6B86"
+font = "DM Sans:https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..800&display=swap"
+headingFont = "Marcellus:https://fonts.googleapis.com/css2?family=Marcellus&display=swap"
+headingFontWeights = 400

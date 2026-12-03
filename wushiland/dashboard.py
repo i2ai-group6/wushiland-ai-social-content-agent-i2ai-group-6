@@ -53,6 +53,13 @@ def use_allowance(runtime, kind, limit, today=None):
     return True
 
 
+def allowance_left(runtime, kind, limit, today=None):
+    """How many uses of this kind remain today, without counting one."""
+    today = str(today or datetime.now(ET).date())
+    used = read_json(Path(runtime) / "usage.json", {}).get(today, {}).get(kind, 0)
+    return max(0, limit - used)
+
+
 def data_age_days(result, today=None):
     """Days since the trend data was observed, or None when there is none."""
     stamp = result.get("trend_evidence", {}).get("snapshot_at")

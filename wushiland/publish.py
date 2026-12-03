@@ -15,9 +15,10 @@ from .snapshot import ROOT
 
 SHARED = ROOT / "shared"
 # History and spending records that the next run needs.
-STATE = ("alerts.json", "spend.json", "apify/spend.json",
-         "apify/pending-instagram.json", "apify/pending-tiktok-boba.json",
-         "apify/pending-tiktok-bubbletea.json", "apify/pending-tiktok-milktea.json")
+STATE = ("alerts.json", "spend.json", "apify/spend.json")
+# Collection runs that were started but not finished, one file per run. They are found by
+# pattern, so a new search term is carried without changing this list.
+PENDING = "apify/pending-*.json"
 OLDEST = "capture-apify-00000000T000000Z"
 
 
@@ -29,7 +30,8 @@ def copy(source, target):
 def restore(runtime, shared):
     """Bring saved state onto a fresh machine without replacing newer local files."""
     runtime, shared = Path(runtime), Path(shared)
-    for name in STATE:
+    names = [*STATE, *(path.relative_to(shared) for path in shared.glob(PENDING))]
+    for name in names:
         if (shared / name).exists() and not (runtime / name).exists():
             copy(shared / name, runtime / name)
     # A restored report stops the same week from being paid for twice.
@@ -47,9 +49,12 @@ def save(runtime, shared):
     for name in STATE:
         if (runtime / name).exists():
             copy(runtime / name, shared / name)
-        elif "pending" in name:
+    for stale in shared.glob(PENDING):
+        if not (runtime / stale.relative_to(shared)).exists():
             # A finished run must not stay marked as pending.
-            (shared / name).unlink(missing_ok=True)
+            stale.unlink()
+    for pending in runtime.glob(PENDING):
+        copy(pending, shared / pending.relative_to(runtime))
     captures = sorted(runtime.glob("capture-apify-*/trends.json"))
     if captures:
         copy(captures[-1], shared / "capture" / "trends.json")

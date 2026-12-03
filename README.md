@@ -71,7 +71,7 @@ The last step is the goal, not a measured result.
 | Memory of the last three weeks so the agent avoids repeating ideas | `wushiland/chat.py`, `wushiland/agent_loop.py` |
 | Scheduled data saved for the hosted page (private repository only) | `wushiland/publish.py` |
 | Monday report sent as a short formatted email, and daily trend alerts, with Telegram, Slack or Discord as other options | `wushiland/weekly.py`, `wushiland/email_report.py`, `wushiland/daily.py` |
-| Password protected staff page, built with Streamlit [9], with approval and chat | `streamlit_app.py`, `wushiland/chat.py` |
+| Password protected staff page, built with Streamlit [9]: the week's posting schedule, each draft as a three-step storyboard to edit and approve, trend and video review, the menu with drink photos, alerts and chat | `streamlit_app.py`, `wushiland/ui.py`, `wushiland/ui.css`, `wushiland/chat.py` |
 | Evaluation script and rating sheet | `scripts/evaluate.py` |
 
 ## How it works
@@ -178,6 +178,8 @@ python -m wushiland.chat                    # chat in the terminal
 ```
 
 Without a model key everything still runs and produces labelled templates.
+
+The staff page's colours and fonts are set in `.streamlit/config.toml`, which also serves the pictures in `static/img`. The fonts, DM Sans and Marcellus, load from Google Fonts when the page opens. The pictures are small WebP crops of Wushiland Boba's own Matcha series and menu photos. Promotion pictures are left out because briefs never mention prices or offers.
 
 Deployment and scheduling steps are in [docs/DEPLOY.md](docs/DEPLOY.md).
 

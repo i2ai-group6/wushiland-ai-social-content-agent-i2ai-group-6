@@ -24,6 +24,13 @@ class DashboardTests(unittest.TestCase):
                          [True, True, False])
         self.assertTrue(dashboard.use_allowance(self.folder, "plans", 2, date(2026, 12, 4)))
 
+    def test_allowance_left_counts_without_using(self):
+        day = date(2026, 12, 3)
+        self.assertEqual(dashboard.allowance_left(self.folder, "chats", 3, day), 3)
+        dashboard.use_allowance(self.folder, "chats", 3, day)
+        self.assertEqual([dashboard.allowance_left(self.folder, "chats", 3, day) for _ in range(2)], [2, 2])
+        self.assertEqual(dashboard.allowance_left(self.folder, "plans", 3, day), 3)
+
     def test_edits_are_checked_before_approval(self):
         result = generate(date(2026, 12, 7), as_of=date(2026, 12, 7))
         brief = result["briefs"][0]

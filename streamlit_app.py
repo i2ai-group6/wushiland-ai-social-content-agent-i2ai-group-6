@@ -2,6 +2,7 @@
 
 Run with: streamlit run streamlit_app.py
 It needs APP_PASSWORD. It never collects data and never posts anything.
+The look is in wushiland/ui.py and wushiland/ui.css. Photos are served from static/img.
 """
 import os
 import time
@@ -10,19 +11,19 @@ from pathlib import Path
 
 import streamlit as st
 
-from wushiland import budget, dashboard
-from wushiland.agent import ET, generate
+from wushiland import budget, dashboard, guardrails, ui
+from wushiland.agent import ET, generate, load
 from wushiland.agent_loop import AgentPlanner
 from wushiland.chat import ChatSession, latest_result, recent_drinks, recent_ideas
 from wushiland.critic import score_briefs
-from wushiland.language import counts as video_counts, label as video_label, translate
+from wushiland.language import label as video_label, translate
 from wushiland.llm import review_trends
 from wushiland.reviews import FORMATS, add_review, load_reviews
 from wushiland.snapshot import ROOT, saved_data
-from wushiland.trend_review import drink_idea
 from wushiland.weekly import build_report
 
 RUNTIME = Path(os.getenv("WUSHILAND_RUNTIME", str(ROOT / "runtime")))
+LOGO = ROOT / "static" / "img" / "logo.png"
 
 
 def setting(name, default=""):
@@ -35,27 +36,62 @@ def setting(name, default=""):
     return os.getenv(name, default)
 
 
-st.set_page_config(page_title="Wushiland Boba video briefs", page_icon="🍵", layout="wide")
-st.title("Wushiland Boba: weekly video briefs")
+def limit(name, default):
+    """A daily limit from the settings. A value that is not a whole number keeps the default."""
+    try:
+        return max(0, int(setting(name, str(default))))
+    except ValueError:
+        return default
+
+
+def spending():
+    """Spent and cap this month, or the reason they cannot be read."""
+    try:
+        return budget.spent_this_month(), budget.monthly_cap(), None
+    except budget.BudgetError as error:
+        return 0.0, 0.0, str(error)
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def menu():
+    products = load("products")
+    return products, load("menu_options"), {product["name"]: product["category"] for product in products}
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def planned_recently(start, runtime):
+    return set(recent_drinks(start, runtime))
+
+
+st.set_page_config(page_title="Wushiland Boba video briefs", page_icon=str(LOGO), layout="wide",
+                   initial_sidebar_state="collapsed")
+st.html(ui.stylesheet())
 
 password = setting("APP_PASSWORD")
 if len(password) < 8:
+    st.html(ui.locked())
     st.error("The page is locked. Set APP_PASSWORD (at least 8 characters) in the server secrets.")
     st.stop()
 if not st.session_state.get("signed_in"):
-    with st.form("sign_in"):
-        entered = st.text_input("Password", type="password")
-        if st.form_submit_button("Sign in"):
-            if st.session_state.get("failures", 0) >= 5:
-                st.error("Too many attempts. Close this tab and try later.")
-            elif dashboard.password_matches(entered, password):
-                st.session_state.signed_in = True
-                st.rerun()
-            else:
-                st.session_state.failures = st.session_state.get("failures", 0) + 1
-                # Slow down repeated guessing.
-                time.sleep(2)
-                st.error("Wrong password.")
+    art, panel = st.columns([1.05, 1], gap="large", vertical_alignment="center")
+    with art:
+        st.html(ui.signin_art())
+    with panel:
+        st.html(ui.signin_heading())
+        with st.form("sign_in", border=False):
+            entered = st.text_input("Password", type="password", placeholder="Staff password")
+            if st.form_submit_button("Sign in", type="primary", icon=":material/login:", width="stretch"):
+                if st.session_state.get("failures", 0) >= 5:
+                    st.error("Too many attempts. Close this tab and try later.")
+                elif dashboard.password_matches(entered, password):
+                    st.session_state.signed_in = True
+                    st.rerun()
+                else:
+                    st.session_state.failures = st.session_state.get("failures", 0) + 1
+                    # Slow down repeated guessing.
+                    time.sleep(2)
+                    st.error("Wrong password.")
+        st.html(ui.signin_note())
     st.stop()
 
 key = setting("ANTHROPIC_API_KEY")
@@ -65,176 +101,231 @@ if key:
 for name in ("WUSHILAND_MONTHLY_CAP_USD", "WUSHILAND_CLAUDE_MODEL"):
     if setting(name):
         os.environ[name] = setting(name)
-RUN_LIMIT = int(setting("DAILY_RUN_LIMIT", "10"))
-CHAT_LIMIT = int(setting("DAILY_CHAT_LIMIT", "40"))
+RUN_LIMIT = limit("DAILY_RUN_LIMIT", 10)
+CHAT_LIMIT = limit("DAILY_CHAT_LIMIT", 40)
 
 if "result" not in st.session_state:
     st.session_state.result = latest_result(RUNTIME)
+# A message saved before a rerun, shown once after it.
+if "flash" in st.session_state:
+    st.toast(st.session_state.pop("flash"), icon=":material/check_circle:")
 
-with st.sidebar:
-    st.header("Status")
-    if not os.getenv("ANTHROPIC_API_KEY"):
-        st.warning("No model key. Plans will be templates.")
-    try:
-        st.metric("Model spend this month", f"${budget.spent_this_month():.2f} of ${budget.monthly_cap():.0f}")
-    except budget.BudgetError as error:
-        st.error(str(error))
-    current = st.session_state.result
-    if current:
-        age = dashboard.data_age_days(current)
-        if age is None:
-            st.warning("No trend data was available.")
-        elif age > 7:
-            st.warning(f"Trend data is {age} days old.")
-        else:
-            st.success(f"Trend data is {age} days old.")
-    st.caption("Staff review everything. Nothing is posted automatically.")
+result = st.session_state.result
+has_key = bool(os.getenv("ANTHROPIC_API_KEY"))
+spent, cap, spend_error = spending()
+products, options, categories = menu()
+now = datetime.now(ET)
+approved = dashboard.approvals_for(RUNTIME, result) if result else []
+done = {item["draft_id"] for item in approved}
 
-plan_tab, trend_tab, alert_tab, chat_tab, how_tab = st.tabs(
-    ["Plan and approve", "Trends and video review", "Alerts", "Ask", "How it was made"])
+with st.container(key="topbar"):
+    brand, account = st.columns([5, 1], vertical_alignment="center")
+    with brand:
+        st.html(ui.top_bar())
+    with account:
+        with st.container(horizontal=True, horizontal_alignment="right"):
+            if st.button("Sign out", icon=":material/logout:", type="tertiary"):
+                for name in ("signed_in", "result", "chat", "history", "failures"):
+                    st.session_state.pop(name, None)
+                st.rerun()
+st.html(ui.hero(result, len(approved), has_key))
+st.html(ui.kpis(result, len(approved), dashboard.data_age_days(result) if result else None,
+                spent, cap, spend_error, now))
+
+plan_tab, trend_tab, menu_tab, alert_tab, chat_tab, how_tab = st.tabs([
+    ":material/movie: Plan and approve", ":material/trending_up: Trends and video review",
+    ":material/local_cafe: Menu", ":material/notifications: Alerts", ":material/forum: Ask",
+    ":material/route: How it was made"])
 
 with plan_tab:
-    today = datetime.now(ET).date()
-    with st.form("plan"):
-        start = st.date_input("First day of the week", value=today - timedelta(days=today.weekday()) + timedelta(weeks=1))
-        wish = st.text_area("Request for the agent (optional)", max_chars=600,
-                            help="Sent to the model. Do not enter sales figures or private information.")
-        go = st.form_submit_button("Plan this week", type="primary")
-    if go:
-        if not dashboard.use_allowance(RUNTIME, "plans", RUN_LIMIT):
-            st.error("Today's planning limit is reached.")
-        else:
-            try:
-                with st.spinner("The agent is working. This can take a minute or two."), dashboard.PLAN_LOCK, saved_data(RUNTIME):
-                    has_key = bool(os.getenv("ANTHROPIC_API_KEY"))
-                    planner = AgentPlanner(wish, recent_ideas=recent_ideas(start, RUNTIME),
-                                           recent_drinks=recent_drinks(start, RUNTIME)) if has_key else None
-                    result = generate(start, planner=planner,
-                                      reviewer=review_trends if has_key else None,
-                                      critic=score_briefs if has_key else None, translator=translate if has_key else None,
-                                      live_weather=setting("WUSHILAND_LIVE_WEATHER") == "1")
-                dashboard.write_json(RUNTIME / "reports" / f"week-{start}.json", result)
-                st.session_state.result = result
-                st.session_state.pop("chat", None)
-                st.rerun()
-            except ValueError as error:
-                st.error(str(error))
+    today = now.date()
+    with st.expander("Plan a different week" if result else "Plan a week", expanded=not result,
+                     icon=":material/edit_calendar:"):
+        with st.form("plan", border=False):
+            when, request = st.columns([1, 2.4])
+            start = when.date_input("First day of the week",
+                                    value=today - timedelta(days=today.weekday()) + timedelta(weeks=1))
+            wish = request.text_area("Request for the agent (optional)", max_chars=600, height=96,
+                                     placeholder="For example: one video about oat milk for tea lattes.",
+                                     help="Sent to the model. Do not enter sales figures or private information.")
+            left = dashboard.allowance_left(RUNTIME, "plans", RUN_LIMIT)
+            st.caption(f"Planning takes a minute or two. {left} of {RUN_LIMIT} plans left today.")
+            go = st.form_submit_button("Plan this week", type="primary", icon=":material/auto_awesome:")
+        if go:
+            if not dashboard.use_allowance(RUNTIME, "plans", RUN_LIMIT):
+                st.error("Today's planning limit is reached.")
+            else:
+                try:
+                    with st.spinner("The agent is working. This can take a minute or two."), \
+                            dashboard.PLAN_LOCK, saved_data(RUNTIME):
+                        planner = AgentPlanner(wish, recent_ideas=recent_ideas(start, RUNTIME),
+                                               recent_drinks=recent_drinks(start, RUNTIME)) if has_key else None
+                        fresh = generate(start, planner=planner,
+                                         reviewer=review_trends if has_key else None,
+                                         critic=score_briefs if has_key else None,
+                                         translator=translate if has_key else None,
+                                         live_weather=setting("WUSHILAND_LIVE_WEATHER") == "1")
+                    dashboard.write_json(RUNTIME / "reports" / f"week-{start}.json", fresh)
+                    st.session_state.result = fresh
+                    st.session_state.pop("chat", None)
+                    st.session_state.flash = f"Planned the week of {start:%B} {start.day}."
+                    st.rerun()
+                except ValueError as error:
+                    st.error(str(error))
 
-    result = st.session_state.result
     if not result:
-        st.info("No plan yet. Choose a week and select Plan this week.")
+        st.html(ui.empty_state("No plan yet", "Choose a week above and select Plan this week. "
+                                              "The agent drafts up to five briefs for staff to review."))
     else:
-        st.subheader(f"{result['start']} to {result['end']}")
         if result["mode"] == "Templates":
-            st.error("TEMPLATE FALLBACK. The AI agent did not produce these briefs.")
+            st.error("TEMPLATE FALLBACK. The AI agent did not produce these briefs.", icon=":material/warning:")
         elif result["mode"] == "Mixed":
-            st.warning("Some briefs are templates, not AI drafts.")
-        weather = result["weather"]
-        st.caption(f"{weather.get('label', 'SIMULATED')} weather: {weather['condition']}, {weather['fahrenheit']}F. "
-                   f"Audience: {weather['audience']}. Drafting mode: {result['mode']}.")
-        events = [f"{e['name']} ({'no posting' if e.get('kind') == 'avoid' else e['start']})" for e in result["events"]]
-        st.text("Calendar: " + (", ".join(events) or "no listed events"))
+            st.warning("Some briefs are templates, not AI drafts.", icon=":material/warning:")
+        st.html(ui.section("Posting schedule", "The week at a glance",
+                           "Suggested posting times, with the campus dates and holidays the agent was given."))
+        st.html(ui.schedule(result, categories, today))
+
+        heading, actions = st.columns([3, 2], vertical_alignment="bottom")
+        with heading:
+            st.html(ui.section("Drafts to review", "Ranked by fit",
+                               "Edit anything, then approve it. Approved briefs go to headquarters in a file "
+                               "you download and send yourself."))
+        with actions:
+            with st.container(horizontal=True, horizontal_alignment="right"):
+                if approved:
+                    st.download_button(f"Download {len(approved)} approved brief(s)",
+                                       dashboard.submission_text(approved), file_name=f"approved-{result['start']}.txt",
+                                       type="primary", icon=":material/send:", on_click="ignore")
+                notes = [f"Model spend unavailable. {spend_error}"] if spend_error else []
+                report = build_report(result, spent, cap, notes)
+                st.download_button("Download the full weekly report", report, file_name=f"week-{result['start']}.md",
+                                   icon=":material/description:", on_click="ignore")
         if not result["briefs"]:
             st.warning("No eligible posting date remains in this week.")
-        done = {item["draft_id"] for item in dashboard.approvals_for(RUNTIME, result)}
         for number, brief in enumerate(result["briefs"], 1):
-            label = f"{number}. {brief['product']}, {brief['posting_time'][:10]}"
-            label += f", brand fit {brief['brand_score']}/5" if "brand_score" in brief else ", not brand scored"
-            with st.expander(label + (" (approved)" if dashboard.draft_id(brief) in done else ""), expanded=number == 1):
-                st.text(brief["hook"])
-                with st.form(f"approve-{result['start']}-{dashboard.draft_id(brief)}"):
-                    hook = st.text_input("Hook", brief["hook"])
-                    concept = st.text_area("Concept", brief["concept"])
-                    script = st.text_area("Script, three lines", "\n".join(brief["script"]), height=170)
-                    shots = st.text_area("Shots, three lines", "\n".join(brief["shots"]), height=170)
-                    reviewer = st.text_input("Your name")
-                    if st.form_submit_button("Approve for headquarters"):
-                        edits = {"hook": hook, "concept": concept,
-                                 "script": [line for line in script.splitlines() if line.strip()],
-                                 "shots": [line for line in shots.splitlines() if line.strip()]}
-                        try:
-                            dashboard.approve(RUNTIME, result, brief, edits, reviewer)
-                            st.success("Approved. Download the submission below.")
-                        except ValueError as error:
-                            st.error(str(error))
-                st.text("Why:\n" + "\n".join("- " + line for line in brief["rationale"]))
-                for source in dict.fromkeys(brief["sources"]):
-                    if source.startswith("https://"):
-                        st.link_button(source[:80], source)
-                st.caption(brief["staff_review"])
-        records = dashboard.approvals_for(RUNTIME, result)
-        if records:
-            st.download_button(f"Download {len(records)} approved brief(s)", dashboard.submission_text(records),
-                               file_name=f"approved-{result['start']}.txt")
-        report = build_report(result, budget.spent_this_month(), budget.monthly_cap())
-        st.download_button("Download the full weekly report", report, file_name=f"week-{result['start']}.md")
+            draft = dashboard.draft_id(brief)
+            with st.container(border=True, key=f"brief-{number}"):
+                st.html(ui.brief_card(number, brief, categories.get(brief["product"]), draft in done))
+                with st.expander(ui.reasons_label(brief), icon=":material/fact_check:"):
+                    st.html(ui.reasons(brief))
+                    for source in dict.fromkeys(brief["sources"]):
+                        if source.startswith("https://"):
+                            st.link_button(source[:80], source, icon=":material/open_in_new:")
+                with st.expander("Edit and approve again" if draft in done else "Edit and approve",
+                                 icon=":material/task_alt:"):
+                    with st.form(f"approve-{result['start']}-{draft}", border=False):
+                        hook = st.text_input("Hook", brief["hook"])
+                        concept = st.text_area("Concept", brief["concept"])
+                        left_side, right_side = st.columns(2)
+                        script = left_side.text_area("Script, three lines", "\n".join(brief["script"]), height=210)
+                        shots = right_side.text_area("Shots, three lines", "\n".join(brief["shots"]), height=210)
+                        reviewer = st.text_input("Your name")
+                        if st.form_submit_button("Approve for headquarters", type="primary",
+                                                 icon=":material/check:"):
+                            edits = {"hook": hook, "concept": concept,
+                                     "script": [line for line in script.splitlines() if line.strip()],
+                                     "shots": [line for line in shots.splitlines() if line.strip()]}
+                            try:
+                                dashboard.approve(RUNTIME, result, brief, edits, reviewer)
+                            except ValueError as error:
+                                st.error(str(error))
+                            else:
+                                st.session_state.flash = f"Approved brief {number}. Download the approved file above."
+                                st.rerun()
 
 with trend_tab:
-    st.write("A small sample, not a trending chart. A trend can be adopted only after staff record "
-             "the same format in three of its videos, then plan the week again.")
-    reviews = (st.session_state.result or {}).get("trend_reviews", [])
+    reviews = (result or {}).get("trend_reviews", [])
+    st.html(ui.trend_intro(reviews))
     if not reviews:
         st.info("No trend candidates in this plan. Collect videos first.")
     watched = load_reviews()
-    for item in reviews:
-        with st.expander(f"{item['label']}: {item['decision']}"):
+    for number, item in enumerate(reviews, 1):
+        with st.container(border=True, key=f"topic-{number}"):
+            st.html(ui.topic_card(number, item, categories))
             if item.get("language_note"):
-                st.warning(item["language_note"])
-            st.text(item["reason"])
-            if drink_idea(item):
-                draft = item["creative_draft"]
-                st.text(drink_idea(item) + "\nHook: " + draft["hook"] + "\n"
-                        + "\n".join("- " + s for s in draft["shots"]))
-            for index, video in enumerate(item["evidence"]):
-                url = video["source_url"]
-                st.link_button(f"Watch video {index + 1}", url)
-                st.text(f"{video_counts(video)} Posted: {video['published_at'][:10]}."
-                        + (f" Reviewed as {watched[url]['format']}." if url in watched else ""))
-                st.text(video_label(video) + "\nCaption: " + video.get("caption", "")[:300])
-                if video.get("translation"):
-                    st.text("Caption translated by AI: " + video["translation"])
-                with st.form(f"watch-{item['candidate_id']}-{index}"):
-                    seen = st.selectbox("Format you saw", FORMATS)
-                    name = st.text_input("Your name")
-                    if st.form_submit_button("I watched this video"):
-                        try:
-                            add_review(url, seen, name)
-                            st.success("Saved.")
-                        except ValueError as error:
-                            st.error(str(error))
+                st.warning(item["language_note"], icon=":material/translate:")
+            videos = item.get("evidence", [])
+            if not videos:
+                continue
+            with st.expander(f"Watch and review {len(videos)} video{'s' if len(videos) != 1 else ''}",
+                             icon=":material/play_circle:"):
+                columns = st.columns(2)
+                for index, video in enumerate(videos):
+                    url = video["source_url"]
+                    with columns[index % 2], st.container(border=True, key=f"video-{number}-{index}"):
+                        st.html(ui.video_head(index, video, watched.get(url)))
+                        st.text(video_label(video))
+                        st.text("Caption: " + video.get("caption", "")[:300])
+                        if video.get("translation"):
+                            st.text("Caption translated by AI: " + video["translation"])
+                        st.link_button(f"Watch video {index + 1}", url, icon=":material/open_in_new:",
+                                       width="stretch")
+                        with st.form(f"watch-{item['candidate_id']}-{index}", border=False):
+                            seen = st.selectbox("Format you saw", FORMATS,
+                                                format_func=lambda value: ui.FORMAT_NAMES.get(value, value))
+                            name = st.text_input("Your name")
+                            if st.form_submit_button("I watched this video", icon=":material/visibility:",
+                                                     width="stretch"):
+                                try:
+                                    add_review(url, seen, name)
+                                except ValueError as error:
+                                    st.error(str(error))
+                                else:
+                                    st.session_state.flash = f"Saved: video {index + 1} reviewed as {seen}."
+                                    st.rerun()
+
+with menu_tab:
+    st.html(ui.menu_banner(len(products)))
+    present = {product["category"] for product in products}
+    choices = ["All"] + [name for name in ui.CATEGORY_ORDER if name in present]
+    chosen = st.pills("Category", choices, default="All", key="menu_category", label_visibility="collapsed")
+    popular_only = st.toggle("Popular only (a crown on the menu)", key="menu_popular")
+    planned = {brief["product"] for brief in result["briefs"]} if result else set()
+    recent = planned_recently(result["start"], str(RUNTIME)) if result else set()
+    cold = bool(result) and guardrails.is_cold(result["weather"])
+    st.html(ui.menu_grid(products, chosen, popular_only, planned, recent, cold))
+    st.html(ui.ordering(options))
 
 with alert_tab:
     # The scheduled check saves alerts to the shared folder on the hosted page.
     local = RUNTIME / "alerts.json"
     state = dashboard.read_json(local if local.exists() else ROOT / "shared" / "alerts.json", {})
     last = state.get("last_run")
+    alerts = state.get("alerts", [])
+    st.html(ui.section("Topics several creators are posting", "Daily check",
+                       "Each alert is a lead to check, not a verified trend. Watch the videos before using an idea."))
     if not last:
         st.info("The daily check has not run here yet.")
     else:
-        st.write(f"Last check: {last['date']}. Qualifying topics: {last['qualifying']}.")
-        if last["warming_up"]:
+        st.html(ui.alerts_status(last, len(alerts)))
+        if last.get("warming_up"):
             st.warning("Warming up. Alerts start after one week of history.")
-    for alert in reversed(state.get("alerts", [])):
-        st.subheader(alert["date"])
-        if alert.get("language_note"):
-            st.warning(alert["language_note"])
-        st.text(f"{alert['label']}\n{alert['reason']}\nUnreviewed idea: {alert['idea']}")
-        for text in alert.get("translations", []):
-            st.text("Caption translated by AI: " + text)
-        for link in alert["links"]:
-            st.link_button(link[:80], link)
+    if last and not alerts:
+        st.html(ui.empty_state("No alerts yet", "New topics appear here after the daily check finds them.", "info"))
+    for number, alert in enumerate(reversed(alerts), 1):
+        with st.container(border=True, key=f"alert-{number}"):
+            st.html(ui.alert_card(alert))
+            if alert.get("language_note"):
+                st.warning(alert["language_note"], icon=":material/translate:")
+            for text in alert.get("translations", []):
+                st.text("Caption translated by AI: " + text)
+            with st.container(horizontal=True):
+                for index, link in enumerate(alert.get("links", []), 1):
+                    st.link_button(f"{ui.platform(link)} video {index}", link, icon=":material/open_in_new:")
 
 with chat_tab:
-    if not st.session_state.result:
-        st.info("Plan a week first.")
-    elif not os.getenv("ANTHROPIC_API_KEY"):
-        st.info("Chat needs a model key.")
+    if not result:
+        st.html(ui.empty_state("Plan a week first", "The assistant answers questions about a saved plan.", "info"))
+    elif not has_key:
+        st.html(ui.empty_state("Chat needs a model key", "Ask an administrator to add the model key to the "
+                                                         "server secrets.", "lock"))
     else:
         if "chat" not in st.session_state:
-            st.session_state.chat = ChatSession(st.session_state.result)
+            st.session_state.chat = ChatSession(result)
             st.session_state.history = []
+        st.html(ui.chat_intro(result, dashboard.allowance_left(RUNTIME, "chats", CHAT_LIMIT), CHAT_LIMIT))
         for role, text in st.session_state.history:
-            with st.chat_message(role):
+            with st.chat_message(role, avatar=str(LOGO) if role == "assistant" else ":material/person:"):
                 st.text(text)
         question = st.chat_input("Ask about this week's plan")
         if question:
@@ -253,6 +344,7 @@ with chat_tab:
                     st.error(str(error))
 
 with how_tab:
-    st.write("Every step the application and the agent took for this plan.")
-    for step in (st.session_state.result or {}).get("trace", []):
-        st.text(step)
+    st.html(ui.pipeline())
+    st.html(ui.trace((result or {}).get("trace", [])))
+
+st.html(ui.footer())
