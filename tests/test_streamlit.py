@@ -50,6 +50,24 @@ class StaffPageTests(unittest.TestCase):
         self.assertIn("Not English (es). Posted from: Mexico.", shown)
         self.assertIn("Caption translated by AI: Just a test", shown)
 
+    def test_staff_can_add_a_drink_from_the_menu_tab(self):
+        saved = []
+        with TemporaryDirectory() as folder:
+            env = {"APP_PASSWORD": PASSWORD, "ANTHROPIC_API_KEY": "", "WUSHILAND_RUNTIME": folder,
+                   "WUSHILAND_LEDGER": str(Path(folder) / "spend.json"), "GITHUB_MENU_TOKEN": "test-token"}
+            with patch.dict(os.environ, env), \
+                    patch("wushiland.menu_store.save_local", lambda menu: saved.append(("local", menu))), \
+                    patch("wushiland.menu_store.save_github", lambda menu, *args: saved.append(("github", menu))):
+                page = AppTest.from_file(PAGE, default_timeout=60).run()
+                page.text_input[0].set_value(PASSWORD)
+                page.button[0].click().run()
+                names = [box for box in page.text_input if box.label == "Drink name"]
+                names[0].set_value("Hojicha Latte")
+                next(b for b in page.button if b.label == "Add drink").click().run()
+        self.assertEqual([error.value for error in page.exception], [])
+        self.assertEqual([kind for kind, _ in saved], ["local", "github"])
+        self.assertIn("Hojicha Latte", {item["name"] for item in saved[0][1]})
+
 
 if __name__ == "__main__":
     unittest.main()

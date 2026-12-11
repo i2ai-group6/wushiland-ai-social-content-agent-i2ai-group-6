@@ -17,6 +17,18 @@ WUSHILAND_LIVE_WEATHER = "1"
 
 4. Open the app, sign in and plan a week.
 
+### Editing the menu from the page
+
+The Menu tab lets staff add and remove drinks. To keep those changes after a restart, and so the Monday job uses them, the page commits `wushiland/data/products.json` to GitHub. Create a fine-grained token for this one repository with only **Contents: read and write**, and add it to the app secrets:
+
+```toml
+GITHUB_MENU_TOKEN = "the token"
+GITHUB_MENU_REPO = "owner/repository"   # optional, defaults to the team repository
+GITHUB_MENU_BRANCH = "main"             # optional
+```
+
+Without the token the change is saved on the page only and the page says it will be lost on restart. A saved change makes Streamlit redeploy the app within a minute or two. Treat the token like a password. Staff-added drinks are labelled as not yet reviewed in the file.
+
 The hosted page never collects data itself. It reads the newest data that the scheduled jobs save in `shared/`. Files written by the page (approvals, video reviews) can be lost when it restarts, so download approvals.
 
 Commit `.streamlit/config.toml` and `static/`: the page's theme and pictures come from them. Never commit `.streamlit/secrets.toml` or `.env`.

@@ -71,7 +71,7 @@ The last step is the goal, not a measured result.
 | Memory of the last three weeks so the agent avoids repeating ideas | `wushiland/chat.py`, `wushiland/agent_loop.py` |
 | Scheduled data saved for the hosted page (private repository only) | `wushiland/publish.py` |
 | Monday report sent as a short formatted email, and daily trend alerts, with Telegram, Slack or Discord as other options | `wushiland/weekly.py`, `wushiland/email_report.py`, `wushiland/daily.py` |
-| Password protected staff page, built with Streamlit [9]: the week's posting schedule, each draft as a three-step storyboard to edit and approve, trend and video review, the menu with drink photos, alerts and chat | `streamlit_app.py`, `wushiland/ui.py`, `wushiland/ui.css`, `wushiland/chat.py` |
+| Password protected staff page, built with Streamlit [9]: the week's posting schedule, each draft as a three-step storyboard to edit and approve, trend and video review, the menu with drink photos (add or remove a drink, hot-capable drinks tagged), alerts and chat | `streamlit_app.py`, `wushiland/ui.py`, `wushiland/ui.css`, `wushiland/chat.py`, `wushiland/menu_store.py` |
 | Evaluation script and rating sheet | `scripts/evaluate.py` |
 
 ## How it works

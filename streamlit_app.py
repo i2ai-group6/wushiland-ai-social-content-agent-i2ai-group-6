@@ -17,6 +17,7 @@ from wushiland.agent_loop import AgentPlanner
 from wushiland.chat import ChatSession, latest_result, recent_drinks, recent_ideas
 from wushiland.critic import score_briefs
 from wushiland.language import label as video_label, translate
+from wushiland import menu_store
 from wushiland.llm import review_trends
 from wushiland.reviews import FORMATS, add_review, load_reviews
 from wushiland.snapshot import ROOT, saved_data
@@ -285,6 +286,43 @@ with menu_tab:
     cold = bool(result) and guardrails.is_cold(result["weather"])
     st.html(ui.menu_grid(products, chosen, popular_only, planned, recent, cold))
     st.html(ui.ordering(options))
+
+    with st.expander("Add or remove a drink"):
+        st.caption("Use this when the menu changes. Plans and the topic check use the new list.")
+        with st.form("add_drink", clear_on_submit=True):
+            new_name = st.text_input("Drink name")
+            new_category = st.selectbox("Category", [name for name in ui.CATEGORY_ORDER if name in present])
+            new_hot = st.checkbox("Can be served hot (red cup icon on the menu)")
+            new_popular = st.checkbox("Popular (crown on the menu)")
+            add_clicked = st.form_submit_button("Add drink")
+        remove_name = st.selectbox("Remove a drink", [""] + sorted(item["name"] for item in products))
+        remove_ok = st.checkbox("Yes, remove this drink from the menu", key="remove_ok")
+        remove_clicked = st.button("Remove drink")
+        edit = None
+        try:
+            if add_clicked:
+                edit = (menu_store.add_drink(products, new_name, new_category, new_hot, new_popular),
+                        f"Added {' '.join(new_name.split())}.")
+            elif remove_clicked and remove_name and remove_ok:
+                edit = (menu_store.delete_drink(products, remove_name), f"Removed {remove_name}.")
+            elif remove_clicked:
+                st.warning("Choose a drink and tick the box to confirm.")
+        except menu_store.MenuError as error:
+            st.error(str(error))
+        if edit:
+            menu_store.save_local(edit[0])
+            token = setting("GITHUB_MENU_TOKEN")
+            try:
+                if not token:
+                    raise menu_store.MenuError("No GitHub token is set.")
+                menu_store.save_github(edit[0], token, setting("GITHUB_MENU_REPO", menu_store.DEFAULT_REPO),
+                                       setting("GITHUB_MENU_BRANCH", "main"))
+                note = "Saved to GitHub, so it stays after a restart."
+            except menu_store.MenuError as error:
+                note = f"Saved on this page only and lost on restart ({error})"
+            menu.clear()
+            st.session_state.flash = f"{edit[1]} {note}"
+            st.rerun()
 
 with alert_tab:
     # The scheduled check saves alerts to the shared folder on the hosted page.
