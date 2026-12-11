@@ -126,13 +126,13 @@ def taken_days(briefs):
 
 def seasonal_catalog(catalog, weather):
     """In cold weeks, leave out ice cream drinks. Other drinks may be shown as staff make them,
-    including ice. No drink is claimed to be served hot."""
+    including ice. A drink is shown hot only when the menu marks it hot (the red cup icon)."""
     if not guardrails.is_cold(weather):
         return catalog
     return [product for product in catalog if product.get("category") != "Ice Cream Drinks"]
 
 
-def week_drinks(start, catalog, recent=()):
+def week_drinks(start, catalog, recent=(), cold=False):
     """The drinks the agent may choose from this week: every popular drink (a crown on the menu)
     and a few others drawn by lot, without recently planned drinks. The same week and history
     always give the same list."""
@@ -140,11 +140,15 @@ def week_drinks(start, catalog, recent=()):
     pool = [product for product in catalog if product["name"] not in set(recent)]
     popular = [product for product in pool if product.get("popular")]
     others = [product for product in pool if not product.get("popular")]
+    # In cold weeks, prefer drinks that can be served hot, when enough of them are left.
+    hot_others = [product for product in others if product.get("hot")]
+    if cold and len(hot_others) >= OTHER_DRINKS:
+        others = hot_others
     chosen = popular + draw.sample(others, min(OTHER_DRINKS, len(others)))
     # Mixed order, so no category always comes first.
     draw.shuffle(chosen)
-    return [{"name": product["name"], "category": product["category"], "popular": bool(product.get("popular"))}
-            for product in chosen]
+    return [{"name": product["name"], "category": product["category"], "popular": bool(product.get("popular")),
+             "hot": bool(product.get("hot"))} for product in chosen]
 
 
 def variety_problem(product, evidence, approved):
@@ -255,6 +259,8 @@ def generate(start, *, as_of=None, planner=None, reviewer=None, guardrails_enabl
             continue
         warm = weather["condition"] in {"warm", "hot"}
         ordered = sorted(catalog, key=lambda product: (product["profile"] == "refreshing") != warm)
+        if guardrails.is_cold(weather):
+            ordered.sort(key=lambda product: not product.get("hot"))
         used = {brief["product"] for brief in briefs}
         ordered.sort(key=lambda product: product["name"] in used)
         for product in ordered:
@@ -286,7 +292,7 @@ def model_briefs(planner, start, end, as_of, events, weather, catalog, trace, tr
     # A staff request replaces the shortlist, so staff can ask for any drink.
     recent = getattr(planner, "recent_drinks", None)
     if recent is not None and not planner.staff_request:
-        evidence["drink_shortlist"] = week_drinks(start, catalog, recent)
+        evidence["drink_shortlist"] = week_drinks(start, catalog, recent, guardrails.is_cold(weather))
     approved = []
     feedback = []
     for attempt in range(2):

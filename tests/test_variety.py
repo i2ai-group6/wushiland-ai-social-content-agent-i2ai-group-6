@@ -52,7 +52,7 @@ class ShortlistTests(unittest.TestCase):
 
 class VarietyRuleTests(OfflineCase):
     def shortlist(self, recent=()):
-        return [item["name"] for item in week_drinks(DAY, seasonal_catalog(load("products"), COLD), recent)]
+        return [item["name"] for item in week_drinks(DAY, seasonal_catalog(load("products"), COLD), recent, cold=True)]
 
     def test_a_repeated_or_unlisted_drink_goes_back(self):
         names = self.shortlist(["Black Milk Tea"])
@@ -84,3 +84,24 @@ class VarietyRuleTests(OfflineCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HotDrinkTests(unittest.TestCase):
+    def test_every_drink_says_whether_it_can_be_hot(self):
+        products = load("products")
+        self.assertTrue(all(isinstance(item.get("hot"), bool) for item in products))
+        hot = {item["name"] for item in products if item["hot"]}
+        self.assertIn("Four Seasons Tea", hot)
+        self.assertNotIn("Matcha Latte", hot)
+
+    def test_the_shortlist_carries_the_hot_flag(self):
+        for item in week_drinks(DAY, load("products")):
+            self.assertIn("hot", item)
+
+    def test_cold_weeks_prefer_drinks_that_can_be_hot(self):
+        catalog = seasonal_catalog(load("products"), COLD)
+        hot = {item["name"] for item in catalog if item["hot"]}
+        for day in (date(2026, 12, 7), date(2026, 12, 14), date(2026, 12, 21)):
+            picked = week_drinks(day, catalog, cold=True)
+            self.assertTrue(all(item["name"] in hot for item in picked if not item["popular"]))
+

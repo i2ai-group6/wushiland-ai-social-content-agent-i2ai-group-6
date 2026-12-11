@@ -62,7 +62,8 @@ trend_candidate_id only for an adapt decision and must keep the exact reviewed p
 otherwise use null. When none are eligible, create evergreen concepts and do not claim
 a current trend. Never claim to have watched the source videos.
 Do not assume what the shop looks like: no window seats, decor or furniture. Show a cold drink
-the way staff make it, including ice. Do not claim a drink is served hot.
+the way staff make it, including ice. Show or call a drink hot only when its hot flag is true in the
+menu tool. Do not invent hot steps such as steaming, sleeves or lids: none were supplied.
 When the task lists this week's drinks, use only those, each at most once. Choose the drinks that
 best suit the week and the video idea.
 Use only facts returned by tools. A holiday or observance is not evidence of a campus event.

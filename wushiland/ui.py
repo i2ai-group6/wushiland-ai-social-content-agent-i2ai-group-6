@@ -473,6 +473,8 @@ def menu_grid(products, chosen, popular_only, planned, recent, cold):
                 tags.append(chip(f'{icon("calendar", 13)}In this plan', "plan"))
             if item["name"] in recent:
                 tags.append(chip(f'{icon("clock", 13)}Planned recently', "muted"))
+            if item.get("hot"):
+                tags.append(chip(f'{icon("thermo", 13)}Can be hot', "warn"))
             # An empty crown slot keeps every drink name in line.
             crown = '<span class="wl-crown"></span>'
             if item.get("popular"):

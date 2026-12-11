@@ -16,6 +16,7 @@ The menu choices and categories supplied with the drafts are confirmed facts, so
 The preparation order and sealing supplied with the menu choices are confirmed. Score 2 or lower only
 when a draft clearly contradicts them, such as a lid on a drink without foam or sugar added after the
 tea. A draft may show only some of the steps.
+A drink flagged hot in the menu may be shown hot; a drink not flagged hot must not be called hot.
 Recipes beyond that are not supplied, so staff making a drink their usual way is correct: do not mark it down.
 A routine draft starts in the shop and ends on campus. A campus walkway, bench or other general campus
 spot is a good enough destination. Score it 2 or lower if it never leaves the shop.
