@@ -1,7 +1,7 @@
 {
   "source": "Wushiland Boba menu screens shared with the team on 2026-11-27",
   "note": "Choices printed on the menu. A drink includes a topping only when its name says so.",
-  "serving": "A drink marked hot can be served hot (red cup icon next to the blue cup on the menu). Source: the business, December 1, 2026. How hot drinks are made and sealed is not supplied.",
+  "serving": "A drink with hot true can be served hot. This comes from an icon on the staff menu: never mention the icon or its colour in public copy. Source: the business, December 1, 2026. How hot drinks are made and sealed is not supplied.",
   "preparation": {
     "source": "Summarised from the business, November 30, 2026",
     "usual_order": ["take a cup", "add toppings", "add ice if the drink is cold", "add sugar",

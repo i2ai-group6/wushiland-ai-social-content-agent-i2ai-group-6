@@ -16,7 +16,7 @@ The menu choices and categories supplied with the drafts are confirmed facts, so
 The preparation order and sealing supplied with the menu choices are confirmed. Score 2 or lower only
 when a draft clearly contradicts them, such as a lid on a drink without foam or sugar added after the
 tea. A draft may show only some of the steps.
-A drink flagged hot in the menu may be shown hot; a drink not flagged hot must not be called hot.
+A draft whose menu_hot is true may show or call the drink hot; if menu_hot is false it must not.
 Recipes beyond that are not supplied, so staff making a drink their usual way is correct: do not mark it down.
 A routine draft starts in the shop and ends on campus. A campus walkway, bench or other general campus
 spot is a good enough destination. Score it 2 or lower if it never leaves the shop.
@@ -39,8 +39,10 @@ def score_briefs(briefs):
     options = json.loads((DATA / "menu_options.json").read_text(encoding="utf-8"))
     menu = json.loads((DATA / "products.json").read_text(encoding="utf-8"))
     categories = {product["name"]: product["category"] for product in menu}
+    hot = {product["name"]: bool(product.get("hot")) for product in menu}
     for draft in drafts:
         draft["menu_category"] = categories.get(draft["product"])
+        draft["menu_hot"] = hot.get(draft["product"], False)
     reply = llm.request_json(PROMPT + "\n\n" + rubric, {"menu_choices": options, "drafts": drafts}, schema())
     scores = {}
     items = reply.get("scores")
